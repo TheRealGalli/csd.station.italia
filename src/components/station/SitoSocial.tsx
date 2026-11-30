@@ -8,20 +8,20 @@ import { MotionVideo, SiteMock, SocialMock, VideoMock } from './SitoSocialMocks'
 import { webIntro } from '@/seo/content';
 import './sito-social.css';
 
-// Prezzi decisi con Carlo il 30/11/2026: sito standard a solo canone, sistemi con prezzi «da» che Carlo rilegge.
+// Prezzi decisi con Carlo il 30/11/2026: siti a solo canone (standard 19,80 €, motion 49,80 €), sistemi con prezzi «da» che Carlo rilegge.
 const whatsapp = (message: string) => `https://wa.me/393518628203?text=${encodeURIComponent(message)}`;
 export const webContact = whatsapp('Ciao Carlo! Vorrei informazioni su sito e social per la mia attività.');
 function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="station-eyebrow"><span/>{children}</div>; }
 
 const previews = [
-  { key: 'site', label: 'Sito', name: 'Sito standard', price: '49,80 €/mese', tag: 'SITO STANDARD' },
-  { key: '3d', label: 'Motion', name: 'Sito motion graphic', price: 'da 744 €', tag: 'MOTION' },
+  { key: 'site', label: 'Sito', name: 'Sito standard', price: '19,80 €/mese', tag: 'SITO STANDARD' },
+  { key: '3d', label: 'Motion', name: 'Sito motion graphic', price: '49,80 €/mese', tag: 'MOTION' },
   { key: 'social', label: 'Social', name: 'Social', price: 'da 149 €/mese', tag: 'CAROSELLI + REEL' },
 ] as const;
 
 const sites = [
-  { name: 'Sito standard', price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: 'site', description: 'Un sito moderno e veloce. Chi ti cerca trova subito quello che serve.', points: ['Ottimizzato per smartphone', 'Menu, orari, mappa e WhatsApp', 'Dominio e hosting compresi nel canone'] },
-  { name: 'Sito motion graphic', price: 'da 744 €', unit: 'una tantum, più 49,80 € al mese', mock: '3d', description: 'Il sito standard con animazioni in movimento: le sezioni prendono vita mentre scorri.', points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'] },
+  { name: 'Sito standard', price: '19,80 €', unit: 'al mese, senza costi iniziali', mock: 'site', description: 'Un sito moderno e veloce. Chi ti cerca trova subito quello che serve.', points: ['Ottimizzato per smartphone', 'Menu, orari, mappa e WhatsApp', 'Dominio e hosting compresi nel canone'] },
+  { name: 'Sito motion graphic', price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: '3d', description: 'Il sito standard con animazioni in movimento: le sezioni prendono vita mentre scorri.', points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'] },
   { name: 'Montaggio e clipping video', price: 'Su preventivo', unit: 'in base al progetto', mock: 'video', description: 'Dall’idea al video finito: animazioni in motion e montaggio di video anche molto lunghi.', points: ['Animazioni in motion, anche su video reali', 'Montaggio di video lunghi, anche podcast oltre l’ora', 'Clip verticali pronte per Instagram e TikTok'] },
 ];
 
@@ -74,7 +74,7 @@ function Reveal({ as: Tag = 'div', className = '', children, ...rest }: { as?: '
 }
 
 // La lista della spesa: si sceglie l'attività, si spuntano le voci e sotto compare il totale al mese.
-const SITE_FEE = 49.8;
+const SITE_FEE = 19.8;
 const activities = [
   { key: 'food', label: 'Ristorante o bar' },
   { key: 'shop', label: 'Negozio' },
@@ -83,11 +83,11 @@ const activities = [
 ] as const;
 type Activity = typeof activities[number]['key'];
 const extras: { key: string; name: string; note: string; price: number; from?: boolean; once?: boolean; external?: boolean; group?: string; for?: Activity[] }[] = [
-  { key: 'booking', name: 'Prenotazioni online', note: 'Tavoli, appuntamenti o camere, collegati al sito.', price: 19.9, from: true, external: true, for: ['food', 'studio', 'stay'] },
-  { key: 'menu', name: 'Menu aggiornabile', note: 'Piatti e prezzi che cambi quando serve.', price: 9.9, from: true, for: ['food'] },
-  { key: 'catalog', name: 'Catalogo prodotti', note: 'Prodotti, collezioni e disponibilità in ordine.', price: 19.9, from: true, for: ['shop'] },
-  { key: 'form', name: 'Modulo richieste e preventivi', note: 'Le richieste arrivano dove decidi tu.', price: 9.9, from: true, external: true, for: ['shop', 'studio', 'stay'] },
-  { key: 'motion', name: 'Animazioni motion', note: 'Le sezioni prendono vita mentre scorri.', price: 744, from: true, once: true },
+  { key: 'booking', name: 'Prenotazioni online', note: 'Tavoli, appuntamenti o camere, collegati al sito.', price: 19.8, from: true, external: true, for: ['food', 'studio', 'stay'] },
+  { key: 'menu', name: 'Menu aggiornabile', note: 'Piatti e prezzi che cambi quando serve.', price: 9.8, from: true, for: ['food'] },
+  { key: 'catalog', name: 'Catalogo prodotti', note: 'Prodotti, collezioni e disponibilità in ordine.', price: 19.8, from: true, for: ['shop'] },
+  { key: 'form', name: 'Modulo richieste e preventivi', note: 'Le richieste arrivano dove decidi tu.', price: 9.8, from: true, external: true, for: ['shop', 'studio', 'stay'] },
+  { key: 'motion', name: 'Animazioni motion', note: 'Il sito diventa motion graphic: 49,80 € al mese in tutto.', price: 30 },
   { key: 'social-base', name: 'Social Base', note: '8 caroselli e 4 reel al mese.', price: 149, group: 'social' },
   { key: 'social-plus', name: 'Social Plus', note: '16 caroselli, 8 reel e 10 stories al mese.', price: 249, group: 'social' },
 ];
@@ -120,7 +120,7 @@ function ShoppingList() {
     <div className="web-bundle-card web-list-total" aria-live="polite">
       <span className="web-bundle-tag">IL TUO TOTALE</span>
       <div className="web-bundle-price"><strong>{estimate ? 'da ' : ''}{euro(monthly)}</strong><span>al mese</span></div>
-      <small>{once ? `+ da ${euro(once)} una sola volta, per le animazioni` : 'Nessun costo iniziale'}</small>
+      <small>{once ? `+ da ${euro(once)} una sola volta` : 'Nessun costo iniziale'}</small>
       <ul className="web-points"><li><Check size={14}/>Sito standard</li>{chosen.map(e => <li key={e.key}><Check size={14}/>{e.name}</li>)}</ul>
       <p className="web-list-note">{chosen.some(e => e.external) ? 'Se un sistema usa un servizio esterno, il suo abbonamento lo paghi direttamente al fornitore e i dati restano nel tuo account. ' : ''}I prezzi «da» si confermano nel preventivo.</p>
       <a className="station-button" href={whatsapp(message)} target="_blank" rel="noreferrer">Mandami questa lista <ArrowUpRight size={17}/></a>
@@ -213,10 +213,10 @@ export function SitoSocialMobile() {
     { n: '01', eyebrow: 'SOCIAL', title: <>Ogni mese,<br/><em>contenuti pronti.</em></>, price: 'da 149 €', unit: 'al mese', mock: <SocialMock/>,
       points: ['8 caroselli e 4 reel al mese con Social Base', '16 caroselli, 8 reel e 10 stories con Social Plus (249 €)', 'Formati per Instagram e TikTok, approvati su WhatsApp'],
       cta: 'Ciao Carlo! Vorrei informazioni su caroselli e reel per i social della mia attività.' },
-    { n: '02', eyebrow: 'SITO STANDARD', title: <>La tua vetrina.<br/><em>Veloce e chiara.</em></>, price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: <SiteMock/>,
+    { n: '02', eyebrow: 'SITO STANDARD', title: <>La tua vetrina.<br/><em>Veloce e chiara.</em></>, price: '19,80 €', unit: 'al mese, senza costi iniziali', mock: <SiteMock/>,
       points: ['Pensato prima di tutto per lo smartphone', 'Menu, orari, mappa e WhatsApp', 'Dominio e hosting compresi nel canone'],
       cta: 'Ciao Carlo! Mi interessa il Sito standard per la mia attività.' },
-    { n: '03', eyebrow: 'SITO MOTION', title: <>Il sito che<br/><em>prende vita.</em></>, price: 'da 744 €', unit: 'una tantum, più 49,80 € al mese', mock: <MotionVideo/>,
+    { n: '03', eyebrow: 'SITO MOTION', title: <>Il sito che<br/><em>prende vita.</em></>, price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: <MotionVideo/>,
       points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'],
       cta: 'Ciao Carlo! Mi interessa il Sito motion per la mia attività.' },
   ];
