@@ -128,7 +128,7 @@ export default function ConsultingSolutions() {
         <div><div className="cs-label">CONSULENZA SU MISURA</div><h3>Un processo da ripensare?</h3><p>Partiamo da come lavori tu e scegliamo gli strumenti adatti.</p></div>
         <a className="cs-custom-cta" href="#demo">Guarda come <ArrowDown size={16}/></a>
       </div>
-      <div className="cs-os"><span className="cs-label">DEMO DI SETTORE</span><Link to={osPaths.restaurant}>Restaurant OS <ArrowRight size={16}/></Link><Link to={osPaths.notaro}>Notaro OS <ArrowRight size={16}/></Link></div>
+      {/* demo di settore tolte dalla home il 30/11/2026: Restaurant OS e Notaro OS restano al link diretto */}
     </div>
   </section>;
 }
