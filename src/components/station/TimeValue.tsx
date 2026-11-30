@@ -37,10 +37,19 @@ const estimates: Record<string, { minutes: number[]; hourCost: number }> = {
   scuola: { minutes: [25, 25, 15, 10, 15], hourCost: 20 },
   altro: { minutes: [25, 20, 30, 10, 15], hourCost: 20 },
 };
+// Dove il lavoro tolto dal sistema non è di tutti i giorni (un inventario di fine anno, i conti a fine stagione),
+// qui si scrive il lavoro quotidiano che gli sta dietro: il calcolatore conta minuti al giorno. Chiave: attività, posizione.
+const daily: Record<string, Record<number, string>> = {
+  gioielleria: { 4: 'Controllare cosa c’è in vetrina e in cassaforte' },
+  negozio: { 4: 'Tenere il conto di cosa resta, taglia per taglia' },
+  architetto: { 4: 'Segnare ore e acconti di ogni progetto' },
+  palestra: { 2: 'Controllare chi non viene più' },
+  artigiano: { 4: 'Segnare ore e bolle di ogni lavoro' },
+};
 const fallback = { minutes: [20, 20, 20, 15, 10], hourCost: 20 };
 const sectors = activities.map(a => {
   const e = estimates[a.key] ?? fallback;
-  return { key: a.key, label: a.label, icon: a.icon, hourCost: e.hourCost, tasks: a.systems.map((s, i) => ({ name: s.noMore, minutes: e.minutes[i] ?? 15 })) };
+  return { key: a.key, label: a.label, icon: a.icon, hourCost: e.hourCost, tasks: a.systems.map((s, i) => ({ name: daily[a.key]?.[i] ?? s.noMore, minutes: e.minutes[i] ?? 15 })) };
 });
 
 export default function TimeValue() {
