@@ -13,12 +13,8 @@
 .tv-tasks li.on .tv-check{color:#e9eee4}
 .tv-tasks li.on .tv-check>span{background:#c5f476;border-color:#c5f476;color:#14200a}
 .station-site .tv-check:hover{color:#e9eee4}
-.tv-min{flex:none;display:flex;align-items:center;gap:6px;opacity:.45;transition:opacity var(--t-fast)}
+.tv-min{flex:none;min-width:64px;text-align:right;font-size:15px;font-weight:500;color:#d3e7bc;font-variant-numeric:tabular-nums;opacity:.45;transition:opacity var(--t-fast)}
 .tv-tasks li.on .tv-min{opacity:1}
-.station-site .tv-min button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid #3a4a34;border-radius:50%;background:transparent;color:#b4c3a7}
-.station-site .tv-min button:hover:not(:disabled){background:#253222;color:#e9eee4}
-.station-site .tv-min button:disabled{opacity:.35;cursor:default}
-.tv-min b{min-width:54px;text-align:center;font-size:15px;font-weight:500;color:#d3e7bc;font-variant-numeric:tabular-nums}
 .tv-min small{margin-left:4px;font-size:10px;font-weight:400;color:#8f9e80}
 .station-site .tv-hint{font-size:10px;line-height:1.6;color:#8a997b;margin-top:10px}
 .tv-side{display:grid;gap:26px}

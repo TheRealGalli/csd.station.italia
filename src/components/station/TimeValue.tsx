@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Activity, Check, Minus, Plus } from 'lucide-react';
+import { Activity, Check } from 'lucide-react';
 import { CountUp } from './motion';
 import './time-value.css';
 
 // "Il tempo ha un valore": chi guarda sceglie il suo settore, spunta le attività che vorrebbe automatizzare
 // e vede quante ore e quanti euro di lavoro si liberano. È una stima dichiarata, non una promessa.
-// I MINUTI SONO STIME INDICATIVE scritte da Claude il 30/11/2026, non dati di una fonte: Carlo li rilegge,
-// e chi guarda li può cambiare con + e −.
+// I MINUTI SONO STIME scritte da Claude il 30/11/2026, non dati di una fonte: Carlo li rilegge e li corregge qui.
+// Chi guarda può solo spuntare o togliere la spunta (scelta di Carlo): i minuti li diciamo noi.
 const DAYS = 22;      // giorni lavorativi in un mese
 const SHARE = 0.7;    // parte del tempo che si conta come liberata: controlli e decisioni restano alla persona
 
@@ -68,12 +68,10 @@ export default function TimeValue() {
   const sector = sectors.find(s => s.key === sectorKey) ?? sectors[0];
   // spunte e minuti si ricordano per settore: tornando indietro si ritrova ciò che si era scelto
   const [checked, setChecked] = useState<Record<string, number[]>>({});
-  const [custom, setCustom] = useState<Record<string, number>>({});
   const [people, setPeople] = useState(2), [cost, setCost] = useState(20);
   const on = checked[sector.key] ?? [0, 1];
-  const minutesOf = (i: number) => custom[`${sector.key}-${i}`] ?? sector.tasks[i].minutes;
+  const minutesOf = (i: number) => sector.tasks[i].minutes;
   const toggle = (i: number) => setChecked(c => ({ ...c, [sector.key]: on.includes(i) ? on.filter(k => k !== i) : [...on, i] }));
-  const nudge = (i: number, by: number) => setCustom(c => ({ ...c, [`${sector.key}-${i}`]: Math.min(120, Math.max(5, minutesOf(i) + by)) }));
   const minutes = on.reduce((sum, i) => sum + minutesOf(i), 0);
   const hours = minutes * people * DAYS / 60 * SHARE;
   const value = Math.round(hours * cost / 10) * 10;
@@ -87,14 +85,10 @@ export default function TimeValue() {
           const active = on.includes(i);
           return <li key={task.name} className={active ? 'on' : ''} style={{ '--i': i } as React.CSSProperties}>
             <button type="button" className="tv-check" aria-pressed={active} onClick={() => toggle(i)}><span><Check size={14}/></span>{task.name}</button>
-            <div className="tv-min" aria-label={`Minuti al giorno a persona per: ${task.name}`}>
-              <button type="button" aria-label="Meno minuti" onClick={() => nudge(i, -5)} disabled={minutesOf(i) <= 5}><Minus size={12}/></button>
-              <b>{minutesOf(i)}<small>min</small></b>
-              <button type="button" aria-label="Più minuti" onClick={() => nudge(i, 5)} disabled={minutesOf(i) >= 120}><Plus size={12}/></button>
-            </div>
+            <b className="tv-min">{minutesOf(i)}<small>min</small></b>
           </li>;
         })}</ul>
-        <p className="tv-hint">Minuti al giorno, a persona: sono stime indicative, cambiale con + e −.</p>
+        <p className="tv-hint">Minuti al giorno, a persona: una stima realistica per un’attività di questo tipo.</p>
       </div>
       <div className="tv-side">
         <div className="calc-content tv-sliders"><div>

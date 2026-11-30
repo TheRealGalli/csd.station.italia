@@ -19,6 +19,15 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const smooth = (a: number, b: number, v: number) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 
+// three si scarica una volta sola e il prima possibile: appena questo file viene letto, su schermi da computer o tablet,
+// senza aspettare che la pagina sia montata. Così Otto in 3D arriva subito dopo il disegno.
+let threePromise: Promise<typeof import('./otto3d-three')> | null = null;
+const loadThree = () => threePromise ??= import('./otto3d-three');
+// solo sulla home, l'unica pagina dove Otto in 3D compare
+if (typeof window !== 'undefined' && window.location.pathname === '/' && window.matchMedia('(min-width: 768px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  loadThree().catch(() => { threePromise = null; });
+}
+
 export default function Otto3D() {
   const boxRef = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
@@ -40,11 +49,8 @@ export default function Otto3D() {
     cleanup = dropContext;
 
     (async () => {
-      const [T, { RoundedBoxGeometry }, { RoomEnvironment }] = await Promise.all([
-        import('three'),
-        import('three/examples/jsm/geometries/RoundedBoxGeometry.js'),
-        import('three/examples/jsm/environments/RoomEnvironment.js'),
-      ]);
+      const T = await loadThree();
+      const { RoundedBoxGeometry, RoomEnvironment } = T;
       if (cancelled || gl.isContextLost()) return;
       let renderer: THREE.WebGLRenderer;
       try { renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true }); }
