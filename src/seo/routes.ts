@@ -2,6 +2,10 @@ export type ServiceMode = 'automazioni' | 'nfc' | 'training' | 'web' | 'media' |
 export const servicePaths: Record<ServiceMode, string> = {
   automazioni: '/', nfc: '/card-nfc/', training: '/training-ai/', web: '/sito-social/', media: '/video-slide/', lead: '/lead/', archivio: '/archivio-ai/', forecasting: '/forecasting/',
 };
+// Sezioni in pausa (30/11/2026): Carlo non le propone finché non le ha fatte davvero. Le pagine restano raggiungibili
+// dal link diretto, ma escono da menu, home, sitemap e llms-full.txt e non vengono indicizzate.
+export const pausedModes: ServiceMode[] = ['training', 'lead'];
+export const pausedPaths = pausedModes.map(mode => servicePaths[mode]);
 // Demo dei sistemi OS di settore: solo desktop, non ancora rilasciati (noindex).
 export type OsProduct = 'restaurant' | 'notaro';
 export const osPaths: Record<OsProduct, string> = { restaurant: '/restaurant-os/', notaro: '/notaro-os/' };

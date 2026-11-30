@@ -4,10 +4,8 @@ import { osPaths, servicePaths } from '@/seo/routes';
 import './consulting-solutions.css';
 
 const services = [
-  { mode: 'training', icon: GraduationCap, title: 'Training AI', text: 'Porta strumenti e competenze nel lavoro del tuo team.' },
   { mode: 'archivio', icon: FolderSearch, title: 'Archivio AI', text: 'Ritrova documenti, audio e video con una domanda, in locale.' },
   { mode: 'forecasting', icon: BarChart3, title: 'Forecasting', text: 'Usa i tuoi dati per valutare domanda e scenari futuri.' },
-  { mode: 'lead', icon: Users, title: 'Riattivazione lead', text: 'Riprendi il dialogo con i contatti già raccolti.' },
   { mode: 'web', icon: Globe, title: 'Siti web', text: 'Dai alla tua attività una presenza online curata.' },
   { mode: 'media', icon: Play, title: 'Video & Slide', text: 'Trasforma idee e contenuti in presentazioni e video.' },
   { mode: 'nfc', icon: Nfc, title: 'Card & prodotti NFC', text: 'Semplifica l’accesso alla tua pagina di recensioni Google.' },
@@ -17,7 +15,7 @@ export default function ConsultingSolutions() {
   return <section className="consulting-solutions wrap" id="solutions" aria-labelledby="solutions-title">
     <div className="section-heading">
       <div><div className="station-eyebrow"><span/>CONSULENZA, SISTEMI E COMPETENZE</div><h2 id="solutions-title">Il punto di partenza<br/>è come lavori tu.</h2></div>
-      <p>Un processo da ripensare, un team da formare, un progetto da realizzare. Troviamo gli strumenti adatti e li facciamo lavorare insieme.</p>
+      <p>Un processo da ripensare, un archivio da ritrovare, un progetto da realizzare. Troviamo gli strumenti adatti e li facciamo lavorare insieme.</p>
     </div>
     <div className="consulting-solutions-layout">
       <article className="consulting-feature">

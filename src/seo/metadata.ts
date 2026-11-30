@@ -1,5 +1,5 @@
 import { archivioIntro, consultingIntro, forecastingIntro, leadIntro, mediaIntro, nfcIntro, trainingIntro, webIntro } from './content';
-import { getOsProduct, getServiceMode, legalPaths, normalizePath, osPaths, servicePaths, type ServiceMode } from './routes';
+import { getOsProduct, getServiceMode, legalPaths, normalizePath, osPaths, pausedPaths, servicePaths, type ServiceMode } from './routes';
 
 export const origin = 'https://csd-station.it';
 const titles: Record<ServiceMode, string> = {
@@ -16,7 +16,7 @@ const descriptions = { automazioni: consultingIntro, nfc: nfcIntro, training: tr
 // i vecchi indirizzi legali (NFC, cookie) restano raggiungibili ma puntano alle due pagine uniche
 const legalNames = ['Privacy', 'Termini', 'Privacy', 'Termini', 'Privacy'];
 const legalCanonical = ['/privacy-policy/', '/terms-of-service/', '/privacy-policy/', '/terms-of-service/', '/privacy-policy/'];
-const legalDescriptions = ['Privacy di CSD Station: come trattiamo i dati per consulenza AI, Card NFC, training, Siti web, Video & Slide, riattivazione Lead, Archivio AI e Forecasting AI. Il sito non usa cookie.', 'Termini di CSD Station: condizioni generali e regole di consulenza AI, Card NFC, training, Siti web, Video & Slide, riattivazione Lead, Archivio AI e Forecasting AI, con sconto studenti.'];
+const legalDescriptions = ['Privacy di CSD Station: come trattiamo i dati per consulenza AI, Card NFC, Siti web, Video & Slide, Archivio AI e Forecasting AI. Il sito non usa cookie.', 'Termini di CSD Station: condizioni generali e regole di consulenza AI, Card NFC, Siti web, Video & Slide, Archivio AI e Forecasting AI, con sconto studenti.'];
 export const buildPaths = [...Object.values(servicePaths), ...legalPaths, '/privacy-policy-nfc/', '/terms-of-service-nfc/', ...Object.values(osPaths)];
 const osPages = {
   restaurant: { name: 'CS Restaurant OS · demo | CSD Station', description: 'Demo dimostrativa di CS Restaurant OS: sala, cucina, cassa e magazzino collegati in tempo reale, con un assistente AI e WhatsApp. Sistema non ancora rilasciato.' },
@@ -37,7 +37,7 @@ export function getPageMeta(pathname: string, search = '') {
   const legal = legalPaths.indexOf(canonicalPath);
   const found = service || legal >= 0;
   const name = service ? titles[mode] : found ? `${legalNames[legal]} | CSD Station` : 'Pagina non trovata | CSD Station';
-  const description = service ? descriptions[mode] : found ? legalDescriptions[legalNames[legal] === 'Privacy' ? 0 : 1] : 'La pagina richiesta non è disponibile. Scopri consulenza AI, training aziendali, prodotti NFC e siti web di CSD Station.';
+  const description = service ? descriptions[mode] : found ? legalDescriptions[legalNames[legal] === 'Privacy' ? 0 : 1] : 'La pagina richiesta non è disponibile. Scopri consulenza AI, Archivio AI, prodotti NFC e siti web di CSD Station.';
   const url = origin + (legal >= 0 ? legalCanonical[legal] : canonicalPath);
   const organization = {
     '@type': 'Organization', '@id': `${origin}/#organization`, name: 'CSD Station', url: `${origin}/`,
@@ -70,7 +70,7 @@ export function renderSeoHead(page: ReturnType<typeof getPageMeta>) {
   return [
     // The browser title deliberately remains CSD Station, as requested by the owner.
     meta('description', page.description), meta('author', 'Carlo Galli — CSD Station'),
-    meta('robots', page.found && !page.demo ? 'index, follow, max-image-preview:large' : 'noindex, follow'),
+    meta('robots', page.found && !page.demo && !pausedPaths.includes(page.url.slice(origin.length)) ? 'index, follow, max-image-preview:large' : 'noindex, follow'),
     ...(page.found ? [`<link data-seo rel="canonical" href="${escapeHtml(page.url)}">`] : []),
     meta('og:type', 'website', true), meta('og:site_name', 'CSD Station', true), meta('og:locale', 'it_IT', true),
     meta('og:title', page.name, true), meta('og:description', page.description, true), meta('og:url', page.url, true),

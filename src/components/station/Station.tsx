@@ -26,7 +26,7 @@ const whatsapp = (message: string) => `https://wa.me/393518628203?text=${encodeU
 const consultingContact = whatsapp('Ciao Carlo! Vorrei informazioni sull’intelligenza artificiale e sulle vostre consulenze informatiche.');
 const processContact = whatsapp('Ciao Carlo! Vorrei capire come automatizzare le attività ripetitive nella mia attività. Possiamo parlarne?');
 const skills = 'https://www.skills.google/public_profiles/4a3ed6b8-9f55-463f-83a6-8c218717a8fd';
-export function Brand() { return <span className="station-brand"><span className="brand-symbol"><i/><i/><i/></span><span>CSD<span className="brand-light"> Station</span><small><span>CONSULENZA AI · TRAINING · ARCHIVIO AI · FORECASTING</span><span>CARD NFC · SITI WEB · VIDEO & SLIDE · LEAD</span></small></span></span>; }
+export function Brand() { return <span className="station-brand"><span className="brand-symbol"><i/><i/><i/></span><span>CSD<span className="brand-light"> Station</span><small><span>CONSULENZA AI · ARCHIVIO AI · FORECASTING</span><span>CARD NFC · SITI WEB · VIDEO & SLIDE</span></small></span></span>; }
 // Le demo OS in un'unica voce: l'etichetta DEMO apre una nuvoletta per scegliere Restaurant OS o Notaro OS.
 // I link restano nell'HTML anche a nuvoletta chiusa, così i motori di ricerca li trovano.
 function DemoMenu({ active }: { active: ReturnType<typeof getOsProduct> }) {
@@ -68,11 +68,9 @@ export function StationHeader() {
     <Link to="/" aria-label="CSD Station, homepage" onClick={() => window.scrollTo({top: 0, behavior: 'instant' as ScrollBehavior})}><Brand/></Link>
     <nav className="station-links" id="station-navigation" aria-label="Navigazione principale">
       <Link className={mode === 'automazioni' ? 'active' : ''} aria-current={mode === 'automazioni' ? 'page' : undefined} to={servicePaths.automazioni}>Consulenza AI</Link>
-      <Link className={mode === 'training' ? 'active' : ''} aria-current={mode === 'training' ? 'page' : undefined} to={servicePaths.training}>Training</Link>
       <Link className={mode === 'nfc' ? 'active' : ''} aria-current={mode === 'nfc' ? 'page' : undefined} to={servicePaths.nfc}>Card NFC</Link>
       <Link className={`nav-web ${mode === 'web' ? 'active' : ''}`} aria-current={mode === 'web' ? 'page' : undefined} to={servicePaths.web}>Siti web</Link>
       <Link className={`nav-media ${mode === 'media' ? 'active' : ''}`} aria-current={mode === 'media' ? 'page' : undefined} to={servicePaths.media}>Video & Slide</Link>
-      <Link className={`nav-lead ${mode === 'lead' ? 'active' : ''}`} aria-current={mode === 'lead' ? 'page' : undefined} to={servicePaths.lead}>Lead</Link>
       <Link className={`nav-archivio ${mode === 'archivio' ? 'active' : ''}`} aria-current={mode === 'archivio' ? 'page' : undefined} to={servicePaths.archivio}>Archivio AI</Link>
       <Link className={`nav-forecasting ${mode === 'forecasting' ? 'active' : ''}`} aria-current={mode === 'forecasting' ? 'page' : undefined} to={servicePaths.forecasting}>Forecasting</Link>
       <DemoMenu active={os}/>

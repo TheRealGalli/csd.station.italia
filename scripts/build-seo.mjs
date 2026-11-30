@@ -8,7 +8,7 @@ import { htmlToMarkdown } from './seo-markdown.mjs';
 const temporary = resolve('.seo-build');
 try {
   await build({ build: { ssr: 'src/seo/render.tsx', outDir: temporary, emptyOutDir: true, manifest: false, minify: false }, logLevel: 'warn' });
-  const { renderPage, getPageMeta, renderSeoHead, buildPaths, servicePaths, origin } = await import(pathToFileURL(resolve(temporary, 'render.js')).href);
+  const { renderPage, getPageMeta, renderSeoHead, buildPaths, servicePaths, pausedPaths, origin } = await import(pathToFileURL(resolve(temporary, 'render.js')).href);
   const template = await readFile('dist/index.html', 'utf8');
   if (!template.includes('<!--seo-head-->') || !template.includes('<div id="root"></div>')) throw new Error('SEO template placeholders missing');
   const documents = [];
@@ -24,12 +24,12 @@ try {
       if (!main) throw new Error(`No main content for ${pathname}`);
       const markdown = `# ${page.name.replace(' | CSD Station', '')}\n\nFonte: ${page.url}\n\n${htmlToMarkdown(main)}\n\nContatto: [WhatsApp](https://wa.me/393518628203) · [Email](mailto:carlo@csd-station.it)\n`;
       await writeFile(`dist${pathname}index.md`, markdown);
-      documents.push(markdown);
+      if (!pausedPaths.includes(pathname)) documents.push(markdown);
     }
   }
   // Regenerate from actual rendered pages on every build, avoiding stale parallel copy.
   await writeFile('dist/llms-full.txt', `# CSD Station\n\nVersione testuale delle pagine servizi. Esempi e simulazioni descritti nelle pagine non sono casi cliente o risultati garantiti.\n\n${documents.join('\n---\n\n')}`);
-  const locations = [...Object.values(servicePaths), '/privacy-policy/', '/terms-of-service/'];
+  const locations = [...Object.values(servicePaths).filter(path => !pausedPaths.includes(path)), '/privacy-policy/', '/terms-of-service/'];
   await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${locations.map(path => `  <url><loc>${origin}${path}</loc></url>`).join('\n')}\n</urlset>\n`);
   console.log(`SEO: ${buildPaths.length} pagine HTML + 404, ${documents.length} versioni Markdown, llms-full.txt e sitemap generati.`);
 } finally {

@@ -6,6 +6,8 @@ import { htmlToMarkdown } from './seo-markdown.mjs';
 const origin = 'https://csd-station.it';
 const read = path => readFile(`dist/${path}`, 'utf8');
 const pages = ['/', '/card-nfc/', '/training-ai/', '/sito-social/', '/video-slide/', '/lead/', '/archivio-ai/', '/forecasting/'];
+// Sezioni in pausa: pagine ancora generate, ma fuori dal menu e non indicizzate.
+const paused = ['/training-ai/', '/lead/'];
 const descriptions = new Set();
 for (const path of pages) {
   const html = await read(`${path.slice(1)}index.html`);
@@ -15,7 +17,7 @@ for (const path of pages) {
   assert.ok(html.includes(`rel="canonical" href="${origin}${path}"`));
   assert.equal((html.match(/<h1\b/g) || []).length, 1, `Single page heading: ${path}`);
   assert.ok(html.includes('data-prerendered="true"'));
-  assert.ok(!html.includes('content="noindex'));
+  assert.equal(html.includes('content="noindex'), paused.includes(path), `Robots: ${path}`);
   const description = html.match(/name="description" content="([^"]+)"/)?.[1];
   assert.ok(description && description.length > 80);
   descriptions.add(description);
@@ -24,7 +26,7 @@ for (const path of pages) {
   assert.equal(structured['@graph'].filter(item => item['@type'] === 'WebPage')[0].url, origin + path);
   assert.equal(structured['@graph'].filter(item => item['@type'] === 'Service').length, 1);
   assert.ok(!JSON.stringify(structured).includes('aggregateRating'), 'No invented ratings');
-  for (const target of pages) assert.ok(html.includes(`href="${target}"`), `Navigation ${target} from ${path}`);
+  for (const target of pages) assert.equal(html.includes(`href="${target}"`), !paused.includes(target), `Navigation ${target} from ${path}`);
   for (const match of html.matchAll(/(?:src|href)="(\/assets\/[^"#?]+)"/g)) await access(`dist${match[1]}`);
   const markdown = await read(`${path.slice(1)}index.md`);
   assert.ok(markdown.includes(`Fonte: ${origin}${path}`));
