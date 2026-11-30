@@ -3,10 +3,20 @@
 .ws button:focus-visible{outline:2px solid #c5f476;outline-offset:3px}
 
 /* Mondi */
-.ws-worlds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.ws-worlds button{display:inline-flex;align-items:center;gap:8px;padding:11px 17px;border:1px solid #3a4a34;border-radius:999px;background:#1c2619;color:#a9b89b;font-size:13px;font-weight:500;line-height:1;transition:background-color var(--t-fast,.2s),color var(--t-fast,.2s),border-color var(--t-fast,.2s)}
+/* 18 settori su una riga che scorre: sfumata solo dal lato dove ce ne sono altri, frecce ai lati */
+.ws-worlds-bar{display:flex;align-items:center;gap:6px;margin-bottom:18px}
+.ws-worlds{--ws-fl:36px;--ws-fr:36px;position:relative;flex:1;min-width:0;display:flex;gap:6px;padding:5px 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ws-fl),#000 calc(100% - var(--ws-fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ws-fl),#000 calc(100% - var(--ws-fr)),transparent)}
+.ws-worlds::-webkit-scrollbar{display:none}
+.at-start .ws-worlds{--ws-fl:0px}
+.at-end .ws-worlds{--ws-fr:0px}
+.ws-worlds button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #3a4a34;border-radius:999px;background:#1c2619;color:#a9b89b;font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap;transition:background-color var(--t-fast,.2s),color var(--t-fast,.2s),border-color var(--t-fast,.2s)}
 .ws-worlds button:hover:not(.on){background:#253222;color:#e9eee4}
 .ws-worlds button.on{background:#c5f476;border-color:#c5f476;color:#121712}
+.ws .ws-worlds button:focus-visible{outline-offset:1px}
+.ws-worlds-arrow{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:1px solid #3a4a34;border-radius:50%;background:transparent;color:#d6dfcc;transition:background-color var(--t-fast,.2s),opacity var(--t-fast,.2s)}
+.ws-worlds-arrow:hover:not(:disabled){background:#253222}
+.ws-worlds-arrow:disabled{opacity:.25;cursor:default}
+.at-start.at-end .ws-worlds-arrow{display:none}
 
 /* Riquadro */
 .ws-stage{border:1px solid #2f3d2a;border-radius:16px;background:#1a2318;overflow:hidden;box-shadow:0 30px 60px #0000003d}
@@ -117,7 +127,13 @@
 .ws-beat:hover .ws-beat-t{color:#b7c8a6}
 .ws-beat.cur .ws-beat-n{color:#c5f476}
 .ws-beat.cur .ws-beat-t{color:#f6f7f2}
-.ws-note{display:block;margin-top:16px;text-align:center;font-size:11px;color:#87957a}
+.ws-foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 22px;margin-top:16px}
+.ws-note{display:block;text-align:center;font-size:11px;color:#87957a}
+.ws-more{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#c5f476;text-decoration:none;border-bottom:1px solid #c5f47640;padding-bottom:2px;transition:border-color var(--t-fast,.2s)}
+.ws-more:hover{border-bottom-color:#c5f476}
+.ws-more svg{flex:none;transition:transform var(--t-fast,.2s) var(--ws-ease)}
+.ws-more:hover svg{transform:translateX(3px)}
+.ws-more:focus-visible{outline:2px solid #c5f476;outline-offset:3px;border-radius:2px}
 
 /* Pausa: anche le animazioni una tantum si fermano dove sono */
 .is-paused .ws-canvas *{animation-play-state:paused}
@@ -130,8 +146,7 @@
 @keyframes ws-ring{0%{transform:scale(.97);opacity:0}25%{opacity:.9}100%{transform:scale(1.04);opacity:0}}
 
 @media(max-width:1000px){
-  .ws-worlds{gap:6px}
-  .ws-worlds button{padding:10px 12px;gap:6px;font-size:12px}
+  .ws-worlds button{padding:9px 12px;gap:6px;font-size:12px}
   .ws-head-name small{display:none}
   .ws-beat{padding:0 16px 18px}
   .ws-bar{margin:0 -16px 8px}
