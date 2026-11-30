@@ -5,127 +5,35 @@
 
 /* Entrata all'apertura: una volta sola, solo opacity e transform, con riempimento "backwards" così a fine corsa resta lo stato normale. */
 @keyframes hh-enter{from{opacity:0;transform:translateY(22px)}}
-@keyframes hh-otto-in{from{opacity:0;scale:.86}}
+@keyframes hh-otto-in{from{opacity:0;scale:.9}}
 .hh-copy>*{animation:hh-enter .75s var(--ease) backwards}
 .hh-copy>:nth-child(2){animation-delay:.08s}
 .hh-copy>:nth-child(3){animation-delay:.22s}
 .hh-copy>:nth-child(4){animation-delay:.36s}
 .hh-copy>:nth-child(5){animation-delay:.5s}
-.hh-otto{animation:hh-otto-in .8s var(--ease) .2s backwards}
-.hh-card{animation:hh-enter .7s var(--ease) backwards}
-.hh-web{animation-delay:.35s}.hh-media{animation-delay:.43s}.hh-nfc{animation-delay:.51s}.hh-forecast{animation-delay:.59s}.hh-archive{animation-delay:.67s}
-.hh-caption{animation:hh-enter .7s var(--ease) .8s backwards}
 
-/* Scena: Otto al centro, due schede per lato, l'archivio sotto. */
-.hh-scene{display:grid;grid-template-columns:1fr 176px 1fr;grid-template-areas:"web otto media" "nfc otto forecast" "archive archive archive";gap:16px 14px;align-items:center;position:relative;min-width:0}
-.hh-scene:before{content:'';position:absolute;left:50%;top:38%;width:330px;height:330px;margin:-165px 0 0 -165px;border-radius:50%;background:radial-gradient(ellipse,#c5f47614,transparent 68%);pointer-events:none}
-.hh-otto{grid-area:otto;justify-self:center;align-self:center;position:relative;transition:transform var(--t-slow) var(--ease)}
-.hh-scene:not(.is-live) .otto,.hh-scene:not(.is-live) .otto *{animation-play-state:paused}
-.hh-card{position:relative;display:flex;flex-direction:column;gap:9px;padding:11px 12px 12px;border:1px solid #d4ddc91f;border-radius:10px;background:#131b13;color:#f6f7f2;min-width:0;transition:opacity var(--t-mid) var(--ease),transform var(--t-mid) var(--ease),border-color var(--t-mid) var(--ease)}
-.hh-card:focus-visible{outline:2px solid #c5f476;outline-offset:3px}
-.hh-web{grid-area:web}.hh-media{grid-area:media}.hh-nfc{grid-area:nfc}.hh-forecast{grid-area:forecast}
-.hh-archive{grid-area:archive;justify-self:center;width:min(250px,100%)}
-.hh-card-top{display:flex;justify-content:space-between;align-items:center;font:8px ui-monospace,SFMono-Regular,monospace;letter-spacing:1.4px;color:#9eab92}
-.hh-card-top svg{color:#c5f476;transition:transform var(--t-fast) var(--ease)}
-.hh-card:hover .hh-card-top svg,.hh-card:focus-visible .hh-card-top svg{transform:translate(2px,-2px)}
-.hh-card-text{font-size:12px;line-height:1.35;color:#dfe5d7}
-.is-cycling .hh-card{opacity:.5}
-.is-cycling .hh-card.is-on{opacity:1;transform:translateY(-4px);border-color:#c5f47680}
-.hh-caption{grid-column:1/-1;justify-self:center;margin-top:4px;font:8px ui-monospace,SFMono-Regular,monospace;letter-spacing:1.4px;color:#6e7b62;text-align:center}
-
-/* Miniature: disegnate nel loro stato finale. */
-.hhv{position:relative;height:78px;border-radius:7px;background:#101510;border:1px solid #d4ddc914;overflow:hidden;display:block}
-.hhv-bar{display:flex;gap:3px;padding:4px 6px;border-bottom:1px solid #d4ddc914}.hhv-bar i{width:4px;height:4px;border-radius:50%;background:#6e7b62}
-.hhv-page{position:absolute;inset:13px 0 0}
-.w-nav{position:absolute;left:8px;top:5px;font:6px ui-monospace,monospace;letter-spacing:1.2px;color:#c5f476}
-.w-watch{position:absolute;left:9px;top:19px;width:30px;height:30px;border-radius:50%;border:2px solid #c5f476;display:grid;place-items:center}
-.w-watch i{width:2px;height:10px;background:#f6f7f2;border-radius:1px;transform:translateY(-4px) rotate(35deg);transform-origin:bottom}
-.w-line{position:absolute;left:48px;top:22px;width:52%;height:5px;border-radius:3px;background:#d4ddc94d}
-.w-line.short{top:32px;width:32%;background:#d4ddc926}
-.w-btn{position:absolute;left:48px;top:44px;width:34px;height:9px;border-radius:3px;background:#c5f476}
-
-.n-card{position:absolute;left:14%;top:22px;width:50px;height:32px;border-radius:5px;background:linear-gradient(135deg,#c5f476,#7b9262);transform:translateX(6px) rotate(-8deg);display:grid;place-items:center}
-.n-card b{font:700 7px ui-monospace,monospace;letter-spacing:1px;color:#131b13}
-.n-phone{position:absolute;right:16%;top:7px;width:36px;height:62px;border:2px solid #6e7b62;border-radius:8px;background:#f6f7f2}
-.n-ring{position:absolute;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid #c5f476;opacity:0}
-.n-screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.n-screen b{font:700 15px Arial,sans-serif;color:#7b9262;line-height:1}.n-screen small{font-size:5px;letter-spacing:.5px;color:#7b9262}
-
-.m-frame{position:absolute;left:14px;right:14px;top:9px;height:50px;border-radius:4px;overflow:hidden;background:#e9ede2}
-.m-slide{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 9px}
-.m-old{background:#e9ede2;flex-direction:column;align-items:flex-start;justify-content:center;transform:translateX(-105%)}
-.m-new{background:#f6f7f2}
-.m-new>span:last-child{flex:1;display:flex;flex-direction:column;gap:5px}
-.m-watch{width:28px;height:28px;flex:none;border-radius:50%;border:2px solid #131b13;display:grid;place-items:center}
-.m-watch i{width:2px;height:9px;background:#7b9262;transform:translateY(-3px) rotate(-40deg);transform-origin:bottom}
-.m-line{display:block;height:4px;width:80%;border-radius:2px;background:#6e7b62}.m-line.short{width:50%;background:#d4ddc9}
-.m-old .m-line{margin:3px 0}
-.m-dots{position:absolute;left:0;right:0;bottom:6px;display:flex;justify-content:center;gap:4px}.m-dots i{width:4px;height:4px;border-radius:50%;background:#6e7b62}.m-dots i:nth-child(2){background:#c5f476}
-
-.hhv-archive{display:flex;flex-direction:column;gap:5px;padding:7px 8px}
-.a-search{display:flex;align-items:center;gap:5px;height:16px;padding:0 7px;border-radius:8px;background:#f6f7f20f;color:#c5f476}
-.a-search em{font:normal 7px ui-monospace,monospace;color:#c8d0bf;white-space:nowrap;overflow:hidden}
-.a-row{display:block;height:9px;border-radius:3px;background:#d4ddc91a}
-.a-hit{display:flex;align-items:center;gap:5px;height:13px;padding:0 6px;background:#c5f4761f;border:1px solid #c5f47666;font:6.5px ui-monospace,monospace;color:#c5f476;white-space:nowrap;overflow:hidden}
-.a-hit i{width:4px;height:4px;flex:none;border-radius:50%;background:#c5f476}
-
-.f-bars{position:absolute;left:10px;right:10px;top:9px;bottom:17px;display:flex;align-items:flex-end;gap:5px;border-bottom:1px solid #d4ddc926}
-.f-bars i{flex:1;border-radius:2px 2px 0 0;background:#7b9262;transform-origin:bottom}
-.f-bars i.f-next{background:#c5f47626;border:1px dashed #c5f476;border-bottom:0}
-.f-tag{position:absolute;right:10px;bottom:4px;font:6.5px ui-monospace,monospace;letter-spacing:.8px;color:#c5f476}
-
-/* In onda: la scheda accesa ricostruisce la sua miniatura. Inizio e fine netti, nessuna oscillazione continua. */
-@keyframes hh-up{from{opacity:0;transform:translateY(7px)}}
-@keyframes hh-pop{from{opacity:0;transform:scale(.6)}}
-@keyframes hh-fade{from{opacity:0}}
-@keyframes hh-grow{from{transform:scaleY(0)}}
-@keyframes hh-tap{0%{transform:translateX(-10px) rotate(-8deg)}45%{transform:translateX(26px) rotate(-3deg)}70%,100%{transform:translateX(6px) rotate(-8deg)}}
-@keyframes hh-ring{0%,40%{opacity:0;transform:scale(.6)}55%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
-@keyframes hh-out{from{transform:translateX(0)}to{transform:translateX(-105%)}}
-@keyframes hh-in{from{transform:translateX(105%)}}
-@keyframes hh-type{from{opacity:0;transform:translateX(-6px)}}
-.is-on .w-nav{animation:hh-up .45s var(--ease) .1s backwards}
-.is-on .w-watch{animation:hh-pop .5s var(--ease) .25s backwards}
-.is-on .w-line{animation:hh-up .45s var(--ease) .45s backwards}
-.is-on .w-line.short{animation-delay:.55s}
-.is-on .w-btn{animation:hh-pop .45s var(--ease) .75s backwards}
-.is-on .n-card{animation:hh-tap 1.3s var(--ease) .15s backwards}
-.is-on .n-ring{animation:hh-ring 1.3s ease-out .15s backwards}
-.is-on .n-screen{animation:hh-fade .4s var(--ease) .75s backwards}
-.is-on .m-old{animation:hh-out .7s var(--ease) .45s backwards}
-.is-on .m-new{animation:hh-in .7s var(--ease) .45s backwards}
-.is-on .m-watch{animation:hh-pop .45s var(--ease) 1s backwards}
-.is-on .a-search em{animation:hh-type .6s var(--ease) .15s backwards}
-.is-on .a-row{animation:hh-up .4s var(--ease) .6s backwards}
-.is-on .a-row:nth-of-type(4){animation-delay:.75s}
-.is-on .a-hit{animation:hh-pop .45s var(--ease) 1.05s backwards}
-.is-on .f-bars i{animation:hh-grow .5s var(--ease) backwards}
-.is-on .f-bars i:nth-child(2){animation-delay:.07s}.is-on .f-bars i:nth-child(3){animation-delay:.14s}.is-on .f-bars i:nth-child(4){animation-delay:.21s}.is-on .f-bars i:nth-child(5){animation-delay:.28s}
-.is-on .f-bars i.f-next{animation:hh-grow .6s var(--ease) .65s backwards}
-.is-on .f-tag{animation:hh-up .4s var(--ease) 1.05s backwards}
+/* Scena: Otto da solo, grande. Il testo sta sopra al canvas, che sconfina dal suo riquadro. */
+.hh-copy{position:relative;z-index:1}
+.hh-scene{position:relative;min-width:0;animation:hh-otto-in .8s var(--ease) .2s backwards}
+.hh-scene:before{content:'';position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(ellipse,#c5f47617,transparent 66%);pointer-events:none}
 
 /* Striscia sotto l'hero: i mondi a cui si rivolge Carlo. */
 .hh-strip>.wrap{gap:18px}
 .hh-strip b{white-space:nowrap}
 
 @media(max-width:1150px){
-  .hh-scene{grid-template-columns:1fr 140px 1fr;gap:12px 10px}
-  .hh-otto .otto{scale:.82}
-  .hh-card{padding:10px}
-  .hh-card-text{font-size:11px}
   .hh-copy>p{font-size:15px}
+  .hh-scene:before{width:460px;height:460px;margin:-230px 0 0 -230px}
 }
 @media(max-width:1050px){
   .hh-strip>.wrap{flex-wrap:wrap;justify-content:center;column-gap:26px;row-gap:12px}
   .hh-strip>.wrap>span{width:100%;text-align:center}
 }
 @media(max-width:900px){
-  .hh-scene{max-width:640px;width:100%;margin-inline:auto;grid-template-columns:1fr 170px 1fr}
-  .hh-otto .otto{scale:1}
+  .hh-layout{gap:26px}
+  .hh-scene{max-width:640px;width:100%;margin-inline:auto}
+  .hh-scene:before{width:380px;height:380px;margin:-190px 0 0 -190px}
 }
 @media(prefers-reduced-motion:reduce){
   .hh-hero *,.hh-hero *:before{animation:none!important;transition:none!important}
 }
-
-/* niente orologi disegnati: nell'anteprima del sito resta un disco pieno, come nella pagina Siti web */
-.w-watch{border:0;background:radial-gradient(circle at 35% 35%,#e3f7b8,#c5f476 55%,#86a356)}.w-watch i{display:none}
