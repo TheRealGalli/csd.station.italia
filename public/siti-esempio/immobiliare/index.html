@@ -9,302 +9,293 @@
 <link rel="icon" type="image/svg+xml" href="assets/solatio-icona.svg">
 <link rel="preload" href="assets/DMSerifDisplay.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/Manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="foto/terra-giorno.webp" as="image">
-<link rel="stylesheet" href="stile.css?v=2">
+<link rel="preload" href="foto/terra-giorno.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="stile.css?v=3">
+<style>html{background:#F3EFE6}</style>
 </head>
 <body>
 <canvas class="parete" aria-hidden="true"></canvas>
 
 <header class="testata" id="su">
- <a class="marchio" href="#su" aria-label="Solatìo, case in Maremma: torna su">
-  <!-- segno del marchio (marchio/solatio-segno.svg): sole terracotta dietro il crinale; il crinale prende il colore del testo -->
-  <svg class="segno" viewBox="0 9 48 36" aria-hidden="true"><circle cx="26" cy="23" r="13" fill="#AE6F50"/><path d="M0,40 C7,31 14,28.5 20.5,32.5 C23,34 24.5,34.2 27,31.5 C33,24.5 41,24 48,32 V44 H0 Z" fill="currentColor"/></svg>
-  <span class="logo"><b>Solatìo</b><small>Case in Maremma</small></span>
- </a>
- <span class="concept" title="Sito d'esempio: attività, casa e dati sono inventati">Concept</span>
- <nav class="menu" id="menu" aria-label="Sezioni">
-  <a href="#casa">La casa</a>
-  <a href="#ambienti">Ambienti</a>
-  <a href="#pianta">Planimetria</a>
-  <a href="#zona">Zona</a>
-  <a href="#agenzia">Agenzia</a>
-  <a href="#contatti">Contatti</a>
-  <a class="menu-visita" href="#visita">Richiedi una visita</a>
- </nav>
- <button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><i aria-hidden="true"></i></button>
+<a class="marchio" href="#su" aria-label="Solatìo, case in Maremma: torna su">
+<svg class="segno" viewBox="0 9 48 36" aria-hidden="true"><circle cx="26" cy="23" r="13" fill="#AE6F50"/><path d="M0,40 C7,31 14,28.5 20.5,32.5 C23,34 24.5,34.2 27,31.5 C33,24.5 41,24 48,32 V44 H0 Z" fill="currentColor"/></svg>
+<span class="logo"><b>Solatìo</b><small>Case in Maremma</small></span>
+</a>
+<span class="concept" title="Sito d'esempio: attività, casa e dati sono inventati">Concept</span>
+<nav class="menu" id="menu" aria-label="Sezioni">
+<a href="#casa">La casa</a>
+<a href="#ambienti">Ambienti</a>
+<a href="#pianta">Planimetria</a>
+<a href="#zona">Zona</a>
+<a href="#agenzia">Agenzia</a>
+<a href="#contatti">Contatti</a>
+<a class="menu-visita" href="#visita">Richiedi una visita</a>
+</nav>
+<button class="apri-menu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Apri il menu"><i aria-hidden="true"></i></button>
 </header>
 
 <main>
- <!-- La giornata: la casa dall'alba alla sera, mentre si scorre. I titoli sorgono da dietro le montagne. -->
- <section class="giornata" aria-label="Casa dell'Ulivo, dalla mattina alla sera">
-  <div class="palco">
-   <div class="scena" aria-hidden="true">
-    <div class="cielo-alto giorno"></div><div class="cielo-alto sera"></div>
-    <div class="cielo giorno"><img src="foto/cielo-giorno.webp" alt="" decoding="sync"></div>
-    <div class="cielo sera"><img src="foto/cielo-sera.webp" alt="" decoding="sync"></div>
-    <i class="sole"></i>
-    <div class="titolo-monte tm0"><span class="r"><span>Casa</span></span><span class="r"><span>dell'Ulivo</span></span></div>
-    <div class="titolo-monte tm1"><span class="r"><span>Mattina.</span></span></div>
-    <div class="titolo-monte tm2"><span class="r"><span>Mezzogiorno.</span></span></div>
-    <div class="titolo-monte tm3"><span class="r"><span>Pomeriggio.</span></span></div>
-    <div class="titolo-monte tm4"><span class="r"><span>Sera.</span></span></div>
-    <img class="terra giorno" src="foto/terra-giorno.webp" alt="" decoding="sync">
-    <img class="terra spenta" src="foto/terra-spenta.webp" alt="" decoding="sync">
-    <img class="terra accesa" src="foto/terra-accesa.webp" alt="" decoding="sync">
-    <div class="velo-mattino"></div><div class="velo-basso"></div>
-   </div>
-   <h1 class="sr-only">Casa dell'Ulivo, villa su un piano tra gli ulivi a Magliano in Toscana</h1>
-   <p class="hero-occhiello">In vendita · Magliano in Toscana</p>
-   <div class="hero-basso">
-    <p>Villa su un piano tra gli ulivi.<br>145 m², giardino di 1.800 m², vista sulle colline.</p>
-    <div class="azioni">
-     <a class="tasto pieno" href="#visita">Richiedi una visita</a>
-     <a class="tasto chiaro" href="#ambienti">Guarda gli ambienti</a>
-    </div>
-    <p class="scorri" aria-hidden="true"><span>Scorri</span><i></i></p>
-   </div>
-   <div class="ora" aria-live="off">
-    <div class="ora-righe">
-     <div class="ora-r o1"><b>07:30</b><p>Il sole entra in camera da est.<span class="piu"> Colazione in terrazza.</span></p></div>
-     <div class="ora-r o2"><b>13:00</b><p>Muri spessi: dentro resta fresco.<span class="piu"> Vetri basso emissivi.</span></p></div>
-     <div class="ora-r o3"><b>17:30</b><p>Luce calda sul rovere.<span class="piu"> Il soggiorno guarda le colline.</span></p></div>
-     <div class="ora-r o4"><b>20:45</b><p>La casa si accende. Fuori, i grilli.</p></div>
-    </div>
-    <div class="ora-linea"><i></i></div>
-   </div>
-  </div>
- </section>
+<section class="giornata" aria-label="Casa dell'Ulivo, dalla mattina alla sera">
+<div class="palco">
+<div class="scena" aria-hidden="true">
+<div class="cielo-alto giorno"></div><div class="cielo-alto sera"></div>
+<div class="cielo giorno"><img src="foto/cielo-giorno.webp" alt="" decoding="sync"></div>
+<div class="cielo sera"><img src="foto/cielo-sera.webp" alt="" decoding="sync"></div>
+<i class="sole"></i>
+<div class="titolo-monte tm0"><span class="r"><span>Casa</span></span><span class="r"><span>dell'Ulivo</span></span></div>
+<div class="titolo-monte tm1"><span class="r"><span>Mattina.</span></span></div>
+<div class="titolo-monte tm2"><span class="r"><span>Mezzogiorno.</span></span></div>
+<div class="titolo-monte tm3"><span class="r"><span>Pomeriggio.</span></span></div>
+<div class="titolo-monte tm4"><span class="r"><span>Sera.</span></span></div>
+<img class="terra giorno" src="foto/terra-giorno.webp" alt="" decoding="sync">
+<img class="terra spenta" src="foto/terra-spenta.webp" alt="" decoding="sync">
+<img class="terra accesa" data-src="foto/terra-accesa.webp" alt="">
+<div class="velo-mattino"></div><div class="velo-basso"></div>
+</div>
+<h1 class="sr-only">Casa dell'Ulivo, villa su un piano tra gli ulivi a Magliano in Toscana</h1>
+<p class="hero-occhiello">In vendita · Magliano in Toscana</p>
+<div class="hero-basso">
+<p>Villa su un piano tra gli ulivi.<br>145 m², giardino di 1.800 m², vista sulle colline.</p>
+<div class="azioni">
+<a class="tasto pieno" href="#visita">Richiedi una visita</a>
+<a class="tasto chiaro" href="#ambienti">Guarda gli ambienti</a>
+</div>
+<p class="scorri" aria-hidden="true"><span>Scorri</span><i></i></p>
+</div>
+<div class="ora" aria-live="off">
+<div class="ora-righe">
+<div class="ora-r o1"><b>07:30</b><p>Il sole entra in camera da est.<span class="piu"> Colazione in terrazza.</span></p></div>
+<div class="ora-r o2"><b>13:00</b><p>Muri spessi: dentro resta fresco.<span class="piu"> Vetri basso emissivi.</span></p></div>
+<div class="ora-r o3"><b>17:30</b><p>Luce calda sul rovere.<span class="piu"> Il soggiorno guarda le colline.</span></p></div>
+<div class="ora-r o4"><b>20:45</b><p>La casa si accende. Fuori, i grilli.</p></div>
+</div>
+<div class="ora-linea"><i></i></div>
+</div>
+</div>
+</section>
 
- <!-- I numeri dell'immobile -->
- <section class="numeri" id="casa" aria-labelledby="t-numeri">
-  <div class="largo">
-   <p class="occhiello rivela">Rif. SL-214 · Nuova costruzione</p>
-   <h2 id="t-numeri" class="titolo rivela"><span class="r"><span>La casa</span></span><span class="r"><span>in sei numeri.</span></span></h2>
-   <ul class="cifre">
-    <li class="rivela"><b data-conta="145">145</b><span>m² commerciali</span></li>
-    <li class="rivela"><b data-conta="4">4</b><span>locali: soggiorno, studio e due camere</span></li>
-    <li class="rivela"><b data-conta="2">2</b><span>bagni, uno in camera</span></li>
-    <li class="rivela"><b>A4</b><span>classe energetica, pompa di calore e fotovoltaico</span></li>
-    <li class="rivela"><b>1</b><span>livello, tutto al piano terra</span></li>
-    <li class="rivela"><b data-conta="1800" data-migliaia="1">1.800</b><span>m² di giardino con ulivi</span></li>
-   </ul>
-   <div class="prezzo rivela">
-    <p class="prezzo-dato"><span>Prezzo</span><b>Trattativa riservata</b></p>
-    <p class="energia">Classe A4 · EP<sub>gl,nren</sub> 18 kWh/m² anno</p>
-   </div>
-  </div>
- </section>
+<section class="numeri" id="casa" aria-labelledby="t-numeri">
+<div class="largo">
+<p class="occhiello rivela">Rif. SL-214 · Nuova costruzione</p>
+<h2 id="t-numeri" class="titolo rivela"><span class="r"><span>La casa</span></span><span class="r"><span>in sei numeri.</span></span></h2>
+<ul class="cifre">
+<li class="rivela"><b data-conta="145">145</b><span>m² commerciali</span></li>
+<li class="rivela"><b data-conta="4">4</b><span>locali: soggiorno, studio e due camere</span></li>
+<li class="rivela"><b data-conta="2">2</b><span>bagni, uno in camera</span></li>
+<li class="rivela"><b>A4</b><span>classe energetica, pompa di calore e fotovoltaico</span></li>
+<li class="rivela"><b>1</b><span>livello, tutto al piano terra</span></li>
+<li class="rivela"><b data-conta="1800" data-migliaia="1">1.800</b><span>m² di giardino con ulivi</span></li>
+</ul>
+<div class="prezzo rivela">
+<p class="prezzo-dato"><span>Prezzo</span><b>Trattativa riservata</b></p>
+<p class="energia">Classe A4 · EP<sub>gl,nren</sub> 18 kWh/m² anno</p>
+</div>
+</div>
+</section>
 
- <!-- Gli ambienti: la stanza che si disegna, poi poche foto grandi -->
- <section class="ambienti" id="ambienti" aria-labelledby="t-ambienti">
-  <div class="stanza">
-   <div class="stanza-palco">
-    <div class="stanza-testo">
-     <p class="occhiello">Ambienti · Soggiorno e cucina, 52 m²</p>
-     <h2 id="t-ambienti" class="titolo"><span class="r"><span>La stanza c'è.</span></span><span class="r"><span>Il resto lo</span></span><span class="r"><span>immaginiamo.</span></span></h2>
-     <p class="corpo">Tre vetrate a tutta altezza sul giardino. La vedi vuota, com'è oggi, poi arredata in una proposta creata con IA.</p>
-    </div>
-    <figure class="stanza-foto">
-     <div class="quadro">
-      <img class="vuota" src="foto/vuota.webp" alt="Il soggiorno vuoto, con la vetrata sul giardino" loading="lazy" decoding="async">
-      <svg class="ricalco" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g></g></svg>
-      <div class="arredo"><div class="arredo-dentro"><img src="foto/arredata.webp" alt="Lo stesso soggiorno arredato con cucina a isola in rovere" loading="lazy" decoding="async"></div></div>
-      <i class="lama" aria-hidden="true"></i>
-      <span class="targa t-oggi">Com'è oggi</span>
-      <span class="targa t-ia">Proposta d'arredo con IA</span>
-     </div>
-    </figure>
-   </div>
-  </div>
+<section class="ambienti" id="ambienti" aria-labelledby="t-ambienti">
+<div class="stanza">
+<div class="stanza-palco">
+<div class="stanza-testo">
+<p class="occhiello">Ambienti · Soggiorno e cucina, 52 m²</p>
+<h2 id="t-ambienti" class="titolo"><span class="r"><span>La stanza c'è.</span></span><span class="r"><span>Il resto lo</span></span><span class="r"><span>immaginiamo.</span></span></h2>
+<p class="corpo">Tre vetrate a tutta altezza sul giardino. La vedi vuota, com'è oggi, poi arredata in una proposta creata con IA.</p>
+</div>
+<figure class="stanza-foto">
+<div class="quadro">
+<img class="vuota" data-src="foto/vuota.webp" alt="Il soggiorno vuoto, con la vetrata sul giardino" width="1600" height="900">
+<svg class="ricalco" viewBox="0 0 1672 941" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g></g></svg>
+<div class="arredo"><div class="arredo-dentro"><img data-src="foto/arredata.webp" alt="Lo stesso soggiorno arredato con cucina a isola in rovere" width="1600" height="900"></div></div>
+<i class="lama" aria-hidden="true"></i>
+<span class="targa t-oggi">Com'è oggi</span>
+<span class="targa t-ia">Proposta d'arredo con IA</span>
+</div>
+</figure>
+</div>
+</div>
 
-  <div class="largo coppia">
-   <figure class="foto-grande rivela">
-    <div class="cornice"><img src="foto/terrazza.webp" alt="La terrazza in pietra chiara davanti alle vetrate" loading="lazy" decoding="async" width="987" height="593"><i class="lama" aria-hidden="true"></i></div>
-    <figcaption><b>Terrazza, 37 m²</b><span>Pietra chiara, esposta a sud-ovest. Si apre dal soggiorno.</span></figcaption>
-   </figure>
-   <figure class="foto-grande rivela">
-    <div class="cornice"><img src="foto/giardino.webp" alt="Il giardino con l'ulivo, la lavanda e il vialetto in pietra" loading="lazy" decoding="async" width="869" height="640"><i class="lama" aria-hidden="true"></i></div>
-    <figcaption><b>Giardino, 1.800 m²</b><span>Un ulivo secolare, lavanda e rosmarino, muretto a secco.</span></figcaption>
-   </figure>
-  </div>
- </section>
+<div class="largo coppia">
+<figure class="foto-grande rivela">
+<div class="cornice"><img data-src="foto/terrazza.webp" alt="La terrazza in pietra chiara davanti alle vetrate" width="987" height="593"><i class="lama" aria-hidden="true"></i></div>
+<figcaption><b>Terrazza, 37 m²</b><span>Pietra chiara, esposta a sud-ovest. Si apre dal soggiorno.</span></figcaption>
+</figure>
+<figure class="foto-grande rivela">
+<div class="cornice"><img data-src="foto/giardino.webp" alt="Il giardino con l'ulivo, la lavanda e il vialetto in pietra" width="869" height="640"><i class="lama" aria-hidden="true"></i></div>
+<figcaption><b>Giardino, 1.800 m²</b><span>Un ulivo secolare, lavanda e rosmarino, muretto a secco.</span></figcaption>
+</figure>
+</div>
+</section>
 
- <!-- Planimetria -->
- <section class="pianta" id="pianta" aria-labelledby="t-pianta">
-  <div class="largo pianta-griglia">
-   <div class="pianta-testo">
-    <p class="occhiello rivela">Planimetria</p>
-    <h2 id="t-pianta" class="titolo rivela"><span class="r"><span>Tutto</span></span><span class="r"><span>su un piano.</span></span></h2>
-    <ol class="vani rivela">
-     <li><i>1</i><span>Soggiorno e cucina</span><b>52 m²</b></li>
-     <li><i>2</i><span>Studio</span><b>16 m²</b></li>
-     <li><i>3</i><span>Camera padronale</span><b>18 m²</b></li>
-     <li><i>4</i><span>Bagno in camera</span><b>6 m²</b></li>
-     <li><i>5</i><span>Camera</span><b>14 m²</b></li>
-     <li><i>6</i><span>Bagno</span><b>6 m²</b></li>
-     <li><i>7</i><span>Ingresso e disimpegno</span><b>21 m²</b></li>
-     <li><i>8</i><span>Lavanderia</span><b>5 m²</b></li>
-     <li class="fuori"><i>T</i><span>Terrazza</span><b>37 m²</b></li>
-    </ol>
-   </div>
-   <figure class="disegno">
-    <svg viewBox="-24 -24 644 556" role="img" aria-label="Planimetria a L: zona notte a sinistra, soggiorno e studio a destra, terrazza davanti">
-     <g class="tratti"></g>
-     <g class="numeri-vani"></g>
-    </svg>
-    <figcaption>Disegno indicativo, misure nette arrotondate.</figcaption>
-   </figure>
-  </div>
- </section>
+<section class="pianta" id="pianta" aria-labelledby="t-pianta">
+<div class="largo pianta-griglia">
+<div class="pianta-testo">
+<p class="occhiello rivela">Planimetria</p>
+<h2 id="t-pianta" class="titolo rivela"><span class="r"><span>Tutto</span></span><span class="r"><span>su un piano.</span></span></h2>
+<ol class="vani rivela">
+<li><i>1</i><span>Soggiorno e cucina</span><b>52 m²</b></li>
+<li><i>2</i><span>Studio</span><b>16 m²</b></li>
+<li><i>3</i><span>Camera padronale</span><b>18 m²</b></li>
+<li><i>4</i><span>Bagno in camera</span><b>6 m²</b></li>
+<li><i>5</i><span>Camera</span><b>14 m²</b></li>
+<li><i>6</i><span>Bagno</span><b>6 m²</b></li>
+<li><i>7</i><span>Ingresso e disimpegno</span><b>21 m²</b></li>
+<li><i>8</i><span>Lavanderia</span><b>5 m²</b></li>
+<li class="fuori"><i>T</i><span>Terrazza</span><b>37 m²</b></li>
+</ol>
+</div>
+<figure class="disegno">
+<svg viewBox="-24 -24 644 556" role="img" aria-label="Planimetria a L: zona notte a sinistra, soggiorno e studio a destra, terrazza davanti">
+<g class="tratti"></g>
+<g class="numeri-vani"></g>
+</svg>
+<figcaption>Disegno indicativo, misure nette arrotondate.</figcaption>
+</figure>
+</div>
+</section>
 
- <!-- La zona -->
- <section class="zona" id="zona" aria-labelledby="t-zona">
-  <div class="largo">
-   <p class="occhiello rivela">La zona</p>
-   <h2 id="t-zona" class="titolo rivela"><span class="r"><span>Tra gli ulivi,</span></span><span class="r"><span>a venti minuti dal mare.</span></span></h2>
-   <p class="corpo rivela">Sulle colline di Magliano in Toscana, a cinque minuti dal paese.<br>L'ultimo chilometro è strada bianca, tra ulivi e muretti a secco.</p>
-   <ul class="distanze rivela">
-    <li><b>5 min</b><span>Magliano in Toscana</span></li>
-    <li><b>20 min</b><span>Mare di Talamone</span></li>
-    <li><b>30 min</b><span>Grosseto</span></li>
-    <li><b>2 h</b><span>Roma</span></li>
-   </ul>
-  </div>
- </section>
+<section class="zona" id="zona" aria-labelledby="t-zona">
+<div class="largo">
+<p class="occhiello rivela">La zona</p>
+<h2 id="t-zona" class="titolo rivela"><span class="r"><span>Tra gli ulivi,</span></span><span class="r"><span>a venti minuti dal mare.</span></span></h2>
+<p class="corpo rivela">Sulle colline di Magliano in Toscana, a cinque minuti dal paese.<br>L'ultimo chilometro è strada bianca, tra ulivi e muretti a secco.</p>
+<ul class="distanze rivela">
+<li><b>5 min</b><span>Magliano in Toscana</span></li>
+<li><b>20 min</b><span>Mare di Talamone</span></li>
+<li><b>30 min</b><span>Grosseto</span></li>
+<li><b>2 h</b><span>Roma</span></li>
+</ul>
+</div>
+</section>
 
- <!-- Richiedi una visita: l'invito principale -->
- <section class="visita" id="visita" aria-labelledby="t-visita">
-  <div class="visita-carta rivela">
-   <p class="occhiello">Visite su appuntamento</p>
-   <h2 id="t-visita" class="titolo"><span class="r"><span>Vieni a vederla</span></span><span class="r"><span>con la sua luce.</span></span></h2>
-   <p class="corpo">Scegli quando preferisci: ti richiamiamo noi per fissare l'orario.</p>
-   <div class="scelte" role="group" aria-label="Quando preferisci la visita">
-    <button type="button" class="scelta" aria-pressed="true">In settimana</button>
-    <button type="button" class="scelta" aria-pressed="false">Sabato</button>
-   </div>
-   <div class="scelte" role="group" aria-label="Con quale luce">
-    <button type="button" class="scelta" aria-pressed="false">Di mattina</button>
-    <button type="button" class="scelta" aria-pressed="true">Al tramonto</button>
-   </div>
-   <button type="button" class="tasto pieno grande finto">Richiedi una visita</button>
-   <p class="avviso" role="status"></p>
-  </div>
- </section>
+<section class="visita" id="visita" aria-labelledby="t-visita">
+<div class="visita-carta rivela">
+<p class="occhiello">Visite su appuntamento</p>
+<h2 id="t-visita" class="titolo"><span class="r"><span>Vieni a vederla</span></span><span class="r"><span>con la sua luce.</span></span></h2>
+<p class="corpo">Scegli quando preferisci: ti richiamiamo noi per fissare l'orario.</p>
+<div class="scelte" role="group" aria-label="Quando preferisci la visita">
+<button type="button" class="scelta" aria-pressed="true">In settimana</button>
+<button type="button" class="scelta" aria-pressed="false">Sabato</button>
+</div>
+<div class="scelte" role="group" aria-label="Con quale luce">
+<button type="button" class="scelta" aria-pressed="false">Di mattina</button>
+<button type="button" class="scelta" aria-pressed="true">Al tramonto</button>
+</div>
+<button type="button" class="tasto pieno grande finto">Richiedi una visita</button>
+<p class="avviso" role="status"></p>
+</div>
+</section>
 
- <!-- Servizi -->
- <section class="servizi" aria-labelledby="t-servizi">
-  <div class="largo">
-   <p class="occhiello rivela">Servizi</p>
-   <h2 id="t-servizi" class="titolo rivela"><span class="r"><span>Cosa facciamo</span></span><span class="r"><span>per chi compra e vende.</span></span></h2>
-   <ul class="schede">
-    <li class="rivela"><i>01</i><b>Visite su appuntamento</b><span>Anche il sabato e al tramonto.<em class="piu"> Una casa si capisce con la sua luce.</em></span></li>
-    <li class="rivela"><i>02</i><b>Documenti pronti</b><span>Planimetria, certificati, catasto.<em class="piu"> Tutto in ordine prima della visita.</em></span></li>
-    <li class="rivela"><i>03</i><b>Valutazione della tua casa</b><span>Sopralluogo e stima scritta.<em class="piu"> Con i prezzi reali della zona.</em></span></li>
-    <li class="rivela"><i>04</i><b>Fino al rogito</b><span>Proposta, mutuo e notaio.<em class="piu"> Ti accompagniamo fino alle chiavi.</em></span></li>
-   </ul>
-  </div>
- </section>
+<section class="servizi" aria-labelledby="t-servizi">
+<div class="largo">
+<p class="occhiello rivela">Servizi</p>
+<h2 id="t-servizi" class="titolo rivela"><span class="r"><span>Cosa facciamo</span></span><span class="r"><span>per chi compra e vende.</span></span></h2>
+<ul class="schede">
+<li class="rivela"><i>01</i><b>Visite su appuntamento</b><span>Anche il sabato e al tramonto.<em class="piu"> Una casa si capisce con la sua luce.</em></span></li>
+<li class="rivela"><i>02</i><b>Documenti pronti</b><span>Planimetria, certificati, catasto.<em class="piu"> Tutto in ordine prima della visita.</em></span></li>
+<li class="rivela"><i>03</i><b>Valutazione della tua casa</b><span>Sopralluogo e stima scritta.<em class="piu"> Con i prezzi reali della zona.</em></span></li>
+<li class="rivela"><i>04</i><b>Fino al rogito</b><span>Proposta, mutuo e notaio.<em class="piu"> Ti accompagniamo fino alle chiavi.</em></span></li>
+</ul>
+</div>
+</section>
 
- <!-- L'agenzia in breve -->
- <section class="agenzia" id="agenzia" aria-labelledby="t-agenzia">
-  <div class="largo agenzia-griglia">
-   <div>
-    <p class="occhiello rivela">L'agenzia</p>
-    <h2 id="t-agenzia" class="titolo rivela"><span class="r"><span>Poche case,</span></span><span class="r"><span>viste di persona.</span></span></h2>
-   </div>
-   <div class="agenzia-testo rivela">
-    <p class="corpo">Solatìo segue case di campagna tra le colline di Magliano e il mare, dal 2009. Ne prendiamo poche alla volta e le visitiamo prima noi, una per una.</p>
-    <ul class="persone">
-     <li><b>Giulia Ferri</b><span>Vendite e visite</span></li>
-     <li><b>Marco Lenzi</b><span>Valutazioni e pratiche</span></li>
-    </ul>
-   </div>
-  </div>
- </section>
+<section class="agenzia" id="agenzia" aria-labelledby="t-agenzia">
+<div class="largo agenzia-griglia">
+<div>
+<p class="occhiello rivela">L'agenzia</p>
+<h2 id="t-agenzia" class="titolo rivela"><span class="r"><span>Poche case,</span></span><span class="r"><span>viste di persona.</span></span></h2>
+</div>
+<div class="agenzia-testo rivela">
+<p class="corpo">Solatìo segue case di campagna tra le colline di Magliano e il mare, dal 2009. Ne prendiamo poche alla volta e le visitiamo prima noi, una per una.</p>
+<ul class="persone">
+<li><b>Giulia Ferri</b><span>Vendite e visite</span></li>
+<li><b>Marco Lenzi</b><span>Valutazioni e pratiche</span></li>
+</ul>
+</div>
+</div>
+</section>
 
- <!-- Orari, dove siamo, contatti -->
- <section class="contatti" id="contatti" aria-labelledby="t-contatti">
-  <div class="largo">
-   <p class="occhiello rivela">Contatti</p>
-   <h2 id="t-contatti" class="titolo rivela"><span class="r"><span>Passa in agenzia.</span></span></h2>
-   <div class="tre">
-    <div class="blocco rivela">
-     <h3>Orari</h3>
-     <dl class="orari">
-      <dt>Lunedì – venerdì</dt><dd>9:00 – 13:00<br>15:30 – 19:00</dd>
-      <dt>Sabato</dt><dd>9:30 – 13:00</dd>
-      <dt>Domenica</dt><dd>Chiuso</dd>
-     </dl>
-     <p class="nota">Visite alle case anche il sabato pomeriggio, su appuntamento.</p>
-    </div>
-    <div class="blocco rivela">
-     <h3>Dove siamo</h3>
-     <div class="mappa">
-      <svg viewBox="0 0 400 270" role="img" aria-label="Disegno della zona: l'agenzia in Via delle Mura, dentro la cinta di Magliano in Toscana, sopra la provinciale">
-       <defs>
-        <pattern id="ulivi" width="18" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><circle cx="5" cy="5" r="3.4" fill="#b9ae8a"/><circle cx="14" cy="13" r="3" fill="#c3b893"/></pattern>
-        <path id="via-mura" d="M 128.4 139 A 100 54 0 0 0 301.6 139"/>
-       </defs>
-       <rect width="400" height="270" fill="#ece5d8"/>
-       <g fill="none" stroke="#e2d8c5" stroke-width="1.5"><path d="M-10 40 C 60 20 120 30 160 14"/><path d="M-10 62 C 50 46 90 52 120 40"/><path d="M290 250 C 330 236 370 240 410 222"/><path d="M250 268 C 310 256 360 262 410 246"/></g>
-       <path d="M8 76 L84 62 L92 128 L14 140 Z" fill="url(#ulivi)" opacity=".9"/>
-       <path d="M346 34 L398 26 L398 96 L352 102 Z" fill="url(#ulivi)" opacity=".9"/>
-       <path d="M300 232 L398 214 L398 270 L306 270 Z" fill="url(#ulivi)" opacity=".75"/>
-       <path d="M-10 226 C 70 206 130 236 210 212 S 330 168 410 178" fill="none" stroke="#d6c9b3" stroke-width="17" stroke-linecap="round"/>
-       <path d="M-10 226 C 70 206 130 236 210 212 S 330 168 410 178" fill="none" stroke="#f8f3ea" stroke-width="10" stroke-linecap="round"/>
-       <path d="M214 184 C 216 196 212 204 210 212" fill="none" stroke="#f8f3ea" stroke-width="7" stroke-linecap="round"/>
-       <path d="M96 88 C 70 92 52 104 30 132" fill="none" stroke="#f8f3ea" stroke-width="6" stroke-linecap="round"/>
-       <ellipse cx="215" cy="112" rx="118" ry="70" fill="#e6dccb"/>
-       <g fill="#dccfb8"><rect x="140" y="74" width="46" height="26" rx="4"/><rect x="196" y="66" width="40" height="30" rx="4"/><rect x="246" y="72" width="44" height="26" rx="4"/><rect x="128" y="112" width="52" height="24" rx="4"/><rect x="244" y="110" width="50" height="22" rx="4"/><rect x="172" y="132" width="34" height="18" rx="4"/><rect x="224" y="132" width="30" height="18" rx="4"/><rect x="298" y="98" width="22" height="26" rx="4"/></g>
-       <g fill="none" stroke="#f8f3ea" stroke-linecap="round"><path d="M214 184 C 214 150 214 128 214 108 C 230 92 270 82 320 76" stroke-width="6.5"/><path d="M96 88 C 140 100 180 104 214 108" stroke-width="5.5"/><use href="#via-mura" stroke-width="6.5"/></g>
-       <circle cx="214" cy="108" r="10" fill="#f8f3ea"/>
-       <ellipse cx="215" cy="112" rx="120" ry="72" fill="none" stroke="#a8916f" stroke-width="5" pathLength="360" stroke-dasharray="86 8 102 8 122 8 26"/>
-       <g fill="#a8916f"><rect x="313" y="142" width="11" height="11" rx="1.5"/><rect x="106" y="142" width="11" height="11" rx="1.5"/><rect x="150" y="44" width="11" height="11" rx="1.5"/><rect x="269" y="44" width="11" height="11" rx="1.5"/><rect x="330" y="106" width="11" height="11" rx="1.5"/></g>
-       <text font-family="HouseSans, Arial" font-size="14" font-weight="600" fill="#8d7b64" dy="-7"><textPath href="#via-mura" startOffset="16%">Via delle Mura</textPath></text>
-       <text x="215" y="28" text-anchor="middle" font-family="HouseSans, Arial" font-size="14" font-weight="700" letter-spacing="2" fill="#8d7b64">MAGLIANO · LE MURA</text>
-       <text x="14" y="258" font-family="HouseSans, Arial" font-size="14" font-weight="600" fill="#8d7b64">SP 9 · verso Grosseto</text>
-       <g transform="translate(297 143)">
-        <ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#6c503a" opacity=".2"/>
-        <path d="M0 0 L -9 -16 H 9 Z" fill="#9c664b"/>
-        <circle cx="0" cy="-34" r="22" fill="#fbf8f1" stroke="#9c664b" stroke-width="3"/>
-        <g transform="translate(-14.4 -51) scale(.6)"><circle cx="26" cy="23" r="13" fill="#AE6F50"/><path d="M0,40 C7,31 14,28.5 20.5,32.5 C23,34 24.5,34.2 27,31.5 C33,24.5 41,24 48,32 V44 H0 Z" fill="#272C29"/></g>
-       </g>
-      </svg>
-     </div>
-     <p class="indirizzo">Via delle Mura 14<br>58051 Magliano in Toscana (GR)</p>
-     <button type="button" class="tasto chiaro finto">Apri in Maps</button>
-    </div>
-    <div class="blocco rivela">
-     <h3>Scrivici o chiama</h3>
-     <div class="contatto">
-      <p><span>Agenzia</span><b class="numero">0564 123 456</b></p>
-      <button type="button" class="tasto pieno finto">Chiama</button>
-     </div>
-     <div class="contatto">
-      <p><span>WhatsApp · rispondiamo in giornata</span><b class="numero">347 123 4567</b></p>
-      <button type="button" class="tasto chiaro finto">Scrivi</button>
-     </div>
-    </div>
-   </div>
-  </div>
- </section>
+<section class="contatti" id="contatti" aria-labelledby="t-contatti">
+<div class="largo">
+<p class="occhiello rivela">Contatti</p>
+<h2 id="t-contatti" class="titolo rivela"><span class="r"><span>Passa in agenzia.</span></span></h2>
+<div class="tre">
+<div class="blocco rivela">
+<h3>Orari</h3>
+<dl class="orari">
+<dt>Lunedì – venerdì</dt><dd>9:00 – 13:00<br>15:30 – 19:00</dd>
+<dt>Sabato</dt><dd>9:30 – 13:00</dd>
+<dt>Domenica</dt><dd>Chiuso</dd>
+</dl>
+<p class="nota">Visite alle case anche il sabato pomeriggio, su appuntamento.</p>
+</div>
+<div class="blocco rivela">
+<h3>Dove siamo</h3>
+<div class="mappa">
+<svg viewBox="0 0 400 270" role="img" aria-label="Disegno della zona: l'agenzia in Via delle Mura, dentro la cinta di Magliano in Toscana, sopra la provinciale">
+<defs>
+<pattern id="ulivi" width="18" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)"><circle cx="5" cy="5" r="3.4" fill="#b9ae8a"/><circle cx="14" cy="13" r="3" fill="#c3b893"/></pattern>
+<path id="via-mura" d="M 128.4 139 A 100 54 0 0 0 301.6 139"/>
+</defs>
+<rect width="400" height="270" fill="#ece5d8"/>
+<g fill="none" stroke="#e2d8c5" stroke-width="1.5"><path d="M-10 40 C 60 20 120 30 160 14"/><path d="M-10 62 C 50 46 90 52 120 40"/><path d="M290 250 C 330 236 370 240 410 222"/><path d="M250 268 C 310 256 360 262 410 246"/></g>
+<path d="M8 76 L84 62 L92 128 L14 140 Z" fill="url(#ulivi)" opacity=".9"/>
+<path d="M346 34 L398 26 L398 96 L352 102 Z" fill="url(#ulivi)" opacity=".9"/>
+<path d="M300 232 L398 214 L398 270 L306 270 Z" fill="url(#ulivi)" opacity=".75"/>
+<path d="M-10 226 C 70 206 130 236 210 212 S 330 168 410 178" fill="none" stroke="#d6c9b3" stroke-width="17" stroke-linecap="round"/>
+<path d="M-10 226 C 70 206 130 236 210 212 S 330 168 410 178" fill="none" stroke="#f8f3ea" stroke-width="10" stroke-linecap="round"/>
+<path d="M214 184 C 216 196 212 204 210 212" fill="none" stroke="#f8f3ea" stroke-width="7" stroke-linecap="round"/>
+<path d="M96 88 C 70 92 52 104 30 132" fill="none" stroke="#f8f3ea" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="215" cy="112" rx="118" ry="70" fill="#e6dccb"/>
+<g fill="#dccfb8"><rect x="140" y="74" width="46" height="26" rx="4"/><rect x="196" y="66" width="40" height="30" rx="4"/><rect x="246" y="72" width="44" height="26" rx="4"/><rect x="128" y="112" width="52" height="24" rx="4"/><rect x="244" y="110" width="50" height="22" rx="4"/><rect x="172" y="132" width="34" height="18" rx="4"/><rect x="224" y="132" width="30" height="18" rx="4"/><rect x="298" y="98" width="22" height="26" rx="4"/></g>
+<g fill="none" stroke="#f8f3ea" stroke-linecap="round"><path d="M214 184 C 214 150 214 128 214 108 C 230 92 270 82 320 76" stroke-width="6.5"/><path d="M96 88 C 140 100 180 104 214 108" stroke-width="5.5"/><use href="#via-mura" stroke-width="6.5"/></g>
+<circle cx="214" cy="108" r="10" fill="#f8f3ea"/>
+<ellipse cx="215" cy="112" rx="120" ry="72" fill="none" stroke="#a8916f" stroke-width="5" pathLength="360" stroke-dasharray="86 8 102 8 122 8 26"/>
+<g fill="#a8916f"><rect x="313" y="142" width="11" height="11" rx="1.5"/><rect x="106" y="142" width="11" height="11" rx="1.5"/><rect x="150" y="44" width="11" height="11" rx="1.5"/><rect x="269" y="44" width="11" height="11" rx="1.5"/><rect x="330" y="106" width="11" height="11" rx="1.5"/></g>
+<text font-family="HouseSans, Arial" font-size="14" font-weight="600" fill="#8d7b64" dy="-7"><textPath href="#via-mura" startOffset="16%">Via delle Mura</textPath></text>
+<text x="215" y="28" text-anchor="middle" font-family="HouseSans, Arial" font-size="14" font-weight="700" letter-spacing="2" fill="#8d7b64">MAGLIANO · LE MURA</text>
+<text x="14" y="258" font-family="HouseSans, Arial" font-size="14" font-weight="600" fill="#8d7b64">SP 9 · verso Grosseto</text>
+<g transform="translate(297 143)">
+<ellipse cx="0" cy="2" rx="9" ry="3.5" fill="#6c503a" opacity=".2"/>
+<path d="M0 0 L -9 -16 H 9 Z" fill="#9c664b"/>
+<circle cx="0" cy="-34" r="22" fill="#fbf8f1" stroke="#9c664b" stroke-width="3"/>
+<g transform="translate(-14.4 -51) scale(.6)"><circle cx="26" cy="23" r="13" fill="#AE6F50"/><path d="M0,40 C7,31 14,28.5 20.5,32.5 C23,34 24.5,34.2 27,31.5 C33,24.5 41,24 48,32 V44 H0 Z" fill="#272C29"/></g>
+</g>
+</svg>
+</div>
+<p class="indirizzo">Via delle Mura 14<br>58051 Magliano in Toscana (GR)</p>
+<button type="button" class="tasto chiaro finto">Apri in Maps</button>
+</div>
+<div class="blocco rivela">
+<h3>Scrivici o chiama</h3>
+<div class="contatto">
+<p><span>Agenzia</span><b class="numero">+39 000 000 0000</b></p>
+<button type="button" class="tasto pieno finto">Chiama</button>
+</div>
+<div class="contatto">
+<p><span>WhatsApp · rispondiamo in giornata</span><b class="numero">+39 000 000 0000</b></p>
+<button type="button" class="tasto chiaro finto">Scrivi</button>
+</div>
+</div>
+</div>
+</div>
+</section>
 </main>
 
 <footer class="piede">
- <div class="largo">
-  <div class="piede-alto">
-   <!-- marchio completo (marchio/solatio-completo.svg), con i caratteri del sito -->
-   <a class="marchio-piede" href="#su" aria-label="Solatìo, case in Maremma: torna su">
-    <svg viewBox="0 0 250 64" aria-hidden="true"><g transform="translate(0 6)"><circle cx="26" cy="23" r="13" fill="#AE6F50"/><path d="M0,40 C7,31 14,28.5 20.5,32.5 C23,34 24.5,34.2 27,31.5 C33,24.5 41,24 48,32 V44 H0 Z" fill="#272C29"/></g><text x="62" y="38" font-family="HouseSerif,'DM Serif Display',Georgia,serif" font-size="40" letter-spacing="-.4" fill="#272C29">Solatìo</text><text x="63.5" y="58" font-family="HouseSans,Manrope,Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.1" fill="#AE6F50">CASE IN MAREMMA</text></svg>
-   </a>
-   <nav aria-label="Note legali"><a href="#privacy" class="finto">Privacy</a><a href="#cookie" class="finto">Cookie</a></nav>
-  </div>
-  <p>Solatìo Immobiliare S.r.l. · Via delle Mura 14, 58051 Magliano in Toscana (GR) · P.IVA 01234567890</p>
-  <p>Foto e arredi generati con IA, a scopo dimostrativo. Questo sito non usa cookie.</p>
-  <p class="firma"><img src="assets/csd-mark.svg" alt="" width="16" height="16"><span><b>Concept</b> · sito d'esempio di CSD Station. Attività, casa e dati sono inventati.</span></p>
- </div>
+<div class="largo">
+<div class="piede-alto">
+<a class="marchio-piede" href="#su" aria-label="Solatìo, case in Maremma: torna su">
+<svg viewBox="0 0 250 64" aria-hidden="true"><g transform="translate(0 6)"><circle cx="26" cy="23" r="13" fill="#AE6F50"/><path d="M0,40 C7,31 14,28.5 20.5,32.5 C23,34 24.5,34.2 27,31.5 C33,24.5 41,24 48,32 V44 H0 Z" fill="#272C29"/></g><text x="62" y="38" font-family="HouseSerif,'DM Serif Display',Georgia,serif" font-size="40" letter-spacing="-.4" fill="#272C29">Solatìo</text><text x="63.5" y="58" font-family="HouseSans,Manrope,Arial,sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.1" fill="#AE6F50">CASE IN MAREMMA</text></svg>
+</a>
+<nav aria-label="Note legali"><a href="#privacy" class="finto">Privacy</a><a href="#cookie" class="finto">Cookie</a></nav>
+</div>
+<p>Solatìo Immobiliare S.r.l. · Via delle Mura 14, 58051 Magliano in Toscana (GR) · P.IVA 00000000000 · Concept · attività e dati inventati</p>
+<p>Tel. +39 000 000 0000 · info@solatio.example</p>
+<p>Foto e arredi generati con IA, a scopo dimostrativo. Questo sito non usa cookie.</p>
+<p class="firma"><img src="assets/csd-mark.svg" alt="" width="16" height="16"><span><b>Concept</b> · sito d'esempio di CSD Station. Attività, casa e dati sono inventati.</span></p>
+</div>
 </footer>
 <p class="toast" role="status" aria-live="polite"></p>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
