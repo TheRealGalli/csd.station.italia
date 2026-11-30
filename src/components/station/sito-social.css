@@ -239,3 +239,14 @@
 .station-site .ws-chip,.station-site .ws-chip b{white-space:normal;min-width:0}
 .ws-chip b{overflow-wrap:break-word}
 @media(max-width:1023px){.wl-top{grid-template-columns:1fr}}
+
+/* Esempi in attesa: un velo leggero e un invito; finché non si tocca, lo scorrimento resta della pagina */
+.web-browser-stage,.web-phone-view{position:relative}
+.web-browser-stage:not(.is-live) iframe,.web-phone-view:not(.is-live) iframe{pointer-events:none}
+.station-site .web-examples-start{position:absolute;inset:0;display:grid;place-items:end center;padding:0 0 34px;border:0;border-radius:0;background:linear-gradient(#0000 55%,#0b100b73);cursor:pointer;animation:wx-start .4s var(--ease,ease) both}
+.web-examples-start span{display:inline-flex;align-items:center;gap:9px;padding:12px 20px;border-radius:999px;background:#c5f476;color:#14200a;font-size:13px;font-weight:600;box-shadow:0 10px 30px #0006;transition:transform var(--t-fast)}
+.web-examples-start:hover span{transform:translateY(-2px)}
+.web-examples-start span svg{animation:wx-tap 1.8s ease-in-out infinite}
+@keyframes wx-start{from{opacity:0}}
+@keyframes wx-tap{0%,100%{transform:none}50%{transform:translateY(2px) scale(.9)}}
+@media(prefers-reduced-motion:reduce){.web-examples-start,.web-examples-start span svg{animation:none}}

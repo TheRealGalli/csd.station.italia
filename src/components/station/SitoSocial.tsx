@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Camera, Check, Globe, MessageSquare, Monitor, Nfc, Search, ShieldCheck, Smartphone, Users, Wallet, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Camera, Check, Globe, MessageSquare, Monitor, Nfc, Search, ShieldCheck, Smartphone, Users, Wallet, X, Pointer } from 'lucide-react';
 import { servicePaths } from '@/seo/routes';
 import { MotionVideo, SiteMock } from './SitoSocialMocks';
 import { CountUp, Reveal } from './motion';
@@ -37,7 +37,7 @@ const examples = [
 const exampleSrc = (key: string) => `/siti-esempio/${key}/index.html`;
 
 function SiteExamples() {
-  const [i, setI] = useState(0), [phone, setPhone] = useState(true), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
+  const [i, setI] = useState(0), [phone, setPhone] = useState(false), [live, setLive] = useState(false), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
   const stage = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null);
   const example = examples[i], src = exampleSrc(example.key);
   useEffect(() => {
@@ -52,21 +52,26 @@ function SiteExamples() {
     const hello = (e: MessageEvent) => { if (e.data?.csd === 'hello' && e.source === frame.current?.contentWindow) tell(); };
     tell(); window.addEventListener('message', hello); return () => window.removeEventListener('message', hello);
   }, [visible, i, near, phone]);
+  // finché non lo si tocca il sito d'esempio non prende lo scorrimento: la rotella continua a muovere la pagina vera.
+  // Uscendo dallo schermo o cambiando esempio torna in attesa.
+  useEffect(() => { if (!visible) setLive(false); }, [visible]);
+  useEffect(() => { setLive(false); }, [i, phone]);
+  const start = near && !live && <button type="button" className="web-examples-start" onClick={() => setLive(true)}><span><Pointer size={16} aria-hidden="true"/>Tocca per provare il sito</span></button>;
   // cambiando vista il sito viene ricaricato alla nuova larghezza: è il modo onesto di mostrare la versione telefono
   const site = near && <iframe key={example.key + (phone ? '-t' : '-c')} ref={frame} src={src} title={`Sito d’esempio: ${example.label}, vista da ${phone ? 'telefono' : 'computer'}`}/>;
   return <section className="web-examples wrap" id="esempi">
-    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Siti veri, da provare qui dentro: scorri, da telefono o da computer. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
+    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Siti veri, da provare qui dentro: toccane uno e scorri, da computer o da telefono. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
     <div className="web-examples-bar">
       <div className="web-examples-tabs" role="group" aria-label="Sito d’esempio">{examples.map((e, k) => <button key={e.key} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
       <div className="web-examples-device" role="group" aria-label="Vista">
-        <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}><Smartphone size={15} aria-hidden="true"/>Telefono</button>
         <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}><Monitor size={15} aria-hidden="true"/>Computer</button>
+        <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}><Smartphone size={15} aria-hidden="true"/>Telefono</button>
       </div>
     </div>
     <div className={`web-examples-stage ${phone ? 'is-phone' : ''}`} ref={stage}>
       {phone
-        ? <div className={`web-phone ${example.light ? 'is-light' : ''}`}><div className="web-phone-screen" style={{ background: example.bar }}><div className="web-phone-status" aria-hidden="true"><span>9:41</span><em/><i/></div><div className="web-phone-view" style={{ background: example.bg }}>{site}</div><div className="web-phone-home" aria-hidden="true"/></div></div>
-        : <div className="web-browser"><div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b></div><div className="web-browser-stage" style={{ background: example.bg }}>{site}</div></div>}
+        ? <div className={`web-phone ${example.light ? 'is-light' : ''}`}><div className="web-phone-screen" style={{ background: example.bar }}><div className="web-phone-status" aria-hidden="true"><span>9:41</span><em/><i/></div><div className={`web-phone-view ${live ? 'is-live' : ''}`} style={{ background: example.bg }}>{site}{start}</div><div className="web-phone-home" aria-hidden="true"/></div></div>
+        : <div className="web-browser"><div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b></div><div className={`web-browser-stage ${live ? 'is-live' : ''}`} style={{ background: example.bg }}>{site}{start}</div></div>}
     </div>
     <p className="web-examples-open"><a href={src} target="_blank" rel="noreferrer">Apri {example.label.toLowerCase()} a schermo intero <ArrowUpRight size={13}/></a></p>
   </section>;
