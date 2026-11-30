@@ -28,7 +28,7 @@ const sites = [
 // Siti d'esempio: quattro landing vere che scorrono (public/siti-esempio/, fatte nel sistema Video & Slide),
 // da guardare in una cornice da computer o in un telefono. Si carica solo l'esempio scelto, quando la sezione è vicina.
 const examples = [
-  { key: 'gioielleria', label: 'Gioielleria', address: 'la-tua-gioielleria.it', bg: '#070b13' },
+  // la gioielleria entra per prima appena è pronta in public/siti-esempio/gioielleria/
   { key: 'ristorante', label: 'Ristorante', address: 'il-tuo-locale.it', bg: '#201713' },
   { key: 'immobiliare', label: 'Immobiliare', address: 'il-tuo-progetto.it', bg: '#dfd8cd' },
   { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', bg: '#2db7f5' },
@@ -54,7 +54,7 @@ function SiteExamples() {
   // cambiando vista il sito viene ricaricato alla nuova larghezza: è il modo onesto di mostrare la versione telefono
   const site = near && <iframe key={example.key + (phone ? '-t' : '-c')} ref={frame} src={src} title={`Sito d’esempio: ${example.label}, vista da ${phone ? 'telefono' : 'computer'}`}/>;
   return <section className="web-examples wrap" id="esempi">
-    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Quattro siti veri, da provare qui dentro: scorri, da computer o da telefono. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
+    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Siti veri, da provare qui dentro: scorri, da computer o da telefono. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
     <div className="web-examples-bar">
       <div className="web-examples-tabs" role="group" aria-label="Sito d’esempio">{examples.map((e, k) => <button key={e.key} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
       <div className="web-examples-device" role="group" aria-label="Vista">
@@ -64,7 +64,7 @@ function SiteExamples() {
     </div>
     <div className={`web-examples-stage ${phone ? 'is-phone' : ''}`} ref={stage}>
       {phone
-        ? <div className="web-phone"><span className="web-phone-notch" aria-hidden="true"/><div className="web-phone-screen" style={{ background: example.bg }}>{site}</div></div>
+        ? <div className="web-phone"><div className="web-phone-screen" style={{ background: example.bg }}>{site}</div></div>
         : <div className="web-browser"><div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b></div><div className="web-browser-stage" style={{ background: example.bg }}>{site}</div></div>}
     </div>
     <p className="web-examples-open"><a href={src} target="_blank" rel="noreferrer">Apri {example.label.toLowerCase()} a schermo intero <ArrowUpRight size={13}/></a></p>
@@ -108,7 +108,7 @@ function ShoppingList() {
   const format = motion ? 'Sito motion graphic' : 'Sito standard';
   const message = `Ciao Carlo! Ho un’attività (${activity.label.toLowerCase()}) e dalla lista degli upgrade ho scelto: ${format}${chosen.map(f => ', ' + f.name).join('')}. Totale indicato: ${estimate ? 'da ' : ''}${euro(monthly)} al mese. Possiamo parlarne?`;
   return <section className="web-list" id="lista"><div className="wrap">
-    <Reveal className="section-heading"><div><Eyebrow>02 / LA LISTA DEGLI UPGRADE</Eyebrow><h2>Il sito è già completo.<br/><span>Aggiungi solo gli upgrade.</span></h2></div><p>Pagine, testi, gallerie e listini sono compresi nel canone. Gli upgrade sono le funzioni che lavorano dietro il sito: richieste, prenotazioni, AI.</p></Reveal>
+    <Reveal className="section-heading"><div><Eyebrow>03 / LA LISTA DEGLI UPGRADE</Eyebrow><h2>Il sito è già completo.<br/><span>Aggiungi solo gli upgrade.</span></h2></div><p>Pagine, testi, gallerie e listini sono compresi nel canone. Gli upgrade sono le funzioni che lavorano dietro il sito: richieste, prenotazioni, AI.</p></Reveal>
 
     <Reveal className="wl-pick">
       <div className="wl-step"><span>1</span><b>Che attività hai?</b>
@@ -192,7 +192,7 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
       <p className="catalog-note">Il canone comprende dominio intestato alla tua attività, hosting e controllo che il sito sia online. Pagine e contenuti sono compresi; prenotazioni, richieste e AI si aggiungono dalla <a href="#lista">lista degli upgrade</a>.</p>
     </div></section>
 
-    {/* <SiteExamples/> torna quando sono pronti i quattro siti d'esempio veri (non più le slide in cornice) */}
+    <SiteExamples/>
 
     <ShoppingList/>
 
@@ -229,7 +229,7 @@ export function SitoSocialMobile() {
       <div className="mw-price"><strong>{b.price}</strong><span>{b.unit}</span></div>
       <ul className="mw-points">{b.points.map(point => <li key={point}><Check size={15}/>{point}</li>)}</ul>
       <a className="mobile-primary" href={whatsapp(b.cta)} target="_blank" rel="noreferrer">Scrivimi su WhatsApp <ArrowUpRight size={20}/></a>
-      {i === blocks.length - 1 && <a className="mobile-crosslink" href="/video-slide/gioiellerie/index.html" target="_blank" rel="noreferrer"><span>Guarda un esempio dal vivo<small>Una gioielleria, da sfogliare con il dito.</small></span><ArrowUpRight size={20}/></a>}
+      {i === blocks.length - 1 && <a className="mobile-crosslink" href="/siti-esempio/ristorante/index.html" target="_blank" rel="noreferrer"><span>Guarda un sito d’esempio<small>Un ristorante, da scorrere con il dito.</small></span><ArrowUpRight size={20}/></a>}
       {i === blocks.length - 1 && <Link className="mobile-crosslink" to={servicePaths.nfc}><span>Hai già le card NFC?<small>Il primo passo per farti trovare su Google Maps.</small></span><ArrowUpRight size={20}/></Link>}
     </section>)}
   </div>;
