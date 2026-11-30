@@ -37,29 +37,32 @@ const examples = [
 const exampleSrc = (key: string) => `/siti-esempio/${key}/index.html`;
 
 function SiteExamples() {
-  const [i, setI] = useState(0), [phone, setPhone] = useState(false), [live, setLive] = useState(false), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
+  const [i, setI] = useState(0), [phone, setPhone] = useState(false), [live, setLive] = useState(false), [near, setNear] = useState(false), [visible, setVisible] = useState(false), [arrived, setArrived] = useState(false);
   const stage = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null);
   const example = examples[i], src = exampleSrc(example.key);
   useEffect(() => {
     const el = stage.current; if (!el) return;
     const warm = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); warm.disconnect(); } }, { rootMargin: '600px' });
     const seen = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '100px' });
-    warm.observe(el); seen.observe(el); return () => { warm.disconnect(); seen.disconnect(); };
+    // il sito parte quando la cornice è davvero a schermo: la sua animazione d'apertura si vede, non si consuma prima
+    const here = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setArrived(true); here.disconnect(); } }, { threshold: 0.3 });
+    warm.observe(el); seen.observe(el); here.observe(el); return () => { warm.disconnect(); seen.disconnect(); here.disconnect(); };
   }, []);
   // il sito d'esempio chiede se è a schermo: fuori dallo schermo ferma gli effetti continui
   useEffect(() => {
     const tell = () => { try { frame.current?.contentWindow?.postMessage({ csd: 'active', on: visible }, location.origin); } catch { /* non ancora pronto */ } };
     const hello = (e: MessageEvent) => { if (e.data?.csd === 'hello' && e.source === frame.current?.contentWindow) tell(); };
     tell(); window.addEventListener('message', hello); return () => window.removeEventListener('message', hello);
-  }, [visible, i, near, phone]);
+  }, [visible, i, arrived, phone]);
   // finché non lo si tocca il sito d'esempio non prende lo scorrimento: la rotella continua a muovere la pagina vera.
   // Uscendo dallo schermo o cambiando esempio torna in attesa.
   useEffect(() => { if (!visible) setLive(false); }, [visible]);
   useEffect(() => { setLive(false); }, [i, phone]);
-  const start = near && !live && <button type="button" className="web-examples-start" onClick={() => setLive(true)}><span><Pointer size={16} aria-hidden="true"/>Tocca per provare il sito</span></button>;
+  const start = arrived && !live && <button type="button" className="web-examples-start" onClick={() => setLive(true)}><span><Pointer size={16} aria-hidden="true"/>Tocca per provare il sito</span></button>;
   // cambiando vista il sito viene ricaricato alla nuova larghezza: è il modo onesto di mostrare la versione telefono
-  const site = near && <iframe key={example.key + (phone ? '-t' : '-c')} ref={frame} src={src} title={`Sito d’esempio: ${example.label}, vista da ${phone ? 'telefono' : 'computer'}`}/>;
+  const site = arrived && <iframe key={example.key + (phone ? '-t' : '-c')} ref={frame} src={src} title={`Sito d’esempio: ${example.label}, vista da ${phone ? 'telefono' : 'computer'}`}/>;
   return <section className="web-examples wrap" id="esempi">
+    {near && !arrived && <link rel="prefetch" href={src}/>}
     <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Siti veri, da provare qui dentro: toccane uno e scorri, da computer o da telefono. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
     <div className="web-examples-bar">
       <div className="web-examples-tabs" role="group" aria-label="Sito d’esempio">{examples.map((e, k) => <button key={e.key} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
