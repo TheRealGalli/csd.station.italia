@@ -28,7 +28,7 @@ const sites = [
 // Siti d'esempio: quattro landing vere che scorrono (public/siti-esempio/, fatte nel sistema Video & Slide),
 // da guardare in una cornice da computer o in un telefono. Si carica solo l'esempio scelto, quando la sezione è vicina.
 const examples = [
-  // la gioielleria entra per prima appena è pronta in public/siti-esempio/gioielleria/
+  { key: 'gioielleria', label: 'Gioielleria', address: 'la-tua-gioielleria.it', bg: '#070b13' },
   { key: 'ristorante', label: 'Ristorante', address: 'il-tuo-locale.it', bg: '#201713' },
   { key: 'immobiliare', label: 'Immobiliare', address: 'il-tuo-progetto.it', bg: '#dfd8cd' },
   { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', bg: '#2db7f5' },
@@ -229,7 +229,7 @@ export function SitoSocialMobile() {
       <div className="mw-price"><strong>{b.price}</strong><span>{b.unit}</span></div>
       <ul className="mw-points">{b.points.map(point => <li key={point}><Check size={15}/>{point}</li>)}</ul>
       <a className="mobile-primary" href={whatsapp(b.cta)} target="_blank" rel="noreferrer">Scrivimi su WhatsApp <ArrowUpRight size={20}/></a>
-      {i === blocks.length - 1 && <a className="mobile-crosslink" href="/siti-esempio/ristorante/index.html" target="_blank" rel="noreferrer"><span>Guarda un sito d’esempio<small>Un ristorante, da scorrere con il dito.</small></span><ArrowUpRight size={20}/></a>}
+      {i === blocks.length - 1 && <a className="mobile-crosslink" href="/siti-esempio/gioielleria/index.html" target="_blank" rel="noreferrer"><span>Guarda un sito d’esempio<small>Una gioielleria, da scorrere con il dito.</small></span><ArrowUpRight size={20}/></a>}
       {i === blocks.length - 1 && <Link className="mobile-crosslink" to={servicePaths.nfc}><span>Hai già le card NFC?<small>Il primo passo per farti trovare su Google Maps.</small></span><ArrowUpRight size={20}/></Link>}
     </section>)}
   </div>;
