@@ -3,8 +3,7 @@
 .web-preview>div{grid-area:1/1;opacity:0;transform:translateY(16px) scale(.96);transition:opacity .45s,transform .6s var(--ease,cubic-bezier(.2,.8,.2,1))}
 .web-preview>div.on{opacity:1;transform:none}
 .web-preview>div:not(.on){pointer-events:none}
-.web-preview .mk-browser,.web-preview .mk-motion{animation:web-float 7s ease-in-out infinite}
-.web-preview .mk-browser:not(.run),.web-preview .mk-motion:not(.run){animation-play-state:paused}
+.web-preview .mk-browser{animation:product-float 7s ease-in-out infinite}
 @keyframes web-float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-.6em) rotate(-3deg)}}
 
 .web-strip b svg{color:#697b58}
@@ -20,11 +19,10 @@
 .web-card .price-row{flex-wrap:wrap;row-gap:2px}
 .web-card .price-row strong{white-space:nowrap}
 /* il browser del sito standard esce dalla scheda, sopra e sotto, come appoggiato sopra */
-.web-card{overflow:visible;position:relative;z-index:2}
-.web-card-head .mk-browser{transform:rotate(-4deg) translateY(-1.3em) scale(1.22);box-shadow:1.4em 1.8em 3.4em #0009;transition:transform .5s var(--ease,ease)}
-.web-card:hover .web-card-head .mk-browser{transform:rotate(-2.5deg) translateY(-1.7em) scale(1.26)}
-.web-card-head .mk-motion{width:25em;height:16.5em;transform:rotate(-3deg);transition:transform .5s var(--ease,ease)}
-.web-card:hover .web-card-head .mk-motion{transform:rotate(-1.5deg) scale(1.03)}
+.web-card-head .mk-browser{transition:transform .5s var(--ease,ease)}
+.web-card:hover .web-card-head .mk-browser{transform:rotate(-2deg) scale(1.04)}
+.web-card-head{overflow:hidden}
+.web-card-head .mk-motion{position:absolute;inset:0;width:100%;height:100%;border-radius:8px 8px 0 0}
 #siti .catalog-note a{text-decoration:underline;text-underline-offset:3px}
 
 /* Mockup sito standard: 1em = scala decisa dal contenitore */
@@ -37,11 +35,10 @@
 .mk-nav span{width:2.4em;height:.35em;border-radius:1em;background:#cfd9c3}
 .mk-logo{width:1.2em;height:1.2em;border-radius:.3em;background:#1d2b16;margin-right:auto}
 .mk-cart{width:1.6em;height:1.2em;border-radius:.6em;background:#c5f476}
-.mk-banner{height:6.4em;border-radius:.6em;background:linear-gradient(120deg,#1d2b16 0 52%,#7b9262 52% 100%);display:flex;align-items:center;justify-content:space-between;padding:0 1em}
+.mk-banner{height:6.4em;border-radius:.6em;background:linear-gradient(120deg,#1d2b16 0 45%,#7b9262 45% 100%);position:relative;overflow:hidden;display:flex;align-items:center;padding:0 1em}
 .mk-banner span,.mk-products span{display:block;height:.45em;border-radius:1em;background:#e6f0da}
 .mk-banner .l1{width:7em;height:.7em;margin-bottom:.45em}.mk-banner .l2{width:5em;background:#9fb08f}
 .mk-banner em{display:block;width:4em;height:1.2em;border-radius:.3em;background:#c5f476;margin-top:.8em}
-.mk-banner .mk-watch{display:block;width:5.6em;height:5.6em;filter:drop-shadow(.3em .4em .5em #0005)}
 .mk-products{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em;margin-top:.9em}
 .mk-products>div{display:grid;gap:.35em}
 .mk-products i{aspect-ratio:1;border-radius:.45em;display:block}
@@ -51,48 +48,10 @@
 .mk-products .p3,.mm-track .p3{background:linear-gradient(140deg,#e3e9da,#2d3e24)}
 .mk-products span{background:#cfd9c3;width:80%}
 .mk-products b{display:block;width:2.2em;height:.8em;border-radius:.3em;background:#1d2b16}
-.mk-wa{position:absolute;right:.9em;bottom:.9em;width:2.2em;height:2.2em;border-radius:50%;background:#c5f476;color:#1d2b16;display:grid;place-items:center;box-shadow:0 .4em .9em #1d2b1640}
-.mk-wa svg{width:1.15em;height:1.15em}
-/* si compone blocco per blocco: ogni blocco sale al suo posto */
-.mk-b{transition:opacity .4s var(--ease,ease),transform .55s var(--ease,ease)}
-.mk-b.off{opacity:0;transform:translateY(.9em) scale(.97)}
-.mk-wa.mk-b.off{transform:scale(.4)}
-
-/* Mockup sito motion: titolo che scorre, lancette che girano, collezione che passa */
-.mk-motion{width:100%;height:100%;display:flex;flex-direction:column;background:#131b13;border-radius:.8em;overflow:hidden;box-shadow:1.2em 1.4em 3.5em #0007;color:#e6f0da;text-align:left}
-.web-preview .mk-motion{width:27em;height:18em}
-.mm-bar{display:flex;align-items:center;gap:.4em;padding:.65em .8em;background:#1b261a}
-.mm-bar i{width:.5em;height:.5em;border-radius:50%;background:#4b5e3f}
-.mm-bar span{flex:1;margin-left:.5em;background:#101510;border-radius:.3em;padding:.25em .7em;font:.55em ui-monospace,monospace;color:#8ea07e}
-.mm-page{flex:1;min-height:0;display:flex;flex-direction:column;padding:.9em 1.1em 1em}
-.mm-nav{display:flex;align-items:center;gap:.7em}
-.mm-nav span{width:2.4em;height:.35em;border-radius:1em;background:#2d3e24}
-.mm-logo{width:1.2em;height:1.2em;border-radius:.3em;background:#c5f476;margin-right:auto}
-.mm-nav b{width:1.6em;height:1.2em;border-radius:.6em;border:.1em solid #c5f476}
-.mm-hero{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:.6em}
-.mm-copy span{display:block;height:.75em;border-radius:1em;background:#e6f0da;margin-bottom:.45em}
-.mm-copy .l1{width:80%}.mm-copy .l2{width:62%;background:#c5f476}.mm-copy .l3{width:70%;height:.42em;background:#4b5e3f}
-.mm-copy em{display:block;width:4.2em;height:1.25em;border-radius:.3em;background:#c5f476;margin-top:.8em}
-.mm-stage{position:relative;justify-self:center;width:7.4em;height:7.4em;display:grid;place-items:center}
-.mm-stage .mk-watch{width:6em;height:6em;filter:drop-shadow(.3em .4em .6em #0008)}
-.mm-orbit{position:absolute;inset:0;border:.1em dashed #c5f47666;border-radius:50%}
-.mm-orbit b{position:absolute;top:-.3em;left:50%;width:.6em;height:.6em;margin-left:-.3em;border-radius:50%;background:#c5f476}
-.mm-rail{overflow:hidden;margin-top:.4em;border-radius:.4em}
-.mm-track{display:flex;gap:.6em;width:max-content}
-.mm-track i{width:5.4em;height:3.2em;border-radius:.45em;flex:none}
-/* i movimenti: tutti in loop, fermi quando il mockup non è a schermo */
-.mk-motion .mm-copy span,.mk-motion .mm-copy em{animation:mm-line 6s var(--ease,ease) infinite}
-.mk-motion .mm-copy .l2{animation-delay:.12s}.mk-motion .mm-copy .l3{animation-delay:.24s}.mk-motion .mm-copy em{animation-delay:.36s}
-.mk-motion .mk-hand-m{animation:mm-turn 6s linear infinite}
-.mk-motion .mk-hand-h{animation:mm-turn-h 72s linear infinite}
-.mk-motion .mk-hand-m,.mk-motion .mk-hand-h{transform-origin:50px 50px}
-.mk-motion .mm-orbit{animation:mm-turn 12s linear infinite}
-.mk-motion .mm-track{animation:mm-rail 16s linear infinite}
-.mk-motion:not(.run) *{animation-play-state:paused!important}
-@keyframes mm-line{0%,70%{opacity:1;transform:none}78%{opacity:0;transform:translateX(1.4em)}79%{opacity:0;transform:translateX(-1.4em)}90%,100%{opacity:1;transform:none}}
-@keyframes mm-turn{to{transform:rotate(360deg)}}
-@keyframes mm-turn-h{from{transform:rotate(300deg)}to{transform:rotate(660deg)}}
-@keyframes mm-rail{to{transform:translateX(calc(-50% - .3em))}}
+.mk-banner:after{content:'';position:absolute;right:1.2em;top:50%;width:4.6em;height:4.6em;margin-top:-2.3em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e3f7b8,#c5f476 50%,#86a356)}
+/* Mockup sito motion: il video in loop */
+.mk-motion{display:block;width:100%;height:100%;object-fit:cover}
+.web-preview .mk-motion{width:27em;height:18em;border-radius:.8em;box-shadow:1.2em 1.4em 3.5em #0007;transform:rotate(-3deg)}
 
 /* Esempi dal vivo: una pagina interattiva dentro la cornice di un browser. */
 .web-examples{padding-block:100px}
@@ -194,8 +153,7 @@
 @media(max-width:1023px){.wl-enter>li,.station-site .wl-enter button{min-height:108px}.wl-activity-note{min-height:36px}.web-list h2{font-size:36px}.wl-body{gap:32px;grid-template-columns:minmax(0,1fr) minmax(280px,320px)}.wl-format{grid-template-columns:1fr}}
 @media(max-width:767px){.wl-body{grid-template-columns:1fr}.wl-receipt{position:static}.wl-step{flex-wrap:wrap}.wl-search{width:100%;margin-left:0}}
 @media(prefers-reduced-motion:reduce){
- .web-preview .mk-browser,.web-preview .mk-motion,.mk-motion *,.wl-enter>li,.wl-line-in{animation:none!important}
- .mk-b,.mk-b.off{transition:none;opacity:1;transform:none}
+ .web-preview .mk-browser,.wl-enter>li,.wl-line-in{animation:none!important}
 }
 
 /* Siti web da telefono: due blocchi leggeri e verdi */
@@ -208,3 +166,13 @@
 .mobile-web .mw-points li{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#dde9d0}
 .mobile-web .mw-points svg{flex:none;margin-top:3px;color:#c5f476}
 .mobile-web .mobile-section+.mobile-section{border-top:1px solid #bfd4a41f}
+
+/* Già nel sito: le pagine comprese per l'attività scelta, prima degli upgrade */
+.wl-included{margin:22px 0 26px;padding:16px 18px;border:1px solid #ffffff14;border-radius:10px;background:#c5f4760a}
+.wl-included>span{display:block;font:9px ui-monospace,monospace;letter-spacing:1.5px;color:#c5f476;margin-bottom:12px}
+.wl-included ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:7px}
+.wl-included li{display:flex;align-items:center;gap:6px;font-size:12px;line-height:1.3;color:#d0e1c0;border:1px solid #5b704966;border-radius:999px;padding:6px 11px;animation:wl-chip .45s var(--ease,ease) both}
+.wl-included li:nth-child(2){animation-delay:.04s}.wl-included li:nth-child(3){animation-delay:.08s}.wl-included li:nth-child(4){animation-delay:.12s}.wl-included li:nth-child(5){animation-delay:.16s}.wl-included li:nth-child(n+6){animation-delay:.2s}
+.wl-included svg{color:#c5f476;flex:none}
+@keyframes wl-chip{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.wl-included li{animation:none}}

@@ -4,25 +4,25 @@ import { ArrowDown, ArrowUpRight, Camera, Check, ChevronDown, Globe, MessageSqua
 import { servicePaths } from '@/seo/routes';
 import { MotionVideo, SiteMock } from './SitoSocialMocks';
 import { CountUp, Reveal } from './motion';
-import { activities, featureByKey, features, groups, MOTION_FEE, SITE_FEE, type Feature } from './siteCatalog';
+import { activities, featureByKey, features, groups, includedAlways, MOTION_FEE, SITE_FEE, type Feature } from './siteCatalog';
 import { webIntro } from '@/seo/content';
 import './sito-social.css';
 
 // La pagina dei siti. Il percorso resta /sito-social/ per non rompere i link già condivisi;
 // social e clipping video sono stati tolti il 30/11/2026 per scelta di Carlo.
-// Prezzi decisi con Carlo il 30/11/2026: siti a solo canone (standard 19,80 €, motion 49,80 €), sistemi con prezzi «da» che Carlo rilegge.
+// Prezzi decisi da Carlo il 30/11/2026: siti a solo canone (standard 49,80 €, motion 89,80 €); upgrade con prezzi «da» che Carlo rilegge.
 const whatsapp = (message: string) => `https://wa.me/393518628203?text=${encodeURIComponent(message)}`;
 export const webContact = whatsapp('Ciao Carlo! Vorrei informazioni sul sito per la mia attività.');
 function Eyebrow({ children }: { children: React.ReactNode }) { return <div className="station-eyebrow"><span/>{children}</div>; }
 
 const previews = [
-  { key: 'site', label: 'Standard', name: 'Sito standard', price: '19,80 €/mese', tag: 'SITO STANDARD' },
-  { key: '3d', label: 'Motion', name: 'Sito motion graphic', price: '49,80 €/mese', tag: 'MOTION' },
+  { key: 'site', label: 'Standard', name: 'Sito standard', price: '49,80 €/mese', tag: 'SITO STANDARD' },
+  { key: '3d', label: 'Motion', name: 'Sito motion graphic', price: '89,80 €/mese', tag: 'MOTION' },
 ] as const;
 
 const sites = [
-  { name: 'Sito standard', price: '19,80 €', unit: 'al mese, senza costi iniziali', mock: 'site', description: 'Un sito moderno e veloce. Chi ti cerca trova subito quello che serve.', points: ['Ottimizzato per smartphone', 'Menu, orari, mappa e WhatsApp', 'Dominio e hosting compresi nel canone'] },
-  { name: 'Sito motion graphic', price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: '3d', description: 'Il sito standard con animazioni in movimento: le sezioni prendono vita mentre scorri.', points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'] },
+  { name: 'Sito standard', price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: 'site', description: 'Un sito moderno e veloce. Chi ti cerca trova subito quello che serve.', points: ['Ottimizzato per smartphone', 'Menu, orari, mappa e WhatsApp', 'Dominio e hosting compresi nel canone'] },
+  { name: 'Sito motion graphic', price: '89,80 €', unit: 'al mese, senza costi iniziali', mock: '3d', description: 'Il sito standard con animazioni in movimento: le sezioni prendono vita mentre scorri.', points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'] },
 ];
 
 // Esempi vivi: le stesse pagine interattive di Video & Slide, dentro la cornice di un browser.
@@ -60,7 +60,7 @@ function SiteExamples() {
   </section>;
 }
 
-// La lista della spesa: si sceglie l'attività, si spuntano le funzioni e lo scontrino a destra si allunga.
+// La lista degli upgrade: si sceglie l'attività, si vede cosa è già compreso, si spuntano gli upgrade e lo scontrino si allunga.
 // Voci, prezzi e attività stanno in siteCatalog.ts: si correggono lì.
 const euro = (n: number) => n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -82,11 +82,11 @@ function FeatureRow({ feature, on, toggle, index }: { feature: Feature; on: bool
 function ShoppingList() {
   const [activityKey, setActivityKey] = useState(activities[0].key);
   const activity = activities.find(a => a.key === activityKey) ?? activities[0];
-  const [picked, setPicked] = useState<string[]>(activity.preselect);
+  const [picked, setPicked] = useState<string[]>([]);
   const [motion, setMotion] = useState(false);
   const [query, setQuery] = useState('');
   const [all, setAll] = useState(false);
-  const choose = (key: string) => { const next = activities.find(a => a.key === key)!; setActivityKey(key); setPicked(next.preselect); };
+  const choose = (key: string) => { setActivityKey(key); setPicked([]); };
   const toggle = (key: string) => setPicked(list => list.includes(key) ? list.filter(k => k !== key) : [...list, key]);
   const chosen = picked.map(k => featureByKey[k]).filter(Boolean);
   const monthly = SITE_FEE + (motion ? MOTION_FEE : 0) + chosen.reduce((sum, f) => sum + f.price, 0);
@@ -95,9 +95,9 @@ function ShoppingList() {
   const q = plain(query.trim());
   const matches = activities.filter(a => !q || plain(a.label).includes(q));
   const format = motion ? 'Sito motion graphic' : 'Sito standard';
-  const message = `Ciao Carlo! Ho un’attività (${activity.label.toLowerCase()}) e dalla lista della spesa ho scelto: ${format}${chosen.map(f => ', ' + f.name).join('')}. Totale indicato: ${estimate ? 'da ' : ''}${euro(monthly)} al mese. Possiamo parlarne?`;
+  const message = `Ciao Carlo! Ho un’attività (${activity.label.toLowerCase()}) e dalla lista degli upgrade ho scelto: ${format}${chosen.map(f => ', ' + f.name).join('')}. Totale indicato: ${estimate ? 'da ' : ''}${euro(monthly)} al mese. Possiamo parlarne?`;
   return <section className="web-list" id="lista"><div className="wrap">
-    <Reveal className="section-heading"><div><Eyebrow>03 / LA LISTA DELLA SPESA</Eyebrow><h2>Scegli cosa ti serve.<br/><span>Vedi quanto costa al mese.</span></h2></div><p>Si parte dal sito. Il resto lo aggiungi solo se serve alla tua attività, e il totale è sempre sotto i tuoi occhi.</p></Reveal>
+    <Reveal className="section-heading"><div><Eyebrow>02 / LA LISTA DEGLI UPGRADE</Eyebrow><h2>Il sito è già completo.<br/><span>Aggiungi solo gli upgrade.</span></h2></div><p>Pagine, testi, gallerie e listini sono compresi nel canone. Gli upgrade sono le funzioni che lavorano dietro il sito: richieste, prenotazioni, AI.</p></Reveal>
 
     <Reveal className="wl-pick">
       <div className="wl-step"><span>1</span><b>Che attività hai?</b>
@@ -117,10 +117,11 @@ function ShoppingList() {
           <button type="button" aria-pressed={!motion} onClick={() => setMotion(false)}><b>Sito standard</b><small>{euro(SITE_FEE)} al mese</small></button>
           <button type="button" aria-pressed={motion} onClick={() => setMotion(true)}><b>Sito motion graphic</b><small>+{euro(MOTION_FEE)} · {euro(SITE_FEE + MOTION_FEE)} al mese</small></button>
         </div>
-        <div className="wl-step"><span>3</span><b>Le funzioni consigliate per: {activity.label.toLowerCase()}</b></div>
+        <div className="wl-included" key={'inc-' + activity.key}><span>GIÀ NEL SITO, SENZA SOVRAPPREZZO</span><ul>{[...activity.included, ...includedAlways].map(item => <li key={item}><Check size={12} aria-hidden="true"/>{item}</li>)}</ul></div>
+        <div className="wl-step"><span>3</span><b>Upgrade consigliati per: {activity.label.toLowerCase()}</b></div>
         <ul className="web-list-items wl-enter" key={activity.key}>{activity.recommended.map((k, i) => <FeatureRow key={k} feature={featureByKey[k]} on={picked.includes(k)} toggle={toggle} index={i}/>)}</ul>
         <p className="wl-activity-note">{activity.note ?? ''}</p>
-        <button type="button" className="wl-all" aria-expanded={all} aria-controls="wl-all" onClick={() => setAll(v => !v)}>Tutte le funzioni <small>{others.reduce((n, g) => n + g.items.length, 0)} in più</small><ChevronDown size={16} aria-hidden="true"/></button>
+        <button type="button" className="wl-all" aria-expanded={all} aria-controls="wl-all" onClick={() => setAll(v => !v)}>Tutti gli upgrade <small>{others.reduce((n, g) => n + g.items.length, 0)} in più</small><ChevronDown size={16} aria-hidden="true"/></button>
         <div id="wl-all" className="wl-groups" hidden={!all}>{others.map(g => <div key={g.key}><h3>{g.label}</h3><ul className="web-list-items">{g.items.map(f => <FeatureRow key={f.key} feature={f} on={picked.includes(f.key)} toggle={toggle}/>)}</ul></div>)}</div>
       </div>
 
@@ -128,10 +129,10 @@ function ShoppingList() {
         <div className="wl-paper">
           <div className="wl-paper-head"><span>LA TUA LISTA</span><b>{activity.label}</b></div>
           <ul className="wl-lines" aria-live="polite">
-            <li><span>Sito standard<small>dominio, hosting, orari, mappa, WhatsApp · senza cookie</small></span><em>{euro(SITE_FEE)}</em></li>
+            <li><span>Sito standard<small>pagine e contenuti compresi · dominio, hosting · senza cookie</small></span><em>{euro(SITE_FEE)}</em></li>
             {motion && <li key="motion" className="wl-line-in"><span>Animazioni motion</span><em>+{euro(MOTION_FEE)}</em><button type="button" aria-label="Togli Animazioni motion" onClick={() => setMotion(false)}><X size={12}/></button></li>}
             {chosen.map(f => <li key={f.key} className="wl-line-in"><span>{f.name}</span><em>da +{euro(f.price)}</em><button type="button" aria-label={`Togli ${f.name}`} onClick={() => toggle(f.key)}><X size={12}/></button></li>)}
-            {!motion && chosen.length === 0 && <li className="wl-empty">Solo il sito, già completo. Aggiungi a sinistra quello che ti serve.</li>}
+            {!motion && chosen.length === 0 && <li className="wl-empty">Solo il sito, già completo. Gli upgrade li aggiungi quando servono.</li>}
           </ul>
           <div className="wl-total"><span>TOTALE AL MESE</span><strong>{estimate ? <small>da </small> : null}<CountUp value={monthly} decimals={2} duration={600} suffix=" €"/></strong></div>
           <p className="wl-free">Nessun costo iniziale · Il dominio resta tuo</p>
@@ -159,7 +160,7 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
       <div className="nfc-benefits"><span><Check size={15}/> Nessun costo iniziale</span><span><Check size={15}/> Dominio compreso</span></div>
     </div><div className="nfc-display">
       <div className="product-orbit"/><span className="product-overline">LA TUA ATTIVITÀ. ANCHE ONLINE.</span>
-      <div className="web-preview"><div className={preview.key === 'site' ? 'on' : ''}><SiteMock loop play={preview.key === 'site'}/></div><div className={preview.key === '3d' ? 'on' : ''}><MotionVideo play={preview.key === '3d'}/></div></div>
+      <div className="web-preview"><div className={preview.key === 'site' ? 'on' : ''}><SiteMock/></div><div className={preview.key === '3d' ? 'on' : ''}><MotionVideo/></div></div>
       <span className="product-float"><Globe size={18}/> {preview.tag}</span>
       <div className="product-selector" role="group" aria-label="Anteprima del sito">{previews.map((p, i) => <button key={p.key} type="button" aria-pressed={selected === i} onClick={() => setSelected(i)} className={selected === i ? 'selected' : ''}>{p.label}</button>)}</div>
       <div className="product-caption"><span>{preview.name}</span><b>{preview.price}</b></div>
@@ -177,10 +178,10 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
           <a className="station-button" href={whatsapp(`Ciao Carlo! Mi interessa il formato ${s.name} (${s.price} al mese) per il sito della mia attività.`)} target="_blank" rel="noreferrer">Parliamone <ArrowUpRight size={17}/></a>
         </div>
       </article>)}</Reveal>
-      <p className="catalog-note">Il canone comprende dominio intestato alla tua attività, hosting e controllo che il sito sia online. Prenotazioni e altri sistemi si aggiungono dalla <a href="#lista">lista della spesa</a>.</p>
+      <p className="catalog-note">Il canone comprende dominio intestato alla tua attività, hosting e controllo che il sito sia online. Pagine e contenuti sono compresi; prenotazioni, richieste e AI si aggiungono dalla <a href="#lista">lista degli upgrade</a>.</p>
     </div></section>
 
-    <SiteExamples/>
+    {/* <SiteExamples/> torna quando sono pronti i quattro siti d'esempio veri (non più le slide in cornice) */}
 
     <ShoppingList/>
 
@@ -199,13 +200,13 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
   </>;
 }
 
-// Da telefono: due blocchi leggeri, uno per formato. Niente lista della spesa.
+// Da telefono: due blocchi leggeri, uno per formato. Niente lista degli upgrade.
 export function SitoSocialMobile() {
   const blocks = [
-    { n: '01', eyebrow: 'SITO STANDARD', title: <>La tua vetrina.<br/><em>Veloce e chiara.</em></>, price: '19,80 €', unit: 'al mese, senza costi iniziali', mock: <SiteMock/>,
+    { n: '01', eyebrow: 'SITO STANDARD', title: <>La tua vetrina.<br/><em>Veloce e chiara.</em></>, price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: <SiteMock/>,
       points: ['Pensato prima di tutto per lo smartphone', 'Menu, orari, mappa e WhatsApp', 'Dominio e hosting compresi nel canone'],
       cta: 'Ciao Carlo! Mi interessa il Sito standard per la mia attività.' },
-    { n: '02', eyebrow: 'SITO MOTION', title: <>Il sito che<br/><em>prende vita.</em></>, price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: <MotionVideo/>,
+    { n: '02', eyebrow: 'SITO MOTION', title: <>Il sito che<br/><em>prende vita.</em></>, price: '89,80 €', unit: 'al mese, senza costi iniziali', mock: <MotionVideo/>,
       points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'],
       cta: 'Ciao Carlo! Mi interessa il Sito motion per la mia attività.' },
   ];

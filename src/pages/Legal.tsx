@@ -264,7 +264,7 @@ const termini: Section[] = [
   { id: 'sito-social', label: 'Siti web', body: <>
     <h3>Siti</h3>
     <ul>
-      <li><strong>Sito standard:</strong> 19,80 € al mese. <strong>Sito motion graphic:</strong> 49,80 € al mese. Nessun costo iniziale: si paga solo il canone. Contenuti e sezioni sono nel preventivo; sono inclusi due giri di revisione sulla grafica proposta.</li>
+      <li><strong>Sito standard:</strong> 49,80 € al mese. <strong>Sito motion graphic:</strong> 89,80 € al mese. Nessun costo iniziale: si paga solo il canone. Contenuti e sezioni sono nel preventivo; sono inclusi due giri di revisione sulla grafica proposta.</li>
       <li><strong>Cosa comprende il canone:</strong> registrazione e rinnovo del dominio, intestato all’attività del Cliente, hosting del sito e controllo che sia raggiungibile, con intervento in caso di interruzione. Dominio e hosting sono servizi di terzi: non garantiamo una disponibilità continua. Le modifiche ai contenuti dopo la pubblicazione non sono comprese e si concordano a parte.</li>
       <li><strong>Sistemi aggiuntivi:</strong> prenotazioni online, menu aggiornabile, catalogo, moduli e simili hanno prezzi «da» indicativi; il prezzo finale è nel preventivo. Gli eventuali abbonamenti a servizi di terzi sono attivati a nome del Cliente e pagati dal Cliente al fornitore.</li>
       <li><strong>Un servizio, non una vendita del codice:</strong> il sito è fornito in abbonamento. Codice, grafica e animazioni restano di CSD Station e non vengono consegnati, né durante il servizio né alla sua fine; finché il canone è pagato il Cliente ha il diritto di usare il sito online. Testi, fotografie, logo e marchi forniti dal Cliente restano del Cliente.</li>

@@ -109,7 +109,7 @@ export default function ConsultingSolutions() {
           <div className="cs-label"><Globe size={14}/>SITI WEB</div>
           <h3>Il sito della tua attività.</h3>
           <p>Una vetrina chiara: ti trovano, ti scrivono.</p>
-          <div className="cs-price"><strong>da 19,80 € al mese</strong><span>senza costi iniziali</span></div>
+          <div className="cs-price"><strong>da 49,80 € al mese</strong><span>senza costi iniziali</span></div>
           <span className="cs-cta">Scopri i siti <ArrowRight size={17}/></span>
         </div>
       </Link>
@@ -129,7 +129,6 @@ export default function ConsultingSolutions() {
         <div><div className="cs-label">CONSULENZA SU MISURA</div><h3>Un processo da ripensare?</h3><p>Partiamo da come lavori tu e scegliamo gli strumenti adatti.</p></div>
         <a className="cs-custom-cta" href="#demo">Guarda come <ArrowDown size={16}/></a>
       </div>
-      <div className="cs-os"><span className="cs-label">DEMO DI SETTORE</span><Link to={osPaths.restaurant}>Restaurant OS <ArrowRight size={16}/></Link><Link to={osPaths.notaro}>Notaro OS <ArrowRight size={16}/></Link></div>
     </div>
   </section>;
 }

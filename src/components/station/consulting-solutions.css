@@ -168,3 +168,6 @@
   .cs-door,.cs-door h3>svg,.cs-cta>svg{transition:none}
   .cs-door:hover{transform:none}
 }
+
+/* niente orologi disegnati: nell'anteprima del sito resta un disco pieno, come nella pagina Siti web */
+.cs-watch{border:0;background:radial-gradient(circle at 35% 35%,#e3f7b8,#c5f476 55%,#86a356)}.cs-watch>i{display:none}

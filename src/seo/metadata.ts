@@ -6,7 +6,7 @@ const titles: Record<ServiceMode, string> = {
   automazioni: 'Consulenza AI, informatica e automazioni per PMI | CSD Station',
   nfc: 'Card, plate e stand NFC per recensioni Google | CSD Station',
   training: 'Training AI aziendale e formazione per PMI | CSD Station',
-  web: 'Siti web per attività locali, da 19,80 € al mese | CSD Station',
+  web: 'Siti web per attività locali, da 49,80 € al mese | CSD Station',
   forecasting: 'Forecasting AI per PMI e previsioni in locale | CSD Station',
   lead: 'Riattivazione lead e contatti commerciali | CSD Station',
   archivio: 'Archivio AI in locale per studi professionali e PMI | CSD Station',

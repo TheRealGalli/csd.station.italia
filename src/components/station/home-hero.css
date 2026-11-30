@@ -126,3 +126,6 @@
 @media(prefers-reduced-motion:reduce){
   .hh-hero *,.hh-hero *:before{animation:none!important;transition:none!important}
 }
+
+/* niente orologi disegnati: nell'anteprima del sito resta un disco pieno, come nella pagina Siti web */
+.w-watch{border:0;background:radial-gradient(circle at 35% 35%,#e3f7b8,#c5f476 55%,#86a356)}.w-watch i{display:none}

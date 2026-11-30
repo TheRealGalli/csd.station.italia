@@ -69,7 +69,7 @@ export function StationHeader() {
       <Link className={`nav-media ${mode === 'media' ? 'active' : ''}`} aria-current={mode === 'media' ? 'page' : undefined} to={servicePaths.media}>Video & Slide</Link>
       <Link className={`nav-archivio ${mode === 'archivio' ? 'active' : ''}`} aria-current={mode === 'archivio' ? 'page' : undefined} to={servicePaths.archivio}>Archivio AI</Link>
       <Link className={`nav-forecasting ${mode === 'forecasting' ? 'active' : ''}`} aria-current={mode === 'forecasting' ? 'page' : undefined} to={servicePaths.forecasting}>Forecasting</Link>
-      <DemoMenu active={os}/>
+      {/* pulsante Demo OS nascosto il 30/11/2026: le due demo restano raggiungibili dal link diretto */}
     </nav>
     <a className="station-button small nav-contact" href={contactHref} target="_blank" rel="noreferrer">Parliamone <ArrowUpRight size={16}/></a>
   </div></header>;

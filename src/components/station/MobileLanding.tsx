@@ -68,7 +68,7 @@ export function MobileConsulting({ contact, skills }: { contact: string; skills:
       <a className="mobile-primary" href={contact} target="_blank" rel="noreferrer">Raccontami come lavori <ArrowUpRight size={20}/></a>
       <a className="mobile-subtle-link" href={skills} target="_blank" rel="noreferrer">Le mie competenze Google <ArrowUpRight size={16}/></a>
       <Link className="mobile-crosslink" to={servicePaths.nfc}><span>Cerchi le card NFC?<small>Scopri card, plate e stand.</small></span><ArrowRight size={20}/></Link>
-      <Link className="mobile-crosslink" to={servicePaths.web}><span>Ti serve un sito?<small>Da 19,80 € al mese, dominio compreso.</small></span><ArrowRight size={20}/></Link>
+      <Link className="mobile-crosslink" to={servicePaths.web}><span>Ti serve un sito?<small>Da 49,80 € al mese, dominio compreso.</small></span><ArrowRight size={20}/></Link>
     </section>
   </div>;
 }
