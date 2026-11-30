@@ -1,0 +1,35 @@
+# CSD Station
+
+> Consulenza AI e informatica, siti web a canone mensile, prodotti NFC per recensioni Google, slide e video motion. Carlo Galli, dalla Toscana in tutta Italia.
+
+Il contatto iniziale avviene via WhatsApp o email. La consulenza è definita dopo un confronto su strumenti, attività e obiettivi; non ha un prezzo standard pubblicato. Per esigenze giuridiche specifiche si valuta il coinvolgimento di professionisti abilitati.
+
+Le card NFC aprono un collegamento: non pubblicano recensioni. I report misurano le aperture, non le recensioni ricevute. Gli esempi interattivi usano dati inventati, non risultati cliente documentati.
+
+## Servizi — contenuti in Markdown
+
+- [Consulenza AI, informatica e automazioni](https://csd-station.it/index.md): processi, strumenti Google, software, hardware e inventario NFC.
+- [Card, plate e stand NFC](https://csd-station.it/card-nfc/index.md): prodotti per facilitare le recensioni su Google Maps, prezzi e servizio incluso.
+- [Siti web](https://csd-station.it/sito-social/index.md): siti per attività locali a solo canone mensile, senza costi iniziali: Sito standard 49,80 € al mese, Sito motion graphic 89,80 € al mese, dominio e hosting compresi. Il sito è un servizio in abbonamento: il codice non viene consegnato, il dominio resta del cliente.
+- [Video & Slide](https://csd-station.it/video-slide/index.md): slide interattive (99 € ogni 15), video motion (99 € al minuto) e il pacchetto slide + video motion (149 €).
+
+- [Archivio AI](https://csd-station.it/archivio-ai/index.md): archivio e memoria aziendale collegati all’AI, interamente in locale sull’hardware del cliente; documenti, scansioni, email, audio e video ritrovati con una domanda, con la fonte. Per studi professionali, studi medici, PMI ed enti pubblici. Nessun prezzo standard pubblicato.
+
+- [Forecasting AI](https://csd-station.it/forecasting/index.md): previsioni per PMI, anche interamente locali; prova gratuita di 7 giorni dopo verifica di fattibilità e storico, senza obbligo di proseguire. Accuratezza non garantita, confronto con baseline e backtesting ove possibile.
+
+## Pagine web
+
+- [Consulenza](https://csd-station.it/)
+- [Prodotti NFC](https://csd-station.it/card-nfc/)
+- [Siti web](https://csd-station.it/sito-social/)
+- [Video & Slide](https://csd-station.it/video-slide/)
+
+- [Archivio AI](https://csd-station.it/archivio-ai/): memoria aziendale in locale, ricerca nel contenuto di file e registrazioni, risposte con le fonti.
+
+- [Forecasting AI](https://csd-station.it/forecasting/): dati aziendali, previsioni della domanda e decisioni sotto controllo umano.
+
+## Optional
+
+- [Testo completo dei servizi](https://csd-station.it/llms-full.txt): generato dalle pagine a ogni build.
+- [Privacy](https://csd-station.it/privacy-policy/): dati trattati per ogni servizio; il sito non usa cookie.
+- [Termini](https://csd-station.it/terms-of-service/): condizioni generali e di ogni servizio, sconto studenti universitari del 50% su Video & Slide.
