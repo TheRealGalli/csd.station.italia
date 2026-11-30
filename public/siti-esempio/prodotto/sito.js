@@ -25,7 +25,8 @@ const A = n => 'assets/' + n, FR = n => 'assets/cut/' + n + '.webp';
 // posti della frutta sul palco, in percentuale: computer intorno alla lattina, telefono ai lati
 const POSTI = {
  computer:[{x:84,y:6,w:15,r:-14},{x:88,y:50,w:13,r:18},{x:52,y:66,w:11,r:-8},{x:58,y:4,w:9,r:12}],
- telefono:[{x:-4,y:44,w:30,r:-12},{x:76,y:40,w:30,r:14},{x:2,y:66,w:24,r:10},{x:78,y:66,w:24,r:-10}]
+ // telefono: ai lati, o tutta dentro o fuori per più di un terzo, mai «di poco»
+ telefono:[{x:-12,y:44,w:30,r:-12},{x:82,y:40,w:30,r:14},{x:2,y:68,w:22,r:10},{x:86,y:68,w:24,r:-10}]
 };
 const decodifica = new Map();
 const pronta = src => { if (!decodifica.has(src)) { const i = new Image(); i.src = src; decodifica.set(src, i.decode().catch(() => {})); } return decodifica.get(src); };
@@ -143,8 +144,8 @@ function dentro(i, gesto) {
  [...mini.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
  $('#schedaNome').textContent = g.nome === g.gusto ? g.nome : `${g.nome} · ${g.gusto}`;
  $('#schedaIngr').innerHTML = '<b>Ingredienti:</b> ' + g.lista;
- const kj = Math.round(g.kcal * 4.184), riga = (n, a, b) => `<tr><th scope="row">${n}</th><td>${a}</td><td>${b}</td></tr>`;
- $('#schedaValori').innerHTML = riga('Energia', `${kj} kJ / ${g.kcal} kcal`, `${Math.round(kj * 3.3)} kJ / ${Math.round(g.kcal * 3.3)} kcal`) + riga('Grassi', '0 g', '0 g') + riga('Carboidrati', f1(g.carb) + ' g', f1(g.carb * 3.3) + ' g') + riga('di cui zuccheri', f1(g.zuc) + ' g', f1(g.zuc * 3.3) + ' g') + riga('Proteine', '0 g', '0 g') + riga('Sale', '0,01 g', '0,03 g');
+ const kj = Math.round(g.kcal * 4.184), riga = (n, a, b, c = '') => `<tr${c ? ` class="${c}"` : ''}><th scope="row"${c === 'rientro' ? ' class="rientro"' : ''}>${n}</th><td>${a}</td><td>${b}</td></tr>`;
+ $('#schedaValori').innerHTML = riga('Energia', `${kj} kJ`, `${Math.round(kj * 3.3)} kJ`) + riga('<span class="vh">Energia</span>', `${g.kcal} kcal`, `${Math.round(g.kcal * 3.3)} kcal`, 'segue') + riga('Grassi', '0 g', '0 g') + riga('Carboidrati', f1(g.carb) + ' g', f1(g.carb * 3.3) + ' g') + riga('di cui zuccheri', f1(g.zuc) + ' g', f1(g.zuc * 3.3) + ' g', 'rientro') + riga('Proteine', '0 g', '0 g') + riga('Sale', '0,01 g', '0,03 g');
  $('#puntoSucco').textContent = g.succo + '%';
  dImg.src = A(g.img); dImg.alt = `Lattina CSD POP ${g.nome}`;
  if (gesto && !RIDOTTO) { dImg.classList.remove('cambia'); void dImg.offsetWidth; dImg.classList.add('cambia'); }
@@ -152,7 +153,8 @@ function dentro(i, gesto) {
 
 // ---------- ORDINA E RITIRA (vetrina: niente acquisto) ----------
 let pacco = 12; const scelti = new Set([0, 1, 3]), misti = $('#misti');
-const conto = () => { $('#ritiroConto').textContent = `${pacco} lattine · ${scelti.size} ${scelti.size === 1 ? 'gusto' : 'gusti'}`; };
+const nomeCorto = ['Original','Arancia rossa','Mango','Frutti rossi','Uva nera','Anguria','Pesca'];
+const conto = () => { const nomi = [...scelti].sort((a, b) => a - b).map(k => nomeCorto[k]).join(', '); $('#ritiroConto').innerHTML = `<b>${pacco} lattine · ${scelti.size} ${scelti.size === 1 ? 'gusto' : 'gusti'}</b> <span>${nomi}</span>`; };
 G.forEach((g, i) => { const b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--c', g.acc); b.setAttribute('aria-label', g.nome); b.setAttribute('aria-pressed', scelti.has(i)); b.addEventListener('click', () => { if (scelti.has(i)) { if (scelti.size > 1) scelti.delete(i); } else scelti.add(i); b.setAttribute('aria-pressed', scelti.has(i)); conto(); }); misti.append(b); });
 $$('.pacchi button').forEach(b => b.addEventListener('click', () => { pacco = +b.dataset.pacco; $$('.pacchi button').forEach(x => x.setAttribute('aria-checked', x === b)); conto(); }));
 conto();
@@ -169,7 +171,8 @@ function scorri() {
  const y = scrollY, vh = innerHeight;
  // hero: la lattina sale e ruota piano, la nuvola resta indietro
  const hp = clamp(y / Math.max(1, heroL.parentElement.offsetHeight), 0, 1);
- if (!RIDOTTO) { heroL.style.transform = `translate3d(0,${-hp * 70}px,0) rotate(${hp * 9}deg)`; heroN.style.transform = `translate3d(0,${hp * 50}px,0)`; }
+ // da telefono la nuvola resta ferma: il foglietto sotto di lei non deve scivolare sui pulsanti
+ if (!RIDOTTO) { heroL.style.transform = `translate3d(0,${-hp * 70}px,0) rotate(${hp * 9}deg)`; heroN.style.transform = TELEFONO() ? '' : `translate3d(0,${hp * 50}px,0)`; }
  // gusti: quale gusto chiede lo scorrimento
  const rg = gusti.getBoundingClientRect(), corsa = gusti.offsetHeight - palco.offsetHeight;
  const p = clamp((palco.getBoundingClientRect().top - rg.top) / Math.max(1, corsa), 0, 1);

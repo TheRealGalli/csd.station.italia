@@ -10,13 +10,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 section[id]{scroll-margin-top:var(--testata)}
+.sezione[id]{scroll-margin-top:calc(var(--testata) - var(--pad-su) + 30px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .salta{position:absolute;left:-999px;top:0}.salta:focus{left:12px;top:12px;z-index:99;background:var(--crema);padding:8px 12px;border:2px solid var(--ink)}
 
 /* elementi comuni */
 .occhiello{margin:0 0 14px;font:700 13px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase}
 h1,h2,h3{font-weight:780;letter-spacing:-.035em;line-height:.98;margin:0;font-variation-settings:'wdth' 95}
 h2{font-size:clamp(38px,5.2vw,66px)}
-h2 span,h1 span{display:block;color:var(--acc);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 4px 0 var(--ink);paint-order:stroke fill}
+h2 span,h1 span{display:block;color:var(--acc);-webkit-text-stroke:.055em var(--ink);text-shadow:.045em .06em 0 var(--ink);paint-order:stroke fill;letter-spacing:.008em}
 h3{font-size:24px;letter-spacing:-.02em}
 .tasto{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;background:var(--crema);color:var(--ink);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);border-radius:6px;font:650 16px/1 PopSans,Arial,sans-serif;text-decoration:none;transition:transform .14s,box-shadow .14s}
 .tasto:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--ink)}
@@ -25,7 +27,7 @@ h3{font-size:24px;letter-spacing:-.02em}
 .concept{display:inline-block;padding:3px 8px;border:1.5px solid var(--ink);border-radius:20px;background:var(--crema);font:700 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
 .largo{width:min(1120px,100% - 64px);margin:0 auto}
 .stretto{width:min(760px,100% - 64px);margin:0 auto}
-.sezione{padding:96px 0;position:relative}
+.sezione{--pad-su:96px;padding:var(--pad-su) 0 96px;position:relative}
 .retino{position:absolute;inset:0;background-image:radial-gradient(rgba(20,22,14,.16) 26%,transparent 28%);background-size:16px 16px;pointer-events:none}
 
 /* comparsa all'ingresso: una volta sola, solo trasformazioni e opacità */
@@ -34,8 +36,8 @@ h3{font-size:24px;letter-spacing:-.02em}
 
 /* TESTATA */
 .testata{position:sticky;top:0;z-index:50;height:var(--testata);display:flex;align-items:center;gap:14px;padding:0 32px;background:var(--crema);border-bottom:3px solid var(--ink)}
-.marchio{display:flex;align-items:center;gap:10px;text-decoration:none}
-.marchio b{font-size:22px;font-weight:800;letter-spacing:-.03em}
+.marchio{display:flex;align-items:center;text-decoration:none;flex:none}
+.pop-marchio{display:block;height:32px;width:auto;overflow:visible;rotate:-3deg}
 .menu{margin-left:auto;display:flex;align-items:center;gap:4px}
 .menu a{padding:8px 11px;border-radius:6px;font-size:15px;font-weight:600;text-decoration:none;position:relative}
 .menu a:after{content:'';position:absolute;left:11px;right:11px;bottom:3px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .25s}
@@ -53,7 +55,7 @@ h3{font-size:24px;letter-spacing:-.02em}
 .stella{position:absolute;overflow:visible;animation:gira 9s ease-in-out infinite alternate}
 .stella path{fill:var(--giallo);stroke:var(--ink);stroke-width:9;stroke-linejoin:round}
 .stella.s2 path{fill:var(--magenta)}
-.s1{left:46%;top:6%;width:62px}.s2{right:3%;top:58%;width:50px;animation-delay:-3s}.s3{left:3%;bottom:6%;width:46px;animation-delay:-6s}
+.s1{left:46%;top:6%;width:62px}.s2{right:3%;top:58%;width:50px;animation-delay:-3s}.s3{left:2.5%;top:56%;width:44px;animation-delay:-6s}
 .frutto{position:absolute;height:auto;animation:galleggia 6s ease-in-out infinite alternate;will-change:transform}
 .f1{right:4%;top:7%;width:150px;rotate:-14deg}.f2{right:30%;bottom:5%;width:120px;rotate:12deg;animation-delay:-2.5s}
 .hero-nuvola{grid-area:nuvola;align-self:end;position:relative;width:100%;max-width:590px;aspect-ratio:881/649;background:url('assets/nuvola.webp') center/contain no-repeat;display:flex;flex-direction:column;justify-content:center;padding:11% 12% 4% 21%;will-change:transform}
@@ -90,7 +92,7 @@ h3{font-size:24px;letter-spacing:-.02em}
 .gusto-testi .occhiello{display:inline-block;padding:6px 10px;background:var(--ink);color:var(--crema)}
 .gusti h2{font-size:clamp(46px,6.4vw,88px);font-weight:800;color:var(--ink);margin:10px 0 0}
 .gusti h2 span{display:block;color:var(--ink);-webkit-text-stroke:0;text-shadow:none}
-.gusti h2 span+span{color:var(--crema);-webkit-text-stroke:1.8px var(--ink);text-shadow:3px 4px 0 var(--ink)}
+.gusti h2 span+span{color:var(--crema);-webkit-text-stroke:.055em var(--ink);text-shadow:.045em .06em 0 var(--ink);paint-order:stroke fill;letter-spacing:.008em}
 .foglietto{margin:22px 0 0;padding:12px 16px;max-width:430px;background:var(--crema);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:18px;line-height:1.4}
 .gettoni{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0}
 .gettoni li{display:flex;align-items:center;gap:8px;padding:7px 12px;background:var(--crema);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-size:15px;font-weight:600}
@@ -103,7 +105,7 @@ h3{font-size:24px;letter-spacing:-.02em}
 .gusto-lattina.indietro{--da:-260px;--rd:-14deg}
 .scia{position:absolute;left:0;top:0;height:100%;z-index:5;pointer-events:none;visibility:hidden;will-change:transform}
 .scia svg{display:block;width:100%;height:100%;overflow:visible}
-.selettore{position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px}
+.selettore{position:absolute;left:0;right:0;bottom:18px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:14px}
 .selettore-nome{margin:0;padding:5px 12px;background:var(--crema);border:2px solid var(--ink);font:700 13px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .selettore-tasti{display:flex;gap:8px;padding:6px;background:var(--crema);border:2.5px solid var(--ink);border-radius:40px;box-shadow:4px 4px 0 var(--ink)}
 .selettore-tasti button{display:flex;align-items:center;gap:7px;min-height:38px;padding:6px 12px;border:0;border-radius:30px;background:transparent;font-size:15px;font-weight:600;transition:background-color .25s}
@@ -131,6 +133,9 @@ h3{font-size:24px;letter-spacing:-.02em}
 .valori th,.valori td{padding:7px 0;border-top:1.5px solid rgba(20,22,14,.18);text-align:right;font-variant-numeric:tabular-nums}
 .valori thead th{font-size:13px;font-weight:700;color:#4b5240;border-top:0}
 .valori tbody th{text-align:left;font-weight:500}
+.valori td{white-space:nowrap}
+.valori tr.segue th,.valori tr.segue td{border-top:0;padding-top:0}
+.valori .rientro{padding-left:14px}
 .punti{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .punti li{padding:14px;border:2.5px solid var(--ink);background:var(--crema);box-shadow:4px 4px 0 var(--ink)}
 .punti b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1}
@@ -172,14 +177,22 @@ h3{font-size:24px;letter-spacing:-.02em}
 .pacchi button{min-height:40px;padding:6px 14px;border:0;border-radius:24px;background:none;font-weight:650;font-size:16px}
 .pacchi button[aria-checked=true]{background:var(--ink);color:var(--crema)}
 .misti{display:flex;flex-wrap:wrap;gap:6px}
-.misti button{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--ink);background:radial-gradient(var(--c) 0 30%,var(--crema) 33%);transition:transform .2s}
-.misti button[aria-pressed=true]{background:var(--c);transform:translateY(-3px);box-shadow:2px 3px 0 var(--ink)}
-.ritiro-conto{margin:0;flex-basis:100%;font:700 14px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.misti button{position:relative;width:40px;height:40px;padding:0;border-radius:50%;border:2.5px solid var(--ink);background:var(--crema);box-shadow:inset 0 0 0 6px var(--c);transition:transform .2s}
+.misti button[aria-pressed=true]{background:var(--c);box-shadow:2px 3px 0 var(--ink);transform:translateY(-3px)}
+.misti button[aria-pressed=true]:after{content:'';position:absolute;left:12px;top:7px;width:9px;height:16px;border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(42deg)}
+.ritiro-conto{margin:0;flex-basis:100%;line-height:1.35}
+.ritiro-conto b{font:700 14px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.ritiro-conto span{font-size:16px;font-weight:600}
+.ritiro-conto span:before{content:'· '}
 
 /* STORIA */
 .storia{background:var(--magenta);border-top:4px solid var(--ink);border-bottom:4px solid var(--ink);overflow:hidden;padding-bottom:0;--acc:var(--giallo)}
 .storia-testi{text-align:center}
-.storia h2{color:var(--crema);-webkit-text-stroke:1.5px var(--ink);text-shadow:3px 4px 0 var(--ink);paint-order:stroke fill}
+.storia h2{color:var(--crema);-webkit-text-stroke:.055em var(--ink);text-shadow:.045em .06em 0 var(--ink);paint-order:stroke fill;letter-spacing:.008em}
+.storia-capo{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px}
+.storia-capo .occhiello{margin:0}
+.storia-marchio{margin:0}.storia-marchio svg{display:block;width:112px;height:auto}
+.storia[id]{scroll-margin-top:calc(var(--testata) - var(--pad-su) + 18px)}
 .storia .occhiello{display:inline-block;padding:6px 10px;background:var(--ink);color:var(--crema)}
 .storia-corpo{max-width:640px;margin:24px auto 0;padding:16px 20px;background:var(--crema);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);font-size:18px;line-height:1.5;text-align:left}
 .fila{position:relative;height:330px;margin-top:8px}
@@ -210,14 +223,14 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
 /* PIEDE */
 .piede{background:var(--ink);color:#e9eddc;padding:40px 0 48px}
 .piede-griglia{display:grid;gap:12px}
-.piede-marchio{display:flex;align-items:center;gap:10px}
-.piede-marchio img{background:var(--crema);border-radius:8px;padding:3px}
-.piede-marchio b{font-size:20px;font-weight:800}
+.piede-marchio{margin:0 0 6px;width:max-content;padding:8px 14px 6px 10px;background:var(--lime);border:2.5px solid var(--crema);border-radius:14px;box-shadow:4px 4px 0 #3a3f2e}
+.piede-marchio svg{display:block;width:118px;height:auto}
 .piede p{margin:0;font-size:15px;color:#c3c9b4}
 .piede-link{display:flex;gap:20px}
 .piede-link a{color:#e9eddc;font-weight:600}
 .piede-concept{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .piede .concept{background:var(--lime)}
+.piede-firma{vertical-align:-3px;background:var(--crema);border-radius:4px;padding:1px}
 
 .avviso{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:20px;z-index:80;max-width:min(520px,calc(100% - 32px));padding:12px 16px;background:var(--crema);border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);font-size:16px;line-height:1.35;transform:translateY(160%);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .25s;pointer-events:none}
 .avviso.su{transform:none;opacity:1}
@@ -241,7 +254,8 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  :root{--testata:58px}
  body{font-size:16px}
  .testata{padding:0 16px;gap:10px}
- .marchio b{font-size:20px}
+ .pop-marchio{height:28px}
+ .concept{padding:3px 7px}
  .menu-tasto{display:inline-flex;align-items:center;margin-left:auto;min-height:42px;padding:6px 16px;border:2.5px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--crema);font-weight:650;font-size:16px}
  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;background:var(--crema);border-bottom:3px solid var(--ink);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
  .menu.aperto{visibility:visible;opacity:1;transform:none;transition:opacity .2s,transform .2s}
@@ -249,25 +263,27 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  .menu a:after{display:none}
  .menu .menu-cta{margin:0}
  .largo,.stretto{width:calc(100% - 32px)}
- .sezione{padding:64px 0}
+ .sezione{--pad-su:64px;padding:64px 0}
  h2{font-size:38px}
  h3{font-size:22px}
 
- .hero{display:flex;flex-direction:column;align-items:center;min-height:0;padding:12px 16px 36px;gap:0}
- .hero-nuvola{width:112%;max-width:430px;margin:0 -6%;padding:13% 13% 8% 22%;align-self:center}
- .hero-nuvola .occhiello{font-size:12px;margin-bottom:6px}
- .hero h1{font-size:33px}
- .hero-testo{font-size:16px;margin-top:8px;line-height:1.35}
- .hero-lattina{order:2;height:330px;margin-top:4px}
- .hero-azioni{order:3;padding:22px 0 0;justify-content:center;width:100%}
- .hero-azioni .tasto{flex:1 1 140px}
- .cartellino{left:70%;font-size:12px}
- .s1{left:auto;right:4%;top:2%;width:42px}.s2{display:none}.s3{left:2%;bottom:32%;width:38px}
- .f1{right:-8%;top:38%;width:110px}.f2{left:-6%;right:auto;bottom:22%;width:96px}
- .raggi{--rx:50%;--ry:62%}
+ /* hero da telefono: tutto nella prima schermata. Nuvola (370 px, 10 px dai bordi) col titolo, sotto a sinistra
+    il foglietto e i due pulsanti, a destra la lattina intera; il cartellino sta accanto alla lattina, mai sul nome */
+ .hero{display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:auto auto 1fr;grid-template-areas:'nuvola nuvola' 'azioni lattina' '. lattina';column-gap:10px;align-content:start;min-height:max(600px,calc(100svh - var(--testata)));padding:6px 16px 0}
+ .hero-nuvola{width:370px;max-width:none;margin:0 0 0 -6px;padding:0;will-change:auto;display:block}
+ .hero-nuvola .occhiello{position:absolute;left:96px;top:106px;margin:0;font-size:12px;letter-spacing:.12em}
+ .hero h1{position:absolute;left:94px;top:126px;font-size:31px;line-height:.98}
+ .hero-testo{position:absolute;left:6px;top:calc(100% + 2px);width:calc(100vw - 32px - 178px);margin:0;padding:8px 10px;max-width:none;background:var(--crema);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:16px;line-height:1.35;color:var(--ink);z-index:2}
+ .hero-azioni{grid-area:azioni;flex-direction:column;gap:12px;padding:var(--testo-h,124px) 0 0;width:100%}
+ .hero-azioni .tasto{width:100%;padding:10px 12px}
+ .hero-lattina{grid-area:lattina;justify-self:center;align-self:start;height:296px;margin-top:-6px}
+ .cartellino{left:auto;right:calc(100% + 14px);bottom:0;font-size:12px}
+ .s1{left:auto;right:16px;top:10px;width:40px}.s2{display:none}.s3{left:24px;top:auto;bottom:10px;width:30px}
+ .f1{right:-44px;top:auto;bottom:-30px;width:120px}.f2{display:none}
+ .raggi{--rx:72%;--ry:66%}
 
  .gusti{height:calc(100vh - var(--testata) + 6 * 58vh)}
- .palco{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:18px 16px 0;min-height:0}
+ .palco{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px 16px 0;min-height:0}
  .fondo-gusti .raggi{--rx:50%;--ry:60%;scale:1.4}
  .gusto-testi{max-width:none}
  .gusto-testi .occhiello{font-size:12px;padding:5px 8px;margin-bottom:0}
@@ -275,8 +291,8 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  .gusti h2 span+span{-webkit-text-stroke:1.4px var(--ink);text-shadow:2px 3px 0 var(--ink)}
  .foglietto{font-size:16px;margin-top:12px;padding:9px 12px;box-shadow:4px 4px 0 var(--ink)}
  .gettoni{display:none}
- .gusto-lattina{flex:1;min-height:0;height:auto;max-height:340px;align-self:center;margin:10px 0 128px}
- .selettore{bottom:14px}
+ .gusto-lattina{flex:1;min-height:0;height:auto;max-height:340px;align-self:center;margin:10px 0 132px}
+ .selettore{bottom:24px;gap:10px}
  .selettore-tasti{gap:4px;padding:5px}
  .selettore-tasti button{width:40px;height:40px;min-height:0;padding:0;justify-content:center}
  .selettore-tasti button span{display:none}
@@ -296,7 +312,9 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  .punti li{display:flex;align-items:center;gap:14px;padding:12px 14px}
  .punti b{font-size:28px;min-width:76px}
  .punti span{margin:0;font-size:16px}
- .valori{font-size:15px}
+ .valori{font-size:14px;table-layout:fixed}
+ .valori thead th:first-child{width:40%}
+ .valori thead th{font-size:13px}
 
  .carte{grid-template-columns:1fr;gap:14px;margin-top:28px}
  .carta{padding:18px}
@@ -313,6 +331,7 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  .misti button{width:38px;height:38px}
 
  .storia-corpo{font-size:16px;padding:14px 16px}
+ .storia-marchio svg{width:96px}
  .fila{height:250px;margin-top:28px}
  .fila img{height:210px;margin-left:-60px;bottom:-24px}
 
