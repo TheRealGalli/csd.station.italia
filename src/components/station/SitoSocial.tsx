@@ -40,6 +40,41 @@ function Reveal({ as: Tag = 'div', className = '', children, ...rest }: { as?: '
   return <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`${className} reveal ${seen ? 'in' : ''}`} {...rest}>{children}</Tag>;
 }
 
+// Esempi vivi: le stesse pagine interattive di Video & Slide, dentro la cornice di un browser.
+// Si carica solo l'esempio scelto, e solo quando la sezione è vicina allo schermo.
+const examples = [
+  { key: 'gioiellerie', label: 'Gioielleria', address: 'la-tua-gioielleria.it', src: '/video-slide/gioiellerie/index.html', bg: '#070b13' },
+  { key: 'cibo', label: 'Ristorante', address: 'il-tuo-locale.it', src: '/video-slide/cibo/index.html', bg: '#201713' },
+  { key: 'immobili', label: 'Immobiliare', address: 'il-tuo-progetto.it', src: '/video-slide/casa/index.html', bg: '#dfd8cd' },
+  { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', src: '/video-slide/pop/index.html', bg: '#2db7f5' },
+] as const;
+
+function SiteExamples() {
+  const [i, setI] = useState(0), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
+  const stage = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null);
+  const example = examples[i];
+  useEffect(() => {
+    const el = stage.current; if (!el) return;
+    const warm = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); warm.disconnect(); } }, { rootMargin: '600px' });
+    const seen = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '100px' });
+    warm.observe(el); seen.observe(el); return () => { warm.disconnect(); seen.disconnect(); };
+  }, []);
+  // la pagina d'esempio chiede se è a schermo: fuori dallo schermo ferma gli effetti pesanti
+  useEffect(() => {
+    const tell = () => { try { frame.current?.contentWindow?.postMessage({ csd: 'active', on: visible }, location.origin); } catch { /* non ancora pronta */ } };
+    const hello = (e: MessageEvent) => { if (e.data?.csd === 'hello' && e.source === frame.current?.contentWindow) tell(); };
+    tell(); window.addEventListener('message', hello); return () => window.removeEventListener('message', hello);
+  }, [visible, i, near]);
+  return <section className="web-examples wrap" id="esempi">
+    <div className="section-heading"><div><Eyebrow>02 / ESEMPI DAL VIVO</Eyebrow><h2>Così si muove<br/>un sito motion.</h2></div><p>Pagine vere, da provare qui: clicca dentro per andare avanti. Sono esempi dimostrativi, non lavori per clienti.</p></div>
+    <div className="web-examples-tabs" role="tablist" aria-label="Esempi per tipo di attività">{examples.map((e, k) => <button key={e.key} type="button" role="tab" aria-selected={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
+    <div className="web-browser">
+      <div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b><a href={example.src} target="_blank" rel="noreferrer">Apri a schermo intero <ArrowUpRight size={13}/></a></div>
+      <div className="web-browser-stage" ref={stage} style={{ background: example.bg }}>{near && <iframe key={example.key} ref={frame} src={example.src} title={`Esempio di sito: ${example.label}`} loading="lazy"/>}</div>
+    </div>
+  </section>;
+}
+
 // La lista della spesa: si sceglie l'attività, si spuntano le voci e sotto compare il totale al mese.
 const SITE_FEE = 19.8;
 const activities = [
@@ -70,7 +105,7 @@ function ShoppingList() {
   const message = `Ciao Carlo! Ho un’attività (${label}) e dalla lista della spesa ho scelto: Sito standard${chosen.map(e => ', ' + e.name).join('')}. Totale indicato: ${estimate ? 'da ' : ''}${euro(monthly)} al mese. Possiamo parlarne?`;
   return <section className="web-bundle web-list" id="lista"><div className="wrap web-bundle-inner">
     <div>
-      <Eyebrow>02 / LA LISTA DELLA SPESA</Eyebrow><h2>Scegli cosa ti serve.<br/><span>Vedi quanto costa al mese.</span></h2><p>Si parte dal sito. Il resto lo aggiungi solo se serve alla tua attività, e il totale è sempre sotto i tuoi occhi.</p>
+      <Eyebrow>03 / LA LISTA DELLA SPESA</Eyebrow><h2>Scegli cosa ti serve.<br/><span>Vedi quanto costa al mese.</span></h2><p>Si parte dal sito. Il resto lo aggiungi solo se serve alla tua attività, e il totale è sempre sotto i tuoi occhi.</p>
       <div className="web-list-activities" role="group" aria-label="Che attività hai">{activities.map(a => <button key={a.key} type="button" aria-pressed={activity === a.key} onClick={() => setActivity(a.key)}>{a.label}</button>)}</div>
       <ul className="web-list-items">
         <li className="fixed"><span className="web-list-check"><Check size={14}/></span><div><b>Sito standard</b><small>Dominio, hosting e controllo che sia online.</small></div><em>{euro(SITE_FEE)}<i>al mese</i></em></li>
@@ -121,6 +156,8 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
       <p className="catalog-note">Il canone comprende dominio intestato alla tua attività, hosting e controllo che il sito sia online. Prenotazioni e altri sistemi si aggiungono dalla <a href="#lista">lista della spesa</a>.</p>
     </div></Reveal>
 
+    <SiteExamples/>
+
     <ShoppingList/>
 
     <section className="nfc-included wrap" id="regole"><div className="section-heading"><div><Eyebrow>COME LAVORO</Eyebrow><h2>Poche regole chiare.<br/>Da entrambe le parti.</h2></div><div className="web-desk-wrap">
@@ -162,6 +199,7 @@ export function SitoSocialMobile() {
       <div className="mw-price"><strong>{b.price}</strong><span>{b.unit}</span></div>
       <ul className="mw-points">{b.points.map(point => <li key={point}><Check size={15}/>{point}</li>)}</ul>
       <a className="mobile-primary" href={whatsapp(b.cta)} target="_blank" rel="noreferrer">Scrivimi su WhatsApp <ArrowUpRight size={20}/></a>
+      {i === blocks.length - 1 && <a className="mobile-crosslink" href="/video-slide/gioiellerie/index.html" target="_blank" rel="noreferrer"><span>Guarda un esempio dal vivo<small>Una gioielleria, da sfogliare con il dito.</small></span><ArrowUpRight size={20}/></a>}
       {i === blocks.length - 1 && <Link className="mobile-crosslink" to={servicePaths.nfc}><span>Hai già le card NFC?<small>Il primo passo per farti trovare su Google Maps.</small></span><ArrowUpRight size={20}/></Link>}
     </section>)}
   </div>;
