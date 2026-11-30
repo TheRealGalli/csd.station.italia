@@ -64,7 +64,7 @@ function SiteExamples() {
     </div>
     <div className={`web-examples-stage ${phone ? 'is-phone' : ''}`} ref={stage}>
       {phone
-        ? <div className="web-phone"><div className="web-phone-screen" style={{ background: example.bg }}>{site}</div></div>
+        ? <div className="web-phone"><div className="web-phone-screen"><div className="web-phone-status" aria-hidden="true"><span>9:41</span><i/></div><div className="web-phone-view" style={{ background: example.bg }}>{site}</div><div className="web-phone-home" aria-hidden="true"/></div></div>
         : <div className="web-browser"><div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b></div><div className="web-browser-stage" style={{ background: example.bg }}>{site}</div></div>}
     </div>
     <p className="web-examples-open"><a href={src} target="_blank" rel="noreferrer">Apri {example.label.toLowerCase()} a schermo intero <ArrowUpRight size={13}/></a></p>
