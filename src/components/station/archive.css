@@ -172,10 +172,10 @@
 .ar-faq .service-answers summary{color:#e3ecd8}
 .ar-faq .service-answers p{color:#9aa892}
 
-.ar-contact{background:var(--ar-lime);color:#14200a;padding-block:90px 80px}
+.ar-contact{background:var(--ar-lime);color:#14200a;padding-block:65px 45px}
 .ar-page .ar-contact .ar-eyebrow{color:#41592a}
 .ar-contact .ar-eyebrow>i{background:#14200a}
-.ar-page .ar-contact h2{font-size:clamp(46px,5vw,72px);margin:24px 0 40px}
+.ar-page .ar-contact h2{font-size:45px;margin:20px 0 30px}
 .ar-contact h2 em{color:#3e6a12}
 .ar-contact-bottom{display:grid;grid-template-columns:1fr auto;gap:60px;align-items:end;border-top:1px solid #14200a26;padding-top:30px}
 .ar-page .ar-contact-bottom p{font-size:14px;line-height:1.8;color:#2c4316;max-width:520px;margin:0}

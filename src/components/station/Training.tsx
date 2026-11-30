@@ -86,3 +86,32 @@ export default function Training() {
     </section>
   </div>;
 }
+
+// Da computer: lo stesso scheletro di Card NFC e Sito & Social (hero scuro, sezioni chiare, risposte e banner finale).
+const eyebrow = (text: string) => <div className="station-eyebrow"><span/>{text}</div>;
+export function TrainingDesktop({ end }: { end: (contact: string) => React.ReactNode }) {
+  const [format, setFormat] = useState<'remote' | 'onsite' | null>(null);
+  const message = trainingMessage + (format === 'remote' ? ' Ci interessa la modalità da remoto.' : format === 'onsite' ? ' Ci interessa la formazione in presenza presso la nostra sede.' : '');
+  const contact = `https://wa.me/393518628203?text=${encodeURIComponent(message)}`;
+  return <>
+    <section className="nfc-hero training-d-hero" aria-labelledby="training-title"><div className="wrap nfc-hero-layout">
+      <div>{eyebrow('TRAINING AI PER AZIENDE E PMI')}<h1 id="training-title">L’intelligenza artificiale.<br/><span>Nel lavoro<br/>del tuo team.</span></h1><p>{trainingIntro}</p><a className="station-button" href={trainingContact} target="_blank" rel="noreferrer">Parliamo del tuo team <ArrowUpRight size={18}/></a><div className="nfc-benefits"><span><Check size={15}/> Per team aziendali</span><span><Check size={15}/> Da remoto o in presenza</span></div></div>
+      <TrainingNotebook/>
+    </div></section>
+    <div className="expertise-strip nfc-strip"><div className="wrap"><span>SI COSTRUISCE SUL VOSTRO LAVORO</span><b>Lavoro quotidiano</b><b>Strumenti collegati</b><b>Uso consapevole</b><b>Dati e responsabilità</b></div></div>
+    <section className="method-section wrap training-d-method" id="training-percorso"><div className="section-heading"><div>{eyebrow('SU MISURA, FIN DALL’INIZIO')}<h2>Si parte da come<br/>lavorate davvero.</h2></div><p>Gli strumenti evolvono. Il percorso si adatta alle esigenze dell’azienda e alle competenze del team.</p></div>
+      <div className="method-grid">{[{n:'01',title:'Ascoltiamo il referente',text:'Un confronto su persone, strumenti, attività e obiettivi. Anche se state iniziando da zero.'},{n:'02',title:'Facciamo pratica',text:'Esempi ed esercitazioni vicini al vostro lavoro, con contenuti adatti a essere usati nella formazione.'},{n:'03',title:'Costruiamo buone abitudini',text:'Richieste più efficaci, verifiche dei risultati e criteri per scegliere quando usare l’AI.'}].map(s => <div className="method-step" key={s.n}><span>{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></div>)}</div>
+    </section>
+    <section className="training-d-resp"><div className="wrap training-d-resp-inner"><TrainingOtto variant="wave"/><div>{eyebrow('DATI, COMPLIANCE E RESPONSABILITÀ')}<h2>Saper usare l’AI significa<br/>anche sapere quando fermarsi.</h2><p>Dati personali, riservatezza, permessi e controllo umano entrano nella pratica del training.</p><details><summary>Come affrontiamo privacy e GDPR <ChevronDown size={18}/></summary><p><strong>Partiamo da un caso concreto.</strong> Un sistema che prepara bozze di pratiche dai documenti condivisi nello studio può essere utile, ma va valutato prima di usarlo. Esaminiamo finalità, base giuridica, dati necessari, autorizzazioni e rischi: avere accesso a un documento non significa poterlo caricare in qualsiasi servizio.</p>
+      <p><strong>Scegliamo strumenti e account adatti.</strong> Nel training impariamo a verificare garanzie contrattuali, conservazione, eventuale riutilizzo dei contenuti e trasferimenti dei dati. La buona prassi è usare account aziendali individuali, approvati e gestiti dall’organizzazione, evitando quelli personali. Un piano “business”, da solo, non garantisce la conformità.</p>
+      <p><strong>Una persona mantiene il controllo.</strong> Nei passaggi delicati introduciamo una verifica umana concreta: qualcuno confronta la bozza con le fonti e può correggerla o bloccarla prima dell’invio o di una decisione. È il principio del <em>human in the loop</em>. Definiamo chi può accedere a cosa e condividiamo solo i dati necessari; nelle esercitazioni privilegiamo esempi fittizi.</p>
+      <p>Il percorso parte dalle vostre procedure e dal livello di rischio. Per esigenze giuridiche specifiche, valutiamo il coinvolgimento di professionisti abilitati.</p></details></div></div></section>
+    <section className="wrap training-d-formats"><div className="section-heading"><div>{eyebrow('DOVE CI VEDIAMO')}<h2>Da remoto<br/>o nella vostra sede.</h2></div><p aria-live="polite">{format ? 'La preferenza sarà inclusa nel messaggio WhatsApp.' : 'Puoi scegliere una modalità oppure valutarla insieme.'}</p></div>
+      <div className="training-formats" role="group" aria-label="Modalità di formazione preferita, facoltativa">
+        <button type="button" aria-pressed={format === 'remote'} onClick={() => setFormat(format === 'remote' ? null : 'remote')}><Video size={24}/><strong>Da remoto</strong><span>Sessioni con il team su Google Meet.</span><i className="training-selection-mark"><Check size={17} aria-hidden="true"/></i></button>
+        <button type="button" aria-pressed={format === 'onsite'} onClick={() => setFormat(format === 'onsite' ? null : 'onsite')}><MapPin size={24}/><strong>In presenza</strong><span>Un consulente presso la tua azienda, su accordo.</span><i className="training-selection-mark"><Check size={17} aria-hidden="true"/></i></button>
+      </div>
+    </section>
+    {end(contact)}
+  </>;
+}

@@ -4,7 +4,7 @@
 .lead-section{padding-block:88px;scroll-margin-top:105px}
 .lead-eyebrow{display:flex;align-items:center;gap:9px;font:10px ui-monospace,monospace;letter-spacing:1.5px;line-height:1.6;color:#849b70;margin-bottom:20px}
 .lead-eyebrow>i{height:5px;width:5px;border-radius:50%;background:#c5f476;flex:none}
-.lead-hero{background:radial-gradient(ellipse at 80% 20%,#c5f47610,transparent 55%),#131d14;color:#f0f4e9;overflow:hidden}
+.lead-hero{background:radial-gradient(ellipse at 80% 20%,#c5f47610,transparent 55%),#131b13;color:#f0f4e9;overflow:hidden}
 .lead-hero-layout{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;gap:70px;padding-block:78px 68px}
 .lead-hero-copy{min-width:0}.lead-hero .lead-eyebrow{color:#aec696}
 .station-site .lead-hero h1{font-size:clamp(44px,4.55vw,65px);letter-spacing:-.055em;line-height:1.07;font-weight:500}
@@ -67,3 +67,8 @@
 .lead-mobile-links{display:grid;margin-top:15px}
 .lead-mobile-links a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;font-size:12px;color:#b4ca9d}
 @media(max-width:360px){.station-site .lead-mobile-steps button{font-size:10px}.lead-mobile-example .mobile-example-body{padding-inline:17px;min-height:360px}}
+
+/* Occhielli comuni e chiusura con risposte e banner, come nelle altre pagine. */
+.lead-hero .station-eyebrow>span{background:#c5f476}.lead-hero .station-eyebrow{color:#f0f4e9}
+.lead-list-policy .station-eyebrow{margin-bottom:13px}
+.lead-contact-section{padding-bottom:55px}

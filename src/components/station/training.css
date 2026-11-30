@@ -74,3 +74,26 @@
 }
 @media(max-width:360px){.training-section.wrap{padding-inline:20px}.training-hero h1{font-size:34px}.training-contact-card .training-cta{font-size:12px}.training-objectives button span{max-width:80px}}
 .training-formats button .training-selection-mark svg{opacity:0}.training-formats button[aria-pressed=true] .training-selection-mark svg{opacity:1}
+
+/* Da computer: scheletro comune (hero scuro, sezioni chiare). Il telefono usa le regole sopra. */
+.training-d-hero .nfc-hero-layout{gap:70px;grid-template-columns:1fr 1.02fr}
+.training-d-hero h1{font-size:clamp(44px,4.6vw,66px)}
+.training-d-method .method-grid{grid-template-columns:repeat(3,1fr)}
+.training-d-method .method-step p{max-width:300px}
+.training-d-resp{background:#e9ede2;border-block:1px solid #dbe2d2;padding-block:75px}
+.training-d-resp-inner{display:flex;align-items:flex-start;gap:38px}
+.training-d-resp-inner>div:last-child{min-width:0;flex:1}
+.station-site .training-d-resp h2{font-size:clamp(30px,3vw,42px)}
+.training-d-resp p{color:#6e7b62;font-size:13px;max-width:720px;margin-top:16px}
+.training-d-resp details{margin-top:14px;border-top:1px solid #ccd7c0;max-width:720px}
+.training-d-resp summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:52px;font-size:12px;font-weight:500;color:#3e5730;cursor:pointer}
+.training-d-resp summary::-webkit-details-marker{display:none}
+.training-d-resp summary svg{flex-shrink:0;color:#7b8b68}.training-d-resp details[open] summary svg{transform:rotate(180deg)}
+.training-d-resp details strong{font-weight:550;color:#2f4424}
+.training-d-formats{padding-block:100px 60px}
+.training-desk .training-formats{gap:22px}
+.training-desk .training-formats button{border:1px solid #d4ddc9;background:#f8faf3;color:#718560;min-height:150px;border-radius:8px;padding:25px;transition:border-color .2s,background .2s}
+.training-desk .training-formats button:hover{border-color:#94aa74}
+.training-desk .training-formats strong{font-size:23px;letter-spacing:-.03em;color:#121712}
+.training-desk .training-formats span{color:#78876b}
+.training-desk .training-formats button[aria-pressed=true]{background:#e3efd7;border-color:#7d965d;color:#4f6d35}
