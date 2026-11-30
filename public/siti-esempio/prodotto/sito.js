@@ -135,7 +135,8 @@ async function corri() {
 }
 function salta(i) {
  const passo = (gusti.offsetHeight - palco.offsetHeight) / 6;
- const top = gusti.offsetTop + i * passo + 2;
+ // lo stesso punto in cui il palco aggancia il gusto i
+ const top = gusti.offsetTop - parseFloat(getComputedStyle(palco).top) + i * passo;
  voluto = i; corri();
  window.scrollTo({ top, behavior: 'instant' });
 }
@@ -196,7 +197,25 @@ function scorri() {
 }
 const chiedi = () => { if (!chiesto) { chiesto = true; requestAnimationFrame(scorri); } };
 addEventListener('scroll', chiedi, { passive: true });
-addEventListener('resize', () => { posaFrutta(); luce.misura(); chiedi(); });
+// punti di aggancio dei gusti (sito.css, .agganci): uno per gusto, al centro del suo tratto di scorrimento
+let passoGusti = 1;
+const posaAgganci = () => { passoGusti = (gusti.offsetHeight - palco.offsetHeight) / 6; gusti.style.setProperty('--passo', passoGusti + 'px'); };
+// aggancio pieno (mandatory) solo mentre lo scorrimento è fermo su un gusto; si decide a scorrimento finito, mai durante un gesto
+const radice = document.documentElement;
+let pieno = false, tFermo = 0;
+const metti = on => { if (on !== pieno) { pieno = on; radice.classList.toggle('aggancio-pieno', on); } };
+function fermo() {
+ clearTimeout(tFermo);
+ if (!DITO) return; // solo col dito: da computer la rotella a scatti resterebbe ferma ai bordi dei gusti (vale anche col movimento ridotto)
+ const m0 = gusti.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(palco).top) || 0), y = scrollY;
+ metti(y >= m0 - 2 && y <= m0 + 6 * passoGusti + 2);
+}
+if ('onscrollend' in window) addEventListener('scrollend', fermo);
+// dove scrollend non c'è (Safari fino a poco fa): scorrimento fermo da 200 ms
+addEventListener('scroll', () => { clearTimeout(tFermo); tFermo = setTimeout(fermo, 200); }, { passive: true });
+// un'ancora (menu, pulsanti dell'hero, «salta ai gusti») porta dove vuole: prima si torna all'aggancio per vicinanza
+document.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) metti(false); }, true);
+addEventListener('resize', () => { posaFrutta(); posaAgganci(); luce.misura(); chiedi(); });
 
 // ---------- luce dell'hero: PrismaticBurst (React Bits), solo computer ----------
 const luce = (() => {
@@ -284,7 +303,7 @@ const sottoTesto = () => {
 };
 sottoTesto(); addEventListener('resize', sottoTesto); document.fonts?.ready.then(sottoTesto);
 
-posaFrutta(); mostra(0, 0); dentro(0); scorri();
+posaFrutta(); posaAgganci(); mostra(0, 0); dentro(0); scorri(); fermo();
 const dopo = () => { if (luce.avvia) luce.avvia(); caricato = true; primoScorrere(); setTimeout(() => libero(() => prepara(G[1])), 2000); };
 if (document.readyState === 'complete') setTimeout(dopo, 200); else addEventListener('load', () => setTimeout(dopo, 200));
 })();

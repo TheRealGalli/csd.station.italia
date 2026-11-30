@@ -85,6 +85,17 @@ h3{font-size:24px;letter-spacing:-.02em}
 
 /* GUSTI: il palco resta fermo mentre si scorre, ogni gusto è un POP */
 .gusti{position:relative;height:calc(100vh - var(--testata) + 6 * 62vh)}
+/* Un gesto veloce si ferma al gusto dopo: sette punti di aggancio nel tratto in cui il palco è fermo, con scroll-snap-stop:always.
+   Di solito il documento aggancia solo «per vicinanza» (proximity): fuori dai gusti non ci sono punti e si scorre libero.
+   Col dito (telefono, tablet), quando il palco è fermo su un gusto il JS mette «aggancio-pieno» (mandatory): così anche un colpo forte si ferma al gusto
+   dopo (con proximity Chrome lo lascia scivolare oltre). Per uscire valgono due punti in più: l'inizio della pagina e
+   l'inizio di «Cosa c'è dentro»; fermi lì, si torna a proximity. Il passo (corsa / 6) lo misura il JS; qui il valore di partenza. */
+html{scroll-snap-type:y proximity}
+html.aggancio-pieno{scroll-snap-type:y mandatory}
+.aggancio-pieno .hero,.aggancio-pieno #dentro{scroll-snap-align:start}
+.agganci{position:absolute;left:0;top:0;width:1px;height:100%;pointer-events:none}
+.agganci i{position:absolute;left:0;top:calc(var(--k,0) * var(--passo,62vh));width:1px;height:1px;scroll-snap-align:start;scroll-snap-stop:always;scroll-margin-top:var(--testata)}
+.agganci i:nth-of-type(2){--k:1}.agganci i:nth-of-type(3){--k:2}.agganci i:nth-of-type(4){--k:3}.agganci i:nth-of-type(5){--k:4}.agganci i:nth-of-type(6){--k:5}.agganci i:nth-of-type(7){--k:6}
 .palco{position:sticky;top:var(--testata);height:calc(100vh - var(--testata));min-height:520px;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:center;padding:0 56px 88px;background:var(--acc);transition:background-color 0s}
 .fondo-gusti .raggi{--rx:70%;--ry:46%;scale:1.6}
 .fondo-gusti .retino{background-image:radial-gradient(color-mix(in srgb,var(--inchiostro) 18%,transparent) 26%,transparent 28%);background-size:18px 18px}
@@ -290,7 +301,7 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  .f1{right:-44px;top:auto;bottom:-30px;width:120px}.f2{display:none}
  .raggi{--rx:72%;--ry:66%}
 
- .gusti{height:calc(100vh - var(--testata) + 6 * 58vh)}
+ .gusti{height:calc(100vh - var(--testata) + 6 * 58vh);--passo:58vh}
  .palco{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:24px 16px 0;min-height:0}
  .fondo-gusti .raggi{--rx:50%;--ry:60%;scale:1.4}
  .gusto-testi{max-width:none}
