@@ -1,12 +1,13 @@
-/* Otto 3D nell'hero. Il riquadro ha misure fisse: l'Otto 2D (server, senza WebGL, "riduci movimento") e quello 3D
-   occupano lo stesso posto, e il passaggio dall'uno all'altro non sposta nulla. --o3d-k è la scala comune ai due. */
-.o3d{--o3d-k:2.05;position:relative;width:100%;height:520px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.o3d-flat{position:absolute;left:50%;top:50%;width:150px;height:195px;margin:-97px 0 0 -75px;scale:var(--o3d-k);transition:opacity .35s var(--ease),visibility 0s .35s}
-/* il canvas esce dal riquadro: quando Otto salta o viene trascinato non viene tagliato */
-.o3d-canvas{position:absolute;left:-90px;top:-90px;width:calc(100% + 180px);height:calc(100% + 180px);display:block;pointer-events:none;opacity:0;transition:opacity .35s var(--ease)}
-.o3d.is-3d .o3d-canvas{opacity:1}
-.o3d.is-3d .o3d-flat{opacity:0;visibility:hidden}
-.o3d.is-3d .otto,.o3d.is-3d .otto *{animation-play-state:paused}
+/* Otto 3D nell'hero. Il riquadro ha misure fisse. Dentro, la foto del modello (server, senza WebGL, "riduci movimento",
+   attesa del 3D) e il canvas: stesso centro, stessa scala --o3d-k, misure intere e pari. Si sovrappongono al pixel,
+   e lo scambio è secco: nello stesso fotogramma la foto sparisce e il canvas compare. */
+.o3d{--o3d-k:2.05;--o3d-pad:90;position:relative;width:100%;height:520px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.o3d-foto,.o3d-canvas{position:absolute;left:50%;top:50%;translate:-50% -50%;display:block;max-width:none;pointer-events:none}
+/* la foto inquadra 2 × 2,8 unità del modello: 200 × 280 px per la scala */
+.o3d-foto{width:calc(200px*var(--o3d-k));height:calc(280px*var(--o3d-k))}
+/* il canvas (misure messe dal codice) esce dal riquadro: quando Otto salta o viene trascinato non viene tagliato */
+.o3d-canvas{visibility:hidden}
+.o3d.is-3d .o3d-canvas{visibility:visible}
+.o3d.is-3d .o3d-foto{visibility:hidden}
 @media(max-width:1150px){.o3d{--o3d-k:1.7;height:440px}}
-@media(max-width:900px){.o3d{--o3d-k:1.45;height:340px}.o3d-canvas{left:-60px;top:-60px;width:calc(100% + 120px);height:calc(100% + 120px)}}
-@media(prefers-reduced-motion:reduce){.o3d-flat,.o3d-canvas{transition:none}}
+@media(max-width:900px){.o3d{--o3d-k:1.45;--o3d-pad:60;height:340px}}

@@ -1,17 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import type * as THREE from 'three';
-import { Otto } from './StationExperiences';
 import { useReducedMotion } from './motion';
 import './otto-3d.css';
 
-// Otto in 3D vero. three.js arriva solo con import dinamico dentro l'effetto: non entra nel pacchetto principale
-// e la pagina prerenderizzata mostra l'Otto 2D, che resta anche senza WebGL e con "riduci movimento".
+// Otto in 3D vero. three.js arriva con import dinamico: non entra nel pacchetto principale.
+// Finché il modello non ha disegnato il primo fotogramma si vede la sua foto (public/otto-3d.webp), fatta dallo stesso codice
+// nella stessa posa: lo scambio non si nota. La foto resta anche senza WebGL, con "riduci movimento" e nella pagina prerenderizzata.
+// Se il modello cambia, la foto si rifà con: node scripts/otto-foto.mjs
 
 // Misure del modello: 1 unità = 100 px dell'Otto 2D (150×195), piedi a terra in y = 0.
 const CENTER_Y = 0.94;          // centro dell'inquadratura: metà altezza di Otto
 const CAM_DIST = 10, CAM_TILT = 0.17; // camera un po' dall'alto, così si vede l'ombra a terra
 const REST_YAW = -0.14;         // a riposo guarda appena verso il testo
 const ARM_REST = 0.28;
+const REST_EYE = -0.25;         // e gli occhi un filo da quella parte
+// La foto inquadra FOTO_W × FOTO_H unità attorno al centro; in CSS è 200 × 280 px per --o3d-k, sempre misure intere e pari.
+const FOTO = '/otto-3d.webp', FOTO_W = 2, FOTO_H = 2.8, FOTO_PPU = 410;
+const VUOTA = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 
 type Spring = { x: number; v: number; to: number; k: number; c: number };
 const spring = (k: number, c: number, x = 0): Spring => ({ x, v: 0, to: x, k, c });
@@ -30,7 +35,6 @@ if (typeof window !== 'undefined' && window.location.pathname === '/' && window.
 
 export default function Otto3D() {
   const boxRef = useRef<HTMLDivElement>(null);
-  const [ready, setReady] = useState(false);
   const reduced = useReducedMotion();
 
   useEffect(() => {
@@ -38,11 +42,15 @@ export default function Otto3D() {
     if (!box || reduced || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     let cancelled = false, cleanup = () => {};
 
-    // Prima si chiede il contesto WebGL, poi si scarica three: senza WebGL non parte nemmeno il download e resta l'Otto 2D.
+    // ?otto-foto: il modello resta fermo sul primo fotogramma, per lo script che scatta la foto.
+    const still = /[?&]otto-foto\b/.test(window.location.search);
+    const mark = (n: string) => { try { performance.mark('otto3d-' + n); } catch { /* misura facoltativa */ } };
+    mark('effetto');
+    // Prima si chiede il contesto WebGL, poi si scarica three: senza WebGL resta la foto.
     const canvas = document.createElement('canvas');
     canvas.className = 'o3d-canvas';
     canvas.setAttribute('aria-hidden', 'true');
-    // failIfMajorPerformanceCaveat: se il 3D girerebbe solo via software (lento) si resta sul 2D
+    // failIfMajorPerformanceCaveat: se il 3D girerebbe solo via software (lento) si resta sulla foto
     const gl = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance', failIfMajorPerformanceCaveat: true });
     if (!gl) return;
     const dropContext = () => gl.getExtension('WEBGL_lose_context')?.loseContext();
@@ -52,6 +60,7 @@ export default function Otto3D() {
       const T = await loadThree();
       const { RoundedBoxGeometry, RoomEnvironment } = T;
       if (cancelled || gl.isContextLost()) return;
+      mark('three');
       let renderer: THREE.WebGLRenderer;
       try { renderer = new T.WebGLRenderer({ canvas, context: gl, alpha: true, antialias: true }); }
       catch { dropContext(); return; }
@@ -68,6 +77,7 @@ export default function Otto3D() {
       let envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
       scene.environment = envTarget.texture;
       scene.environmentIntensity = 0.36;
+      mark('ambiente');
       const key = new T.DirectionalLight(0xfff8e8, 1.15); key.position.set(-4.5, 5.5, 5);
       const rim = new T.DirectionalLight(0xc5f476, 1.1); rim.position.set(4, 2.5, -5);
       const fill = new T.HemisphereLight(0xeaf2da, 0x1a2418, 0.3);
@@ -168,9 +178,9 @@ export default function Otto3D() {
       // ── Stato del movimento: molle smorzate, niente che vibri da solo ────────
       const S = {
         x: spring(150, 9), y: spring(150, 9), lean: spring(120, 11), squash: spring(210, 12),
-        yaw: spring(70, 13, REST_YAW), pitch: spring(70, 13), roll: spring(70, 12), body: spring(50, 12, REST_YAW * 0.5),
+        yaw: spring(70, 13, REST_YAW), pitch: spring(70, 13), roll: spring(70, 12), body: spring(50, 12, REST_YAW * 0.38),
         armL: spring(130, 12), armR: spring(130, 12), footL: spring(160, 13), footR: spring(160, 13),
-        antX: spring(95, 4.6), antZ: spring(95, 4.6), eyeX: spring(140, 20), eyeY: spring(140, 20),
+        antX: spring(95, 4.6), antZ: spring(95, 4.6), eyeX: spring(140, 20, REST_EYE * 0.05), eyeY: spring(140, 20),
       };
       const all = Object.values(S);
       const P = { x: 0, y: 0, inside: false, mouse: false, last: -1e9 };   // cursore, in unità del modello
@@ -192,7 +202,7 @@ export default function Otto3D() {
         const ox = S.x.x, oy = Math.max(0, S.y.x);
 
         // Sguardo: verso il cursore se c'è, altrimenti ogni tanto un'occhiata in giro.
-        let yaw = REST_YAW, pitch = 0, ex = -0.25, ey = 0;
+        let yaw = REST_YAW, pitch = 0, ex = REST_EYE, ey = 0;
         if (tracking || grabbed) {
           const dx = P.x - ox, dy = P.y - (1.2 + oy);
           yaw = clamp(Math.atan(dx / 3) * 0.9, -0.68, 0.68); pitch = clamp(-Math.atan(dy / 3) * 0.75, -0.36, 0.36);
@@ -291,8 +301,8 @@ export default function Otto3D() {
         smile.scale.set(1 + happy * 0.35, 1 + happy * 0.5, 0.2);
         lampMat.emissiveIntensity = 0.25 + happy * 0.9 + wide * 0.4;
 
-        // Posa: dal respiro alle molle, ogni gruppo sul suo perno.
-        const breath = Math.sin(clock * 1.55), y = S.y.x + hopY, lift = Math.max(0, y), sq = S.squash.x + Math.min(0, y) * 0.6;
+        // Posa: dal respiro alle molle, ogni gruppo sul suo perno. Il respiro parte piano dalla posa della foto.
+        const breath = Math.sin(clock * 1.55) * smooth(0, 1.6, clock), y = S.y.x + hopY, lift = Math.max(0, y), sq = S.squash.x + Math.min(0, y) * 0.6;
         rig.position.set(S.x.x, lift, 0);
         const pivot = hang * 1.45; swing.position.y = pivot; figure.position.y = -pivot; swing.rotation.z = S.lean.x;
         figure.scale.set(1 - sq * 0.5, 1 + sq, 1 - sq * 0.5);
@@ -307,6 +317,7 @@ export default function Otto3D() {
         shadow.position.x = S.x.x; const sh = 1 - clamp(lift / 1.1, 0, 0.6); shadow.scale.set(sh, sh, 1); shadowMat.opacity = sh * sh;
       };
 
+      mark('scena');
       // ── Ciclo di disegno: fermo fuori schermo o a scheda nascosta, più lento a riposo ──
       let raf = 0, last = 0, visible = false, lost = false, shown = false, busyUntil = 0, judged = 0, slow = 0;
       const moving = () => grabbed || !!reaction || all.some(s => Math.abs(s.v) > 0.02 || Math.abs(s.x - s.to) > 0.004);
@@ -316,11 +327,14 @@ export default function Otto3D() {
         if (moving() || now - P.last < 400) busyUntil = now + 500;
         if (now > busyUntil && gap < 31) return;     // a riposo solo il respiro: bastano 30 fotogrammi al secondo
         last = now;
-        // Prova dei primi fotogrammi: se la macchina non ce la fa (3D via software) si torna all'Otto 2D, per sempre.
-        if (judged < 45) { judged++; if (gap > 80) slow++; if (slow >= 12) { cleanup(); return; } }
-        update(Math.min(0.05, gap / 1000));
+        // Prova dei primi fotogrammi: se la macchina non ce la fa (3D via software) si torna alla foto, per sempre.
+        if (judged < 45 && shown) { judged++; if (gap > 80) slow++; if (slow >= 12) { cleanup(); return; } }
+        // Il primo fotogramma è la posa della foto, a tempo zero: il respiro e tutto il resto partono da quello dopo.
+        update(shown && !still ? Math.min(0.05, gap / 1000) : 0);
+        if (!shown) mark('disegno');
         renderer.render(scene, camera);
-        if (!shown) { shown = true; setReady(true); }
+        // lo scambio avviene qui, nello stesso fotogramma in cui il canvas viene disegnato: nessuna dissolvenza, nessuno scatto
+        if (!shown) { shown = true; box.classList.add('is-3d'); mark('primo-fotogramma'); }
       };
       const sync = () => {
         const run = visible && !document.hidden && !lost;
@@ -331,10 +345,13 @@ export default function Otto3D() {
       io.observe(box);
       document.addEventListener('visibilitychange', sync);
 
-      // La scala arriva dal CSS (--o3d-k): l'Otto 3D occupa lo stesso spazio di quello 2D, a ogni larghezza.
+      // La scala arriva dal CSS (--o3d-k), la stessa della foto. Il canvas sconfina dal riquadro (--o3d-pad) e ha misure intere e pari,
+      // centrate come la foto: così i due si sovrappongono al pixel a ogni larghezza.
       const resize = () => {
-        const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
-        ppu = 100 * (parseFloat(getComputedStyle(box).getPropertyValue('--o3d-k')) || 2);
+        const css = getComputedStyle(box), pad = parseFloat(css.getPropertyValue('--o3d-pad')) || 0;
+        const w = 2 * Math.round(box.clientWidth / 2 + pad), h = 2 * Math.round(box.clientHeight / 2 + pad); if (w <= 2 * pad || h <= 2 * pad) return;
+        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+        ppu = 100 * (parseFloat(css.getPropertyValue('--o3d-k')) || 2);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
         renderer.setSize(w, h, false);
         camera.aspect = w / h; camera.fov = 2 * Math.atan(h / ppu / (2 * CAM_DIST)) * 180 / Math.PI; camera.updateProjectionMatrix();
@@ -377,8 +394,8 @@ export default function Otto3D() {
       window.addEventListener('pointerup', onUp);
       window.addEventListener('pointercancel', onCancel);
 
-      // Contesto WebGL perso: si torna all'Otto 2D; se il contesto rientra si riparte.
-      const onLost = (e: Event) => { e.preventDefault(); lost = true; grabbed = false; sync(); shown = false; setReady(false); };
+      // Contesto WebGL perso: si torna alla foto; se il contesto rientra si riparte.
+      const onLost = (e: Event) => { e.preventDefault(); lost = true; grabbed = false; sync(); shown = false; box.classList.remove('is-3d'); };
       const onRestored = () => { envTarget.dispose(); envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04); scene.environment = envTarget.texture; lost = false; sync(); };
       canvas.addEventListener('webglcontextlost', onLost);
       canvas.addEventListener('webglcontextrestored', onRestored);
@@ -396,15 +413,23 @@ export default function Otto3D() {
         geos.forEach(g => g.dispose());
         mats.forEach(m => { (m as THREE.MeshBasicMaterial).map?.dispose(); m.dispose(); });
         envTarget.dispose(); pmrem.dispose(); renderer.dispose(); renderer.forceContextLoss();
-        canvas.remove(); setReady(false);
+        canvas.remove(); box.classList.remove('is-3d');
       };
+      // Se l'hero è già sullo schermo il primo fotogramma si disegna subito, senza aspettare l'osservatore e il giro di rAF.
+      const place = box.getBoundingClientRect();
+      if (!cancelled && !document.hidden && place.bottom > 0 && place.top < window.innerHeight) { visible = true; frame(performance.now()); }
       if (cancelled) cleanup();
-    })().catch(() => { /* three non arriva: resta l'Otto 2D */ });
+    })().catch(() => { /* three non arriva: resta la foto */ });
 
     return () => { cancelled = true; cleanup(); };
   }, [reduced]);
 
-  return <div ref={boxRef} className={`o3d${ready ? ' is-3d' : ''}`} aria-hidden="true">
-    <div className="o3d-flat"><Otto mood="awake"/></div>
+  // La classe is-3d la mette e la toglie il ciclo di disegno, direttamente: React qui non ridisegna mai.
+  // <picture> con media: sui telefoni (che ricevono la stessa pagina prerenderizzata) la foto non viene scaricata.
+  return <div ref={boxRef} className="o3d" aria-hidden="true">
+    <picture>
+      <source media="(min-width: 768px)" srcSet={FOTO} type="image/webp"/>
+      <img className="o3d-foto" src={VUOTA} width={FOTO_W * FOTO_PPU} height={FOTO_H * FOTO_PPU} alt="" decoding="async" draggable={false} {...{ fetchpriority: 'high' }}/>
+    </picture>
   </div>;
 }
