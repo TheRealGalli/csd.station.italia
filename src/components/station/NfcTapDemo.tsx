@@ -67,6 +67,7 @@ export default function NfcTapDemo({ story = false }: { story?: boolean }) {
           if (!story || userStarted.current) void playChime();
         } else if (event.animationName === 'nfc-card-depart' && phase === 'leaving') setPhase('pointing');
       }}><span>NFC</span><Nfc size={27}/></div></div>
+      {story && <><span className="tap-pulse" aria-hidden="true"/><span className="tap-ring" aria-hidden="true"/><span className="tap-ring tap-ring-late" aria-hidden="true"/></>}
       <div className="phone">
         <div className="phone-notch"/><span className="phone-time">9:41 <span>● ● ▰</span></span>
         <div className={`nfc-notice ${notified ? 'on' : ''} ${phase === 'press' ? 'pressed' : ''}`} aria-hidden={!notified}><span className="nfc-notice-icon"><Nfc size={14}/></span><span><b>Tag NFC rilevato</b><small>Tocca per aprire · g.page/la-tua-attivita</small></span></div>

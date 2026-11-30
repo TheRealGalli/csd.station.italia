@@ -40,8 +40,8 @@
 .tap-story .phone-content.tapped{justify-content:flex-start;padding-top:44px}
 .tap-story .phone-content h3{font-size:21px;margin-top:10px}
 .tap-story .story-stars{display:flex;gap:4px;margin-top:12px;font-size:21px;color:#7b9262}
-.tap-story .story-stars>span{display:inline-block;opacity:.22;transform:scale(.7);animation:tap-star .4s var(--ease,cubic-bezier(.2,.8,.2,1)) forwards;animation-delay:calc(.55s + var(--i) * .16s)}
-.tap-story .story-review{margin-top:14px;padding:10px 12px;border:1px solid #d4ddc9;border-radius:10px;background:#fff;text-align:left;opacity:0;transform:translateY(10px);animation:tap-review .5s var(--ease,cubic-bezier(.2,.8,.2,1)) 1.45s forwards}
+.tap-story .story-stars>span{display:inline-block;opacity:.22;transform:scale(.7);animation:tap-star .4s var(--ease,cubic-bezier(.2,.8,.2,1)) forwards;animation-delay:calc(.6s + var(--i) * .18s)}
+.tap-story .story-review{margin-top:14px;padding:10px 12px;border:1px solid #d4ddc9;border-radius:10px;background:#fff;text-align:left;opacity:0;transform:translateY(10px);animation:tap-review .5s var(--ease,cubic-bezier(.2,.8,.2,1)) 1.6s forwards}
 .tap-story .story-review>span{font:7px ui-monospace,monospace;letter-spacing:1.4px;color:#7b9262}
 .tap-story .story-review>p{font-size:10px!important;color:#121712!important;margin-top:4px!important;line-height:1.4}
 .tap-story .demo-pill{margin-top:12px}
@@ -52,7 +52,27 @@
 .tap-story-steps li.on>span{color:#c5f476}
 .tap-story-steps li.past{color:#3c4a33;border-color:#b9c9a6}
 .tap-story-steps li.past>span{color:#7b9262}
+/* la card arriva e riparte lungo un arco: lo spostamento verticale ha una curva sua (proprietà translate, separata da transform) */
+.tap-story .tap-approaching .nfc-demo-card{animation:nfc-card-arrive 1.15s cubic-bezier(.3,.1,.2,1) both,tap-card-in 1.15s cubic-bezier(.6,0,.9,.7) both}
+.tap-story .tap-leaving .nfc-demo-card{animation:nfc-card-depart .9s cubic-bezier(.5,0,.7,.5) both,tap-card-out .9s cubic-bezier(.2,.6,.4,1) both}
+/* al contatto: lampo e due anelli lime dal bordo del telefono, al posto dell'alone */
+.tap-story .tap-reading .phone{animation:none}
+.tap-ring,.tap-pulse{position:absolute;z-index:1;left:calc(50% - 142px);top:145px;width:68px;height:68px;border-radius:50%;opacity:0;pointer-events:none}
+.tap-ring{box-sizing:border-box;border:3px solid #c5f476}
+.tap-pulse{background:#c5f476}
+.tap-reading .tap-ring{animation:tap-ring .85s ease-out both}
+.tap-reading .tap-ring-late{animation-delay:.22s}
+.tap-reading .tap-pulse{animation:tap-pulse .6s ease-out both}
+/* la scheda si apre a salire: G, nome, poi stelle, recensione e conferma */
+.tap-story .phone-content.tapped>.google-g{animation:tap-rise .5s var(--ease,cubic-bezier(.2,.8,.2,1)) both}
+.tap-story .phone-content.tapped>h3{animation:tap-rise .5s var(--ease,cubic-bezier(.2,.8,.2,1)) .12s both}
+.tap-story .phone-content.tapped>.demo-pill{animation:tap-rise .5s var(--ease,cubic-bezier(.2,.8,.2,1)) 2s both}
+@keyframes tap-card-in{from{translate:0 -54px}to{translate:0 0}}
+@keyframes tap-card-out{from{translate:0 0}to{translate:0 -54px}}
+@keyframes tap-ring{0%{opacity:0;transform:scale(.3)}12%{opacity:1;transform:scale(.45)}100%{opacity:0;transform:scale(2.2)}}
+@keyframes tap-pulse{0%{opacity:0;transform:scale(.2)}20%{opacity:.7;transform:scale(.6)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes tap-rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes tap-star{to{opacity:1;transform:none}}
 @keyframes tap-review{to{opacity:1;transform:none}}
 @media(max-width:1000px){.tap-story-steps{flex-wrap:wrap;justify-content:center}}
-@media(prefers-reduced-motion:reduce){.tap-story .story-stars>span,.tap-story .story-review{animation:none;opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tap-story .story-stars>span,.tap-story .story-review{animation:none;opacity:1;transform:none}.tap-story .phone-content.tapped>*{animation:none}.tap-reading .tap-ring,.tap-reading .tap-pulse{animation:none}.tap-story .tap-approaching .nfc-demo-card,.tap-story .tap-leaving .nfc-demo-card{animation-duration:.01s}}

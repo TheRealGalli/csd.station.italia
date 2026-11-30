@@ -1,33 +1,47 @@
 /* Pagina Card NFC (desktop). Si animano solo opacity e transform; i loop si fermano fuori schermo. */
 
-/* Hero: il telefono va verso il formato scelto, tap, si apre la scheda */
+/* Hero: il telefono arriva ad arco sul formato scelto, tocca, parte l'anello, si apre la scheda. Ciclo di 10 s con pausa. */
 .nfch-display{padding-top:10px}
 .nfch-stage{position:relative;width:340px;max-width:100%;height:330px;margin:18px auto 22px}
 .nfch-product{position:absolute;left:0;top:28px;width:190px;height:250px;border-radius:16px;background:#fff;box-shadow:16px 20px 50px #0007;transform:rotate(-6deg);animation:nfch-swap var(--t-slow,.7s) var(--ease,ease) both}
 .nfch-product img{width:100%;height:100%;object-fit:contain;padding:18px;box-sizing:border-box}
 .nfch-kind-1 .nfch-product img{padding:30px}
 .nfch-kind-2 .nfch-product{background:#fafafa}
-.nfch-phone{position:absolute;left:206px;top:36px;z-index:3;width:128px;height:252px;box-sizing:border-box;border:1px solid #56704a;border-radius:24px;background:#0d130d;box-shadow:0 22px 40px #0008;transform:rotate(7deg);animation:nfch-phone 7s var(--ease,ease) infinite}
+.nfch-fly{position:absolute;left:206px;top:36px;z-index:3;width:128px;height:252px;animation:nfch-x 10s infinite both}
+.nfch-fly-y{width:100%;height:100%;animation:nfch-y 10s infinite both}
+.nfch-phone{position:relative;width:100%;height:100%;box-sizing:border-box;border:1px solid #56704a;border-radius:24px;background:#0d130d;box-shadow:0 22px 40px #0008;transform:rotate(7deg);animation:nfch-phone 10s infinite both}
 .nfch-notch{position:absolute;z-index:2;top:12px;left:50%;width:38px;height:9px;margin-left:-19px;border-radius:6px;background:#0d130d}
-.nfch-screen{position:absolute;inset:7px;border-radius:18px;background:#f6f7f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#121712}
-.nfch-screen b{font-size:13px;font-weight:600;line-height:1.2;max-width:90px}
-.nfch-screen-idle{animation:nfch-idle 7s linear infinite}
-.nfch-screen-open{opacity:0;animation:nfch-open 7s linear infinite}
+/* lo sfondo dello schermo è fisso: le due schermate si danno il cambio senza far vedere la scocca */
+.nfch-phone::before{content:'';position:absolute;inset:7px;border-radius:18px;background:#f6f7f2}
+.nfch-screen{position:absolute;inset:7px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#121712}
+.nfch-screen b{font-size:13px;font-weight:600;line-height:1.2}
+.nfch-screen-idle{gap:12px;animation:nfch-idle 10s linear infinite both}
+.nfch-screen-open{opacity:0;animation:nfch-open 10s var(--ease,ease) infinite both}
 .nfch-signal{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#dcedc8;color:#5f7f3c;box-shadow:0 0 0 9px #e9efdf}
-.nfch-g{font-size:30px;font-weight:700;line-height:1}
-.nfch-stars{font-size:15px;letter-spacing:2px;color:#7b9262}
-.nfch-write{font-size:9px;padding:7px 10px;border-radius:12px;background:#131b13;color:#c5f476}
-.nfch-ring{position:absolute;z-index:4;left:115px;top:95px;width:70px;height:70px;border:2px solid #c5f476;border-radius:50%;opacity:0;pointer-events:none;animation:nfch-ring 7s ease-out infinite}
-.nfch-ring-late{animation-delay:.35s}
+.nfch-g{font-size:28px;font-weight:700;line-height:1;margin-bottom:8px}
+.nfch-stars{display:flex;gap:3px;margin-top:9px;font-size:15px;line-height:1;color:#7b9262}
+.nfch-stars i{font-style:normal;opacity:.22;transform:scale(.7);animation:nfch-star 10s var(--ease,ease) infinite both;animation-delay:calc(var(--i) * .2s)}
+.nfch-write{margin-top:14px;padding:5px 12px;border-radius:20px;background:#131b13;color:#c5f476;font-size:10px;font-weight:600;line-height:1.3;opacity:0;animation:nfch-write 10s var(--ease,ease) infinite both}
+/* anello e lampo partono dal punto in cui il telefono tocca il prodotto */
+.nfch-ring,.nfch-pulse{position:absolute;z-index:2;left:82px;top:44px;width:76px;height:76px;border-radius:50%;opacity:0;pointer-events:none}
+.nfch-ring{box-sizing:border-box;border:2.5px solid #c5f476;animation:nfch-ring 10s ease-out infinite both}
+.nfch-ring-late{animation-delay:.4s}
+.nfch-pulse{background:#c5f476;animation:nfch-pulse 10s ease-out infinite both}
 .nfch-stage.is-paused *{animation-play-state:paused}
-@keyframes nfch-phone{0%,14%{transform:translate(0,0) rotate(7deg)}30%,48%{transform:translate(-95px,-8px) rotate(-3deg)}64%,100%{transform:translate(0,0) rotate(7deg)}}
-@keyframes nfch-ring{0%,31%{opacity:0;transform:scale(.4)}33%{opacity:.9;transform:scale(.5)}50%,100%{opacity:0;transform:scale(1.7)}}
-@keyframes nfch-open{0%,33%{opacity:0}37%,88%{opacity:1}95%,100%{opacity:0}}
-@keyframes nfch-idle{0%,33%{opacity:1}37%,88%{opacity:0}95%,100%{opacity:1}}
+@keyframes nfch-x{0%,12%{transform:translateX(0);animation-timing-function:cubic-bezier(.45,0,.2,1)}28%,38%{transform:translateX(-92px);animation-timing-function:cubic-bezier(.45,0,.3,1)}54%,100%{transform:translateX(0)}}
+@keyframes nfch-y{0%,12%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}20%{transform:translateY(-22px);animation-timing-function:cubic-bezier(.5,0,.9,.6)}28%,38%{transform:translateY(-4px);animation-timing-function:cubic-bezier(.2,.6,.4,1)}46%{transform:translateY(-18px);animation-timing-function:cubic-bezier(.5,0,.5,1)}54%,100%{transform:translateY(0)}}
+@keyframes nfch-phone{0%,12%{transform:rotate(7deg);animation-timing-function:cubic-bezier(.45,0,.2,1)}28%{transform:rotate(-3deg) scale(1);animation-timing-function:ease-out}29.5%{transform:rotate(-3deg) scale(.965);animation-timing-function:ease-out}32.5%,38%{transform:rotate(-3deg) scale(1);animation-timing-function:cubic-bezier(.45,0,.3,1)}54%,100%{transform:rotate(7deg)}}
+@keyframes nfch-ring{0%,28.5%{opacity:0;transform:scale(.3)}30%{opacity:.95;transform:scale(.45)}48%,100%{opacity:0;transform:scale(2.7)}}
+@keyframes nfch-pulse{0%,28%{opacity:0;transform:scale(.2)}29.5%{opacity:.55;transform:scale(.6)}38%,100%{opacity:0;transform:scale(1.25)}}
+@keyframes nfch-idle{0%,30.5%{opacity:1}33%,94.5%{opacity:0}97.5%,100%{opacity:1}}
+@keyframes nfch-open{0%,33%{opacity:0;transform:translateY(8px)}38%,91%{opacity:1;transform:none}94.5%,100%{opacity:0;transform:none}}
+@keyframes nfch-star{0%,54%{opacity:.22;transform:scale(.7)}57%{opacity:1;transform:scale(1.3)}60%,100%{opacity:1;transform:scale(1)}}
+@keyframes nfch-write{0%,68%{opacity:0;transform:translateY(5px)}73%,100%{opacity:1;transform:none}}
 @keyframes nfch-swap{from{opacity:0;transform:translateY(14px) rotate(-6deg)}to{opacity:1;transform:rotate(-6deg)}}
 
 /* Racconto del tap */
-.nfc-tap-story small{margin-top:30px}
+/* solo l'avvertenza accanto al titolo, non le scritte piccole dentro il telefono */
+.nfc-tap-story>div:first-child>small{margin-top:30px}
 
 /* Formati nei mondi del sito */
 .nfc-format-card{display:flex;flex-direction:column}
@@ -39,13 +53,31 @@
 .nfc-format-index{display:block;font:10px ui-monospace,monospace;color:#748665;margin-bottom:10px}
 .nfc-format-card .product-card-content{display:flex;flex-direction:column;flex:1}
 .nfc-format-card .station-button{margin-top:auto}
-.nfc-world .fs-phone{animation:fs-phone 6s var(--ease,ease) infinite;animation-play-state:paused}
-.nfc-world .fs-ring{opacity:0;transform-box:fill-box;transform-origin:center;animation:fs-ring 6s ease-out infinite;animation-play-state:paused}
-.nfc-formats.is-live .fs-phone,.nfc-formats.is-live .fs-ring{animation-play-state:running}
-.nfc-format-card:nth-child(2) .nfc-world *{animation-delay:.9s}
-.nfc-format-card:nth-child(3) .nfc-world *{animation-delay:1.8s}
-@keyframes fs-phone{0%{opacity:0;transform:translate(46px,40px)}12%{opacity:1;transform:translate(34px,30px)}32%,58%{opacity:1;transform:none}74%{opacity:1;transform:translate(34px,30px)}84%,100%{opacity:0;transform:translate(46px,40px)}}
-@keyframes fs-ring{0%,33%{opacity:0;transform:scale(.5)}37%{opacity:1;transform:scale(.6)}58%,100%{opacity:0;transform:scale(1.7)}}
+/* Scene: senza .is-on (niente JavaScript) restano ferme sullo stato finale. Ciclo di 8 s, le tre sfalsate di un terzo. */
+.nfc-world .fs-idle,.nfc-world .fs-ring,.nfc-world .fs-pulse{opacity:0}
+.nfc-format-card:nth-child(2){--d:2.7s}
+.nfc-format-card:nth-child(3){--d:5.4s}
+.nfc-formats.is-on .fs-fly{animation:fs-fly-x 8s infinite both,fs-fade 8s linear infinite both}
+.nfc-formats.is-on .fs-fly-y{animation:fs-fly-y 8s infinite both}
+.nfc-formats.is-on .fs-press{animation:fs-press 8s ease-out infinite both}
+.nfc-formats.is-on .fs-ring{animation:fs-ring 8s ease-out infinite both}
+.nfc-formats.is-on .fs-pulse{animation:fs-pulse 8s ease-out infinite both}
+.nfc-formats.is-on .fs-idle{animation:fs-idle 8s linear infinite both}
+.nfc-formats.is-on .fs-open{animation:fs-open 8s var(--ease,ease) infinite both}
+.nfc-formats.is-on .fs-star{animation:fs-star 8s var(--ease,ease) infinite both}
+.nfc-formats.is-on .nfc-world *{animation-delay:var(--d,0s);animation-play-state:paused}
+.nfc-formats.is-on .nfc-world .fs-ring-late{animation-delay:calc(var(--d,0s) + .4s)}
+.nfc-formats.is-on .nfc-world .fs-star{animation-delay:calc(var(--d,0s) + var(--i) * .28s)}
+.nfc-formats.is-on.is-live .nfc-world *{animation-play-state:running}
+@keyframes fs-fly-x{0%,5%{transform:translateX(var(--dx));animation-timing-function:cubic-bezier(.3,.1,.2,1)}22%,68%{transform:translateX(0);animation-timing-function:cubic-bezier(.6,0,.7,.4)}84%,100%{transform:translateX(var(--dx))}}
+@keyframes fs-fly-y{0%,5%{transform:translateY(var(--dy));animation-timing-function:cubic-bezier(.6,0,.6,1)}22%,68%{transform:translateY(0);animation-timing-function:cubic-bezier(.5,0,.6,1)}84%,100%{transform:translateY(var(--dy))}}
+@keyframes fs-fade{0%,5%{opacity:0}9%,77%{opacity:1}84%,100%{opacity:0}}
+@keyframes fs-press{0%,22%{transform:scale(1)}23.6%{transform:scale(.93)}27.5%,100%{transform:scale(1)}}
+@keyframes fs-ring{0%,22.5%{opacity:0;transform:scale(.4)}24%{opacity:1;transform:scale(.6)}43%,100%{opacity:0;transform:scale(2.3)}}
+@keyframes fs-pulse{0%,22%{opacity:0;transform:scale(.3)}23.5%{opacity:.6;transform:scale(.6)}33%,100%{opacity:0;transform:scale(1.4)}}
+@keyframes fs-idle{0%,24.5%{opacity:1}27%,88%{opacity:0}92%,100%{opacity:1}}
+@keyframes fs-open{0%,27%{opacity:0;transform:translateY(4px)}31%,86%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(0)}}
+@keyframes fs-star{0%,33%{opacity:0;transform:scale(.3)}36%{opacity:1;transform:scale(1.4)}39%,86%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(1)}}
 
 /* Report mensile d'esempio */
 .nfc-value-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
@@ -54,22 +86,27 @@
 .nfc-report-top em{font-style:normal;padding:4px 7px;border:1px solid #c5f476;border-radius:4px;color:#c5f476}
 .nfc-report-total{display:flex;align-items:baseline;gap:12px;margin:18px 0 24px}
 .nfc-report-total b{font-size:44px;font-weight:500;letter-spacing:-1.5px;color:#f6f7f2}
-.nfc-report-total span{font-size:12px;color:#94a28a}
-.nfc-report-bars{display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid #33422f}
+.nfc-report-total>span{font-size:12px;color:#94a28a}
+.nfc-report-bars{position:relative;display:flex;align-items:flex-end;gap:10px;height:150px;border-bottom:1px solid #33422f}
 .nfc-report-bars>div{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%}
-.nfc-report-bars i{display:block;width:100%;max-width:34px;border-radius:3px 3px 0 0;background:#6e7b62;transform:scaleY(0);transform-origin:bottom;transition:transform var(--t-slow,.7s) var(--ease,ease)}
-.nfc-report-bars .peak i{background:#c5f476}
-.nfc-bar-value{font:10px ui-monospace,monospace;color:#94a28a;opacity:0;transition:opacity var(--t-mid,.45s) var(--ease,ease) .7s}
+.nfc-grid{position:absolute;inset:0;pointer-events:none}
+.nfc-grid i{position:absolute;left:0;right:0;height:1px;background:#263324;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease,ease)}
+.nfc-grid i:nth-child(1){bottom:110px}.nfc-grid i:nth-child(2){bottom:73px;transition-delay:.08s}.nfc-grid i:nth-child(3){bottom:37px;transition-delay:.16s}
+.nfc-report.is-in .nfc-grid i{transform:none}
+.nfc-report-bars>div>i{position:relative;display:block;width:100%;max-width:34px;border-radius:4px 4px 0 0;overflow:hidden}
+.nfc-report-bars>div>i::before{content:'';display:block;height:100%;background:#6e7b62;transform:translateY(101%);transition:transform .9s var(--ease,ease);transition-delay:inherit}
+.nfc-report-bars .peak>i::before{background:#c5f476}
+.nfc-bar-value{position:relative;font:10px ui-monospace,monospace;color:#94a28a;opacity:0;transform:translateY(6px);transition:opacity var(--t-mid,.45s) var(--ease,ease),transform var(--t-mid,.45s) var(--ease,ease)}
 .nfc-report-bars .peak .nfc-bar-value{color:#c5f476}
 .nfc-report-bars>div>small{position:absolute;bottom:-22px;font:9px ui-monospace,monospace;color:#94a28a}
-.nfc-report.is-in .nfc-report-bars i{transform:none}
-.nfc-report.is-in .nfc-bar-value{opacity:1}
+.nfc-report.is-in .nfc-report-bars>div>i::before{transform:none}
+.nfc-report.is-in .nfc-bar-value{opacity:1;transform:none}
 .nfc-report-split{display:grid;gap:9px;margin-top:40px}
 .nfc-report-split>div{display:grid;grid-template-columns:64px 1fr;align-items:center;font:9px ui-monospace,monospace;letter-spacing:1px;color:#94a28a}
-.nfc-report-split i{display:block;height:8px;border-radius:4px;background:#c5f476;transform:scaleX(0);transform-origin:left;transition:transform var(--t-slow,.7s) var(--ease,ease) .5s}
+.nfc-report-split i{display:block;height:8px;border-radius:4px;background:#c5f476;transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease,ease) 1.1s}
 .nfc-report-split>div+div i{background:#7b9262}
 .nfc-report.is-in .nfc-report-split i{transform:scaleX(var(--v))}
-.nfc-report-note{margin-top:20px;font-size:10px;color:#94a28a}
+.nfc-report .nfc-report-note{margin-top:20px;font-size:11px;color:#94a28a}
 .nfc-value-list{list-style:none;margin:0;padding:0}
 .nfc-value-list li{display:grid;grid-template-columns:24px 1fr;gap:18px;padding-block:24px;border-bottom:1px solid #d4ddc9}
 .nfc-value-list li:first-child{padding-top:0}
@@ -81,10 +118,9 @@
 @media(max-width:1000px){.nfc-world-photo{width:50px;height:50px}.nfc-world-label{font-size:7px;letter-spacing:.8px}.nfc-value-layout{gap:40px}}
 @media(max-width:900px){.nfc-value-layout{grid-template-columns:1fr}.nfc-report{max-width:560px}}
 @media(prefers-reduced-motion:reduce){
-  .nfch-phone,.nfch-screen,.nfch-product,.nfch-ring{animation:none}
-  .nfch-screen-idle,.nfch-ring{opacity:0}.nfch-screen-open{opacity:1}
-  .nfc-world .fs-phone{animation:none;opacity:1;transform:none}
-  .nfc-world .fs-ring{animation:none;opacity:.6}
-  .nfc-report-bars i,.nfc-report-split i,.nfc-bar-value{transition:none}
-  .nfc-report-bars i{transform:none}.nfc-bar-value{opacity:1}.nfc-report-split i{transform:scaleX(var(--v))}
+  .nfch-fly,.nfch-fly-y,.nfch-phone,.nfch-screen,.nfch-product,.nfch-ring,.nfch-pulse,.nfch-stars i,.nfch-write{animation:none}
+  .nfch-screen-idle{opacity:0}.nfch-screen-open,.nfch-write{opacity:1}.nfch-stars i{opacity:1;transform:none}
+  .nfc-formats.is-on .nfc-world *{animation:none}
+  .nfc-grid i,.nfc-report-bars>div>i::before,.nfc-report-split i,.nfc-bar-value{transition:none}
+  .nfc-grid i,.nfc-report-bars>div>i::before{transform:none}.nfc-bar-value{opacity:1;transform:none}.nfc-report-split i{transform:scaleX(var(--v))}
 }
