@@ -223,7 +223,7 @@ export default function ArchivePage() {
 export function ArchiveMobile() {
   const { section, canvas, orbit, copy, graph, ready } = useArchiveGraph();
   return <div className="ar-page arm-page">
-    <section className="arm-intro" ref={section} id="archivio-metodo" aria-labelledby="arm-title">
+    <section className="arm-intro" ref={section} id="archivio-intro" aria-labelledby="arm-title">
       <canvas ref={canvas} className="ar-canvas" aria-hidden="true"/>
       <div className="wrap arm-copy" ref={copy}><span className="ar-eyebrow"><i/> ARCHIVIO AI / IN LOCALE</span><h1 id="arm-title">Il tuo archivio.<br/><em>Finalmente risponde.</em></h1></div>
       <div className="arm-orbit" ref={orbit}/>

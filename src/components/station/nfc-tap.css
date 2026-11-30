@@ -35,3 +35,24 @@
 .tap-done .nfc-hand{opacity:0;transform:translate(60px,120px) rotate(-14deg)}
 .tap-demo .tap-button{margin-top:4px}
 @media(prefers-reduced-motion:reduce){.nfc-notice,.nfc-hand{transition-duration:.01s}}
+
+/* Versione "storia" (solo desktop, classe .tap-story): tre tempi segnati sotto il telefono, stelle che si accendono una alla volta */
+.tap-story .phone-content.tapped{justify-content:flex-start;padding-top:44px}
+.tap-story .phone-content h3{font-size:21px;margin-top:10px}
+.tap-story .story-stars{display:flex;gap:4px;margin-top:12px;font-size:21px;color:#7b9262}
+.tap-story .story-stars>span{display:inline-block;opacity:.22;transform:scale(.7);animation:tap-star .4s var(--ease,cubic-bezier(.2,.8,.2,1)) forwards;animation-delay:calc(.55s + var(--i) * .16s)}
+.tap-story .story-review{margin-top:14px;padding:10px 12px;border:1px solid #d4ddc9;border-radius:10px;background:#fff;text-align:left;opacity:0;transform:translateY(10px);animation:tap-review .5s var(--ease,cubic-bezier(.2,.8,.2,1)) 1.45s forwards}
+.tap-story .story-review>span{font:7px ui-monospace,monospace;letter-spacing:1.4px;color:#7b9262}
+.tap-story .story-review>p{font-size:10px!important;color:#121712!important;margin-top:4px!important;line-height:1.4}
+.tap-story .demo-pill{margin-top:12px}
+.tap-story-steps{list-style:none;display:flex;gap:6px;margin:2px 0 14px;padding:0}
+.tap-story-steps li{display:flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid #d4ddc9;border-radius:20px;font-size:10px;color:#7b8a6e;background:#f6f7f2}
+.tap-story-steps li>span{font:9px ui-monospace,monospace;color:#9aa78e}
+.tap-story-steps li.on{background:#131b13;border-color:#131b13;color:#e9eee2}
+.tap-story-steps li.on>span{color:#c5f476}
+.tap-story-steps li.past{color:#3c4a33;border-color:#b9c9a6}
+.tap-story-steps li.past>span{color:#7b9262}
+@keyframes tap-star{to{opacity:1;transform:none}}
+@keyframes tap-review{to{opacity:1;transform:none}}
+@media(max-width:1000px){.tap-story-steps{flex-wrap:wrap;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.tap-story .story-stars>span,.tap-story .story-review{animation:none;opacity:1;transform:none}}

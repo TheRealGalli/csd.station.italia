@@ -1,0 +1,63 @@
+/* Home · metodo, capacità, chi sono. Le entrate partono solo con .hs-armed (JS attivo) e finiscono con .hs-in. */
+.hs-method{padding-block:96px}
+.station-site .hs-method h2>span{color:#7b9262}
+
+/* Quattro passi su una linea */
+.hs-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0;padding:0;list-style:none}
+.hs-line{position:absolute;left:22px;right:22px;top:21px;height:2px;background:#d4ddc9}
+.hs-line>i{position:absolute;inset:0;background:#7b9262;transform-origin:left center}
+.hs-step{position:relative}
+.hs-node{position:relative;z-index:1;display:block;width:44px;height:44px}
+.hs-node>span{position:absolute;inset:0;display:grid;place-items:center;border-radius:50%}
+.hs-off{border:2px solid #d4ddc9;background:#f6f7f2;color:#6e7b62}
+.hs-on{background:#131b13;color:#c5f476}
+.hs-step-txt{padding-top:22px}
+.hs-step-txt>small{font:600 10px ui-monospace,monospace;letter-spacing:1.4px;color:#7b9262}
+.station-site .hs-step h3{font-size:22px;margin:10px 0 8px}
+.station-site .hs-step p{font-size:12px;line-height:1.6;color:#6e7b62;max-width:240px;margin:0}
+
+.hs-armed .hs-line>i{transform:scaleX(0);transition:transform 1.5s var(--ease) .1s}
+.hs-armed .hs-on{transform:scale(.4);opacity:0;transition:transform var(--t-mid) var(--ease),opacity var(--t-fast) var(--ease);transition-delay:calc(.25s + var(--i) * .4s)}
+.hs-armed .hs-step-txt{opacity:0;transform:translateY(16px);transition:opacity var(--t-mid) var(--ease),transform var(--t-slow) var(--ease);transition-delay:calc(.35s + var(--i) * .4s)}
+.hs-armed.hs-in .hs-line>i,.hs-armed.hs-in .hs-on,.hs-armed.hs-in .hs-step-txt{transform:none;opacity:1}
+
+/* Le tre capacità, in una riga sola */
+.hs-tools{display:grid;grid-template-columns:.8fr repeat(3,1fr);gap:28px;align-items:start;margin-top:60px;padding:28px;border:1px solid #d4ddc9;border-radius:12px;background:#e9ede2}
+.hs-tools-label{font:600 9px/1.7 ui-monospace,monospace;letter-spacing:1.6px;color:#6e7b62;padding-top:4px}
+.hs-tools article{display:flex;gap:14px;align-items:flex-start}
+.hs-tool-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:10px;background:#131b13;color:#c5f476}
+.station-site .hs-tools h3{font-size:17px;letter-spacing:-.03em;margin:0 0 6px}
+.station-site .hs-tools p{font-size:12px;line-height:1.55;color:#6e7b62;margin:0}
+.hs-armed.hs-tools article{opacity:0;transform:translateY(14px);transition:opacity var(--t-mid) var(--ease),transform var(--t-slow) var(--ease);transition-delay:calc(.1s + var(--i) * .12s)}
+.hs-armed.hs-in.hs-tools article{opacity:1;transform:none}
+.hs-cap-band{padding-block:20px 80px}
+.hs-cap-band .hs-tools{margin-top:0}
+
+/* Piacere, Carlo: il ritratto entra piano, poi il testo */
+.hs-about .portrait-wrap>img{transition:transform 1.1s var(--ease),opacity var(--t-slow) var(--ease)}
+.hs-about .portrait-wrap>span{transition:transform var(--t-slow) var(--ease) .45s,opacity var(--t-mid) var(--ease) .45s}
+.hs-about .about-copy>*{transition:opacity var(--t-mid) var(--ease),transform var(--t-slow) var(--ease)}
+.hs-about .about-copy>:nth-child(2){transition-delay:.1s}
+.hs-about .about-copy>:nth-child(3){transition-delay:.2s}
+.hs-about .about-copy>:nth-child(4){transition-delay:.28s}
+.hs-about .about-copy>:nth-child(5){transition-delay:.4s}
+.hs-armed.hs-about .portrait-wrap>img{transform:scale(1.08);opacity:0}
+.hs-armed.hs-about .portrait-wrap>span,.hs-armed.hs-about .about-copy>*{transform:translateY(16px);opacity:0}
+.hs-armed.hs-in.hs-about .portrait-wrap>img,.hs-armed.hs-in.hs-about .portrait-wrap>span,.hs-armed.hs-in.hs-about .about-copy>*{transform:none;opacity:1}
+.hs-about .credential-link>svg{transition:transform var(--t-fast) var(--ease)}
+.hs-about .credential-link:hover>svg{transform:translate(2px,-2px)}
+.hs-about .credential-link:focus-visible{outline:2px solid #7b9262;outline-offset:3px}
+
+@media(max-width:1000px){
+  .hs-steps{grid-template-columns:1fr 1fr;row-gap:40px}
+  .hs-line{display:none}
+  .hs-tools{grid-template-columns:repeat(3,1fr)}
+  .hs-tools-label{grid-column:1/-1}
+}
+@media(max-width:767px){
+  .hs-method{padding-block:60px}
+  .hs-steps,.hs-tools{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .hs-steps *,.hs-tools article,.hs-about *{transition:none!important;transform:none!important;opacity:1!important}
+}
