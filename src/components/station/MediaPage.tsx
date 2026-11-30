@@ -202,12 +202,13 @@ const ottoLines: { text: string; emoji: string; mood: 'awake' | 'happy' | 'wink'
 ];
 type Peek = 'bars' | 'line' | 'product' | 'kpi' | 'funnel' | 'garage';
 const heroScenes: { sector: string; title: string; kind: Peek }[] = [
+  // stesso ordine delle scene dentro media-motion.mp4: cambiarlo qui sfasa l'anteprima rispetto al video
+  { sector: 'Università', title: 'Come arrivano gli studenti', kind: 'bars' },
   { sector: 'Ristorante', title: 'Coperti della settimana', kind: 'line' },
   { sector: 'Negozio', title: 'Borraccia in alluminio', kind: 'product' },
   { sector: 'Azienda', title: 'Risultati del trimestre', kind: 'kpi' },
   { sector: 'Startup', title: 'Il mercato che puntiamo', kind: 'funnel' },
   { sector: 'Officina', title: 'Tagliandi e revisioni', kind: 'garage' },
-  { sector: 'Università', title: 'Come arrivano gli studenti', kind: 'bars' },
 ];
 function PeekVisual({ kind }: { kind: Peek }) {
   if (kind === 'bars') return <div className="mh-bars">{[46, 38, 52, 74, 30].map((h, k) => <i key={k} style={{ height: `${h}%`, animationDelay: `${k * .08}s` }}/>)}</div>;
