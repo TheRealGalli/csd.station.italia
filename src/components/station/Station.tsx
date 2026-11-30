@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, Activity } from 'lucide-react';
+import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import { getOsProduct, getServiceMode, legalPaths, normalizePath, osPaths, servicePaths, type ServiceMode } from '@/seo/routes';
 import { ServiceAnswers } from './ServiceAnswers';
 import './station.css';
@@ -12,6 +12,7 @@ import ConsultingSolutions from './ConsultingSolutions';
 import HomeHero, { HomeStrip } from './HomeHero';
 import { Method, About } from './HomeSections';
 import WorkStory from './WorkStory';
+import TimeValue from './TimeValue';
 import SitoSocial, { SitoSocialMobile, webContact } from './SitoSocial';
 import ForecastPage, { ForecastMobile, forecastContact } from './ForecastPage';
 import LeadPage, { LeadMobile, leadContact } from './LeadPage';
@@ -90,21 +91,12 @@ function FAQ({mode = 'automazioni'}: {mode?: ServiceMode}) {
   return <section className="faq-section wrap"><div><Eyebrow>PRIMA DI COMINCIARE</Eyebrow><h2>Qualche risposta,<br/>senza complicazioni.</h2></div><ServiceAnswers mode={mode}/></section>;
 }
 
-function TimeCalculator() {
-  const [minutes, setMinutes] = useState(30);
-  const [people, setPeople] = useState(2);
-  const [cost, setCost] = useState(20);
-  const hours = minutes * people * 22 / 60;
-  // il valore in euro è il tempo per il costo orario scelto da chi guarda: non è un risparmio promesso
-  const value = Math.round(hours * cost / 10) * 10;
-  return <div className="time-calculator"><div className="calc-top"><span><Activity size={16}/> IL TEMPO HA UN VALORE</span><small>SIMULAZIONE</small></div><div className="calc-content"><div><label htmlFor="minutes">Minuti ripetitivi al giorno <strong>{minutes} min</strong></label><input id="minutes" type="range" min="10" max="120" step="5" value={minutes} onChange={e => setMinutes(Number(e.target.value))}/><label htmlFor="people">Persone coinvolte <strong>{people}</strong></label><input id="people" type="range" min="1" max="10" value={people} onChange={e => setPeople(Number(e.target.value))}/><label htmlFor="cost">Costo di un’ora di lavoro <strong>{cost} €</strong></label><input id="cost" type="range" min="10" max="50" value={cost} onChange={e => setCost(Number(e.target.value))}/></div><div className="calc-result" aria-live="polite"><strong>{hours.toLocaleString('it-IT', {maximumFractionDigits: 1})}<span>ore / mese</span></strong><p>dedicate a queste attività</p><b className="calc-money">circa {value.toLocaleString('it-IT')} €<span>al mese, il valore di questo tempo</span></b></div></div><p className="calc-note">Stima su 22 giorni lavorativi e sul costo orario che indichi tu. È il valore del tempo impegnato, non un risparmio garantito: analizziamo insieme quale parte si può recuperare.</p></div>;
-}
 function Home() {
  return <>
   <HomeHero contact={processContact}/>
   <HomeStrip/>
   <div id="services"><ConsultingSolutions/></div>
-  <section className="process-demo" id="demo"><div className="wrap"><div className="section-heading"><div><Eyebrow>ESEMPI DAL VIVO</Eyebrow><h2>Guarda il lavoro<br/><span>mettersi in ordine.</span></h2></div><p>Scegli il tuo settore: cosa c’è oggi, cosa fa Otto, cosa decidi tu.</p></div><WorkStory/><TimeCalculator/></div></section>
+  <section className="process-demo" id="demo"><div className="wrap"><div className="section-heading"><div><Eyebrow>ESEMPI DAL VIVO</Eyebrow><h2>Guarda il lavoro<br/><span>mettersi in ordine.</span></h2></div><p>Scegli il tuo settore: cosa c’è oggi, cosa fa Otto, cosa decidi tu.</p></div><WorkStory/><TimeValue/></div></section>
   <Method/>
   <About skills={skills}/>
   <FAQ/><Contact/>

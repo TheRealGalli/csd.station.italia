@@ -1,0 +1,32 @@
+/* Il tempo ha un valore: settore, attività da spuntare, ore ed euro che si liberano. Sta nella fascia scura della demo. */
+.tv-sectors{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.station-site .tv-sectors button{border:1px solid #3a4a34;border-radius:999px;background:transparent;color:#b4c3a7;font-size:12px;padding:8px 14px;min-height:36px;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.station-site .tv-sectors button:hover{border-color:#5b7049;color:#e9eee4}
+.station-site .tv-sectors button[aria-pressed=true]{background:#c5f476;border-color:#c5f476;color:#14200a;font-weight:600}
+.tv-body{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;margin-top:26px;align-items:start}
+.station-site .tv-ask{font-size:13px;line-height:1.5;color:#b4c3a7;margin:0 0 10px}
+.tv-tasks{list-style:none;padding:0;margin:0;border-top:1px solid #ffffff14}
+.tv-tasks li{display:flex;align-items:center;gap:14px;min-height:54px;border-bottom:1px solid #ffffff14;animation:tv-in .4s var(--ease,ease) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes tv-in{from{opacity:0;transform:translateY(8px)}}
+.station-site .tv-check{flex:1;min-width:0;display:flex;align-items:center;gap:13px;padding:10px 0;background:transparent;border:0;color:#b4c3a7;font-size:14px;line-height:1.35;text-align:left;transition:color var(--t-fast)}
+.tv-check>span{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid #5b7049;border-radius:5px;color:transparent;transition:background var(--t-fast),border-color var(--t-fast),color var(--t-fast)}
+.tv-tasks li.on .tv-check{color:#e9eee4}
+.tv-tasks li.on .tv-check>span{background:#c5f476;border-color:#c5f476;color:#14200a}
+.station-site .tv-check:hover{color:#e9eee4}
+.tv-min{flex:none;display:flex;align-items:center;gap:6px;opacity:.45;transition:opacity var(--t-fast)}
+.tv-tasks li.on .tv-min{opacity:1}
+.station-site .tv-min button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid #3a4a34;border-radius:50%;background:transparent;color:#b4c3a7}
+.station-site .tv-min button:hover:not(:disabled){background:#253222;color:#e9eee4}
+.station-site .tv-min button:disabled{opacity:.35;cursor:default}
+.tv-min b{min-width:54px;text-align:center;font-size:15px;font-weight:500;color:#d3e7bc;font-variant-numeric:tabular-nums}
+.tv-min small{margin-left:4px;font-size:10px;font-weight:400;color:#8f9e80}
+.station-site .tv-hint{font-size:10px;line-height:1.6;color:#8a997b;margin-top:10px}
+.tv-side{display:grid;gap:26px}
+.tv .tv-sliders{display:block;margin-top:0}
+.tv-result{padding-top:24px;border-top:1px solid #ffffff18}
+.tv-result>strong{display:flex;align-items:baseline;gap:14px;font-weight:400;color:#c5f476;font-size:76px;letter-spacing:-5px;line-height:1}
+.tv-result>strong>span:last-child{font-size:15px;letter-spacing:-.3px}
+.tv-result .calc-money{margin-top:20px}
+@media(max-width:1000px){.tv-body{grid-template-columns:1fr;gap:34px}}
+@media(max-width:640px){.tv-result>strong{font-size:60px}.station-site .tv-check{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.tv-tasks li{animation:none}}
