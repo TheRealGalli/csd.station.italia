@@ -2,28 +2,18 @@
 .ws{--ws-ease:var(--ease,cubic-bezier(.2,.8,.2,1));--ws-mono:ui-monospace,SFMono-Regular,Menlo,monospace;--ws-hand:'Bradley Hand','Segoe Print',cursive;color:#e9eee4}
 .ws button:focus-visible{outline:2px solid #c5f476;outline-offset:3px}
 
-/* Mondi */
-/* 18 settori su una riga che scorre: sfumata solo dal lato dove ce ne sono altri, frecce ai lati */
-.ws-worlds-bar{display:flex;align-items:center;gap:6px;margin-bottom:18px}
-.ws-worlds{--ws-fl:36px;--ws-fr:36px;position:relative;flex:1;min-width:0;display:flex;gap:6px;padding:5px 2px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ws-fl),#000 calc(100% - var(--ws-fr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ws-fl),#000 calc(100% - var(--ws-fr)),transparent)}
-.ws-worlds::-webkit-scrollbar{display:none}
-.at-start .ws-worlds{--ws-fl:0px}
-.at-end .ws-worlds{--ws-fr:0px}
-.ws-worlds button{flex:none;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid #3a4a34;border-radius:999px;background:#1c2619;color:#a9b89b;font-size:12.5px;font-weight:500;line-height:1;white-space:nowrap;transition:background-color var(--t-fast,.2s),color var(--t-fast,.2s),border-color var(--t-fast,.2s)}
-.ws-worlds button:hover:not(.on){background:#253222;color:#e9eee4}
-.ws-worlds button.on{background:#c5f476;border-color:#c5f476;color:#121712}
+/* Settori: tutti e 18 a vista, pillole piccole che vanno a capo */
+.ws-worlds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.ws-worlds button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 11px;border:1px solid #3a4a34;border-radius:999px;background:transparent;color:#b4c3a7;font-size:11px;line-height:1;white-space:nowrap;transition:background-color var(--t-fast,.2s),color var(--t-fast,.2s),border-color var(--t-fast,.2s)}
+.ws-worlds button:hover:not(.on){border-color:#5b7049;color:#e9eee4}
+.ws-worlds button.on{background:#c5f476;border-color:#c5f476;color:#14200a;font-weight:600}
 .ws .ws-worlds button:focus-visible{outline-offset:1px}
-.ws-worlds-arrow{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:1px solid #3a4a34;border-radius:50%;background:transparent;color:#d6dfcc;transition:background-color var(--t-fast,.2s),opacity var(--t-fast,.2s)}
-.ws-worlds-arrow:hover:not(:disabled){background:#253222}
-.ws-worlds-arrow:disabled{opacity:.25;cursor:default}
-.at-start.at-end .ws-worlds-arrow{display:none}
 
 /* Riquadro */
 .ws-stage{border:1px solid #2f3d2a;border-radius:16px;background:#1a2318;overflow:hidden;box-shadow:0 30px 60px #0000003d}
 .ws-head{height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 14px 0 20px;border-bottom:1px solid #ffffff12}
 .ws-head-name{display:flex;align-items:center;gap:9px;min-width:0;white-space:nowrap;color:#c5f476}
 .ws-head-name b{font-size:13px;font-weight:600;color:#e9eee4}
-.ws-head-name small{font:10px var(--ws-mono);letter-spacing:1px;text-transform:uppercase;color:#7b9262;overflow:hidden;text-overflow:ellipsis}
 .ws-head-right{display:flex;align-items:center;gap:12px;flex:none}
 .ws-sim{font:9px var(--ws-mono);letter-spacing:1.5px;color:#121712;background:#c5f476;border-radius:4px;padding:5px 8px}
 .ws-paused{font:9px var(--ws-mono);letter-spacing:1.5px;color:#94a28a}
@@ -32,14 +22,16 @@
 .ws-pause.is-on,.ws-pause.is-on:hover{background:#c5f476;border-color:#c5f476;color:#14200a}
 .ws-paused{min-width:58px;text-align:right}
 
-/* Scena: altezza fissa, coordinate relative alla sua larghezza (cqw) */
+/* Scena: alta 420 px. La composizione è larga --ws-w e sta al centro; le posizioni arrivano dal componente. */
 .ws-scene{position:relative;height:420px;padding:0 12px;overflow:hidden;background-image:radial-gradient(#ffffff0c 1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}
-.ws-canvas{position:relative;height:420px;max-width:1000px;margin:0 auto;container-type:size;transition:opacity .4s ease}
-.is-fading .ws-canvas{opacity:0}
+.ws-canvas{--ws-w:min(100cqw,840px);--ws-fx:calc(422px - var(--ws-w));--ws-hx:calc(126px - var(--ws-w) / 2);position:relative;height:420px;max-width:1000px;margin:0 auto;container-type:size;transition:opacity .4s ease,transform .42s cubic-bezier(.5,0,.75,.3)}
+/* cambio di storia: il lavoro finito esce verso destra, poi arriva il disordine nuovo */
+.is-fading .ws-canvas{opacity:0;transform:translateX(44px)}
 .ws-it{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform,opacity;transition-property:transform,opacity;transition-duration:.8s,.45s;transition-timing-function:var(--ws-ease),ease}
-.ws-hub-it{z-index:3}
+.ws-card-it{z-index:2}
+.ws-otto-it{z-index:3}
 
-/* Carte d'origine: messaggi, chiamate, fogli, file */
+/* Pezzi del lavoro: messaggi, chiamate, fogli, file */
 .ws-src{position:relative;width:220px;height:56px;box-sizing:border-box;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:0 10px;border-radius:10px;background:#f6f7f2;color:#121712;box-shadow:0 12px 26px #00000059}
 .ws-src-ic{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#e9ede2;color:#4f5f45;font-size:13px;font-weight:700}
 .k-wa .ws-src-ic{background:#c5f476;color:#121712}
@@ -53,65 +45,82 @@
 .ws-src-tx>span{font-size:11.5px;line-height:1.25;color:#56604d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .k-doc .ws-src-tx>b{font:600 11px var(--ws-mono);letter-spacing:-.2px}
 .k-paper .ws-src-tx>span{font:14px/1.1 var(--ws-hand);color:#3c4a34}
+/* il pezzo che Otto sta leggendo: cornice verde, poi la spunta */
+.ws-src:after{content:'';position:absolute;inset:-5px;border-radius:14px;border:2px solid #c5f476;opacity:0;pointer-events:none}
+.pose-1 .ws-src:after{animation:ws-read 1s ease both;animation-delay:var(--d)}
 .ws-ok{position:absolute;right:-7px;top:-7px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#c5f476;color:#121712;box-shadow:0 0 0 3px #1a2318;opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .45s var(--ws-ease)}
-.pose-1 .ws-ok,.pose-2 .ws-ok{opacity:1;transform:none}
-.pose-2 .ws-ok{transition-delay:0s!important}
+.pose-1 .ws-ok{opacity:1;transform:none;transition-delay:calc(var(--d) + .45s)}
 
-/* Rumore di fondo: compare solo nel primo tempo */
+/* Il resto del disordine: compare solo nel primo tempo */
+.ws-ghost{width:180px;height:48px;box-sizing:border-box;padding:13px 14px;display:flex;flex-direction:column;gap:8px;border-radius:9px;background:#2a3626;box-shadow:0 10px 22px #00000040;border:1px solid #ffffff0f}
+.ws-ghost i{height:6px;border-radius:3px;background:#ffffff1c;width:62%}
+.ws-ghost i+i{width:86%;background:#ffffff12}
 .ws-noise{white-space:nowrap}
-.n-sticky{width:150px;height:60px;box-sizing:border-box;padding:12px 14px;background:#c5f476;color:#121712;font:17px/1.1 var(--ws-hand);box-shadow:0 12px 24px #00000052;border-radius:2px}
+.n-sticky{min-width:150px;height:60px;box-sizing:border-box;padding:12px 14px;background:#c5f476;color:#121712;font:17px/1.1 var(--ws-hand);box-shadow:0 12px 24px #00000052;border-radius:2px}
 .n-badge{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;background:#101510;border:1px solid #ffffff24;color:#e9eee4;font-size:12px;font-weight:600}
 .n-badge i{width:8px;height:8px;border-radius:50%;background:#c5f476}
 
-/* Dati letti da Otto */
-.ws-chip{display:inline-block;max-width:150px;height:30px;line-height:30px;padding:0 12px;border-radius:15px;background:#c5f476;color:#121712;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 6px 16px #0000004d}
+/* Otto: legge al centro; nel terzo tempo va a sedersi accanto a ciò che ha preparato */
+.ws-otto{position:relative;width:72px;height:72px}
+.ws-disc{position:relative;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:#f6f7f2;color:#121712;box-shadow:0 0 0 6px #c5f47626,0 16px 32px #00000066}
+.ws-ripple{position:absolute;inset:-6px;border-radius:50%;border:2px solid #c5f476;opacity:0}
+.pose-1 .ws-ripple{animation:ws-ripple .8s var(--ws-ease) 1.7s 5 both}
+.ws-hub-label{position:absolute;left:50%;top:90px;width:clamp(100px,calc(var(--ws-w) - 560px),200px);margin-left:calc(clamp(100px,calc(var(--ws-w) - 560px),200px) / -2);text-align:center;font-size:13px;line-height:1.35;color:#d6dfcc;opacity:0;transition:opacity .3s ease}
+.pose-1 .ws-hub-label{opacity:1;transition-delay:.5s}
 
-/* Linea di lettura, raccordo e collegamento verso Otto (secondo tempo) */
-.ws-scan{position:absolute;left:calc(2cqw - 6px);top:0;width:404px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#c5f476 12%,#c5f476 88%,transparent);box-shadow:0 0 14px #c5f47699;opacity:0;pointer-events:none;z-index:2}
-.pose-1 .ws-scan{animation:ws-scan 1.9s cubic-bezier(.45,0,.55,1) .7s both}
-.ws-bracket,.ws-link{position:absolute;background:#c5f47680;opacity:0;transition:transform .5s var(--ws-ease),opacity .3s ease}
-.ws-bracket{left:calc(2cqw + 398px);top:58px;width:1px;height:280px;transform:scaleY(0);transform-origin:50% 0}
-.ws-link{left:calc(2cqw + 398px);top:183px;width:calc(68cqw - 422px);height:1px;transform:scaleX(0);transform-origin:0 50%}
-.pose-1 .ws-bracket{opacity:1;transform:none;transition-delay:2.5s}
-.pose-1 .ws-link{opacity:1;transform:none;transition-delay:2.85s}
-
-/* Otto */
-.ws-hub{width:180px;display:flex;flex-direction:column;align-items:center;text-align:center}
-.ws-disc{position:relative;width:108px;height:108px;border-radius:50%;display:grid;place-items:center;background:#f6f7f2;color:#121712;box-shadow:0 0 0 6px #c5f47626,0 18px 36px #00000066}
-.ws-ripple{position:absolute;inset:-6px;border-radius:50%;border:1.5px solid #c5f476;opacity:0}
-.pose-1 .ws-ripple{animation:ws-ripple 1.5s var(--ws-ease) .35s 2 both}
-.ws-hub-label{margin-top:14px;font-size:13px;line-height:1.35;color:#d6dfcc;transition:opacity .3s ease}
-.pose-2 .ws-hub-label{opacity:0}
-
-/* Scheda pronta */
-.ws-card{width:300px;border-radius:12px;background:#f6f7f2;color:#121712;box-shadow:0 22px 44px #00000066;overflow:hidden}
-.ws-card-head{height:80px;box-sizing:border-box;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:1px solid #d4ddc9;background:#e9ede2}
+/* La scheda: nel secondo tempo è vuota e si compila, nel terzo è la protagonista */
+.ws-card{position:relative;width:300px;height:300px;border-radius:12px;background:#f6f7f2;color:#121712;box-shadow:0 22px 44px #00000066}
+.ws-card-head{height:76px;box-sizing:border-box;padding:0 16px;display:flex;flex-direction:column;justify-content:center;gap:4px;border-bottom:1px solid #d4ddc9;border-radius:12px 12px 0 0;background:#e9ede2}
 .ws-card-head small{font:9px var(--ws-mono);letter-spacing:1.5px;color:#6e7b62}
-.ws-card-head b{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:62px}
+.ws-card-head b{font-size:17px;font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ws-code{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font:10px var(--ws-mono);color:#56604d;background:#f6f7f2;border:1px solid #d4ddc9;border-radius:4px;padding:2px 6px}
-.ws-row{height:40px;display:grid;grid-template-columns:104px 1fr;align-items:center;padding:0 16px;border-bottom:1px solid #e9ede2}
-.ws-row:last-child{border-bottom:0;margin-bottom:8px}
+.ws-row{position:relative;height:38px;box-sizing:border-box;display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #e9ede2}
 .ws-row>span{font-size:11px;color:#6e7b62}
-.ws-row>b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s ease}
-.pose-2 .ws-row>b{opacity:1}
+/* riga ancora da scrivere: un segno grigio che sparisce quando arriva il dato */
+.ws-row>i{position:absolute;left:120px;width:64px;height:6px;border-radius:3px;background:#e3e8db;opacity:0;transition:opacity .25s ease}
+.pose-1 .ws-row>i{animation:ws-wait calc(var(--d) + 1.5s) linear both}
+.ws-card-foot{height:34px;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:0 16px;border-radius:0 0 12px 12px}
+.ws-card-foot small{font:9px var(--ws-mono);letter-spacing:1.5px;color:#6e7b62;margin-right:3px}
+.ws-card-foot>span{margin-left:auto;font-size:11px;color:#6e7b62;white-space:nowrap}
+.ws-foot-ic{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#c5f476;color:#121712;opacity:.22;transition:opacity .35s ease}
+.pose-1 .ws-foot-ic{opacity:1;transition-delay:calc(var(--d) + 1.5s)}
+.pose-2 .ws-foot-ic{opacity:1}
 
-/* Uscite laterali */
-.ws-side{width:176px;height:136px;box-sizing:border-box;padding:13px 14px;border-radius:12px;background:#f6f7f2;color:#121712;box-shadow:0 18px 36px #00000059;display:flex;flex-direction:column;gap:7px}
-.ws-side-k{display:flex;align-items:center;gap:6px;font:9px var(--ws-mono);letter-spacing:1.2px;color:#6e7b62}
-.ws-side-k svg{color:#7b9262;flex:none}
-.ws-side-big{font:600 22px/1 var(--ws-mono);letter-spacing:-.5px}
-.ws-side-t{font-size:12px;line-height:1.4;color:#56604d}
-.ws-bars{display:flex;align-items:flex-end;gap:4px;height:24px}
-.ws-bars i{flex:1;height:100%;border-radius:2px 2px 0 0;background:#d4ddc9;transform-origin:50% 100%}
-.ws-bars i:nth-child(6){background:#7b9262}
+/* Il dato letto: esce dal pezzo, passa da Otto, va a scrivere la sua riga. Fermo, è il valore della riga. */
+.ws-chip{position:absolute;left:110px;box-sizing:border-box;max-width:184px;height:26px;line-height:26px;padding:0 10px;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;isolation:isolate;transform-origin:0 50%;will-change:transform,opacity}
+.ws-chip:before{content:'';position:absolute;inset:0;z-index:-1;border-radius:13px;background:#c5f476;opacity:0}
+.pose-1 .ws-chip{animation:ws-fly 1.5s linear both,ws-fly-o 1.5s linear both;animation-delay:var(--d)}
+.pose-1 .ws-chip:before{animation:ws-ink 2s linear both;animation-delay:var(--d)}
 
-/* Il punto in cui decidi tu */
-.ws-decide{position:relative;width:calc(50cqw + 160px);height:54px;box-sizing:border-box;padding:0 9px 0 18px;display:flex;align-items:center;gap:10px;border-radius:12px;background:#c5f476;color:#121712;box-shadow:0 16px 34px #0000005c}
-.ws-decide:after{content:'';position:absolute;inset:-7px;border-radius:17px;border:2px solid #c5f476;opacity:0;pointer-events:none}
-.pose-2 .ws-decide:after{animation:ws-ring 1.3s var(--ws-ease) 2.9s both}
-.ws-decide-k{display:flex;align-items:center;gap:8px;margin-right:auto;font:600 11px var(--ws-mono);letter-spacing:1.5px}
-.ws-btn{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 14px;border-radius:8px;background:#121712;color:#c5f476;font-size:12.5px;font-weight:600;white-space:nowrap}
+/* Uscite: sopra, il sistema del catalogo da cui nascono */
+.ws-out{width:calc(var(--ws-w) - 320px);display:flex;flex-direction:column;gap:8px}
+.ws-tag{display:flex;align-items:center;gap:6px;height:14px;min-width:0;font-size:11.5px;line-height:14px;color:#c5f476;white-space:nowrap;opacity:0;transition:opacity .45s ease}
+.ws-tag svg{flex:none}
+.ws-tag small{flex:none;font:9px var(--ws-mono);letter-spacing:1.5px;color:#87957a}
+.ws-tag span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pose-2 .ws-tag{opacity:1;transition-delay:1.5s}
+.ws-k{display:flex;align-items:center;gap:6px;font:9px/12px var(--ws-mono);letter-spacing:1.2px;color:#6e7b62;white-space:nowrap}
+.ws-k svg{color:#7b9262;flex:none}
+.ws-result{height:86px;box-sizing:border-box;padding:13px 16px 0;border-radius:12px;background:#f6f7f2;color:#121712;box-shadow:0 18px 36px #00000059}
+.ws-result-b{display:flex;align-items:center;gap:14px;height:44px;margin-top:6px}
+.ws-result-b b{flex:none;font:600 22px/1 var(--ws-mono);letter-spacing:-.5px;white-space:nowrap}
+.ws-result-b span{font-size:12.5px;line-height:1.4;color:#56604d;padding-left:14px;border-left:1px solid #d4ddc9}
+
+/* Il punto in cui decidi tu: la cosa pronta, ferma, e i due pulsanti */
+.ws-panel{height:150px;box-sizing:border-box;padding:10px;display:flex;flex-direction:column;gap:8px;border-radius:14px;background:#c5f476;color:#121712;box-shadow:0 18px 38px #0000005c}
+.is-solo .ws-panel{height:172px}
+.ws-ready{flex:1;min-height:0;box-sizing:border-box;display:grid;grid-template-columns:34px 1fr;gap:12px;padding:12px;border-radius:8px;background:#f6f7f2}
+.ws-slot{width:34px;height:34px;border-radius:50%;background:#e9ede2}
+.ws-ready>div{min-width:0}
+.ws-ready em{margin-left:auto;font-style:normal;color:#121712;background:#c5f47699;border-radius:3px;padding:0 5px}
+.ws-ready p{margin:7px 0 0;font-size:14px;line-height:1.4;color:#121712}
+.ws-decide{height:40px;display:flex;align-items:center;gap:8px;padding-left:8px}
+.ws-decide-k{display:flex;align-items:center;gap:8px;margin-right:auto;font:600 11px var(--ws-mono);letter-spacing:1.5px;white-space:nowrap}
+.ws-btn{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;box-sizing:border-box;padding:0 14px;border-radius:8px;background:#121712;color:#c5f476;font-size:12.5px;font-weight:600;white-space:nowrap}
 .ws-btn.ghost{background:transparent;color:#121712;box-shadow:inset 0 0 0 1px #12171240}
+.ws-btn.go:after{content:'';position:absolute;inset:-5px;border-radius:12px;border:2px solid #121712;opacity:0;pointer-events:none}
+.pose-2 .ws-btn.go:after{animation:ws-ring 1.5s var(--ws-ease) 2.6s 2 both}
+@container (max-width:780px){.ws-btn.ghost{display:none}}
 
 /* I tre tempi */
 .ws-beats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #ffffff12}
@@ -136,22 +145,30 @@
 .ws-more:focus-visible{outline:2px solid #c5f476;outline-offset:3px;border-radius:2px}
 
 /* Pausa: anche le animazioni una tantum si fermano dove sono */
-.is-paused .ws-canvas *{animation-play-state:paused}
-.is-instant .ws-it,.is-instant .ws-ok,.is-instant .ws-row>b,.is-instant .ws-bracket,.is-instant .ws-link,.is-instant .ws-hub-label{transition:none!important}
-.is-static *,.is-static *:after{transition:none!important;animation:none!important}
+.is-paused .ws-canvas *,.is-paused .ws-canvas *:before,.is-paused .ws-canvas *:after{animation-play-state:paused}
+.is-instant .ws-canvas,.is-instant .ws-it,.is-instant .ws-ok,.is-instant .ws-foot-ic,.is-instant .ws-tag,.is-instant .ws-hub-label{transition:none!important}
+.is-static *,.is-static *:before,.is-static *:after{transition:none!important;animation:none!important}
 
 @keyframes ws-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@keyframes ws-scan{0%{transform:translateY(26px);opacity:0}10%,88%{opacity:1}100%{transform:translateY(392px);opacity:0}}
-@keyframes ws-ripple{0%{transform:scale(.92);opacity:0}15%{opacity:.8}100%{transform:scale(1.45);opacity:0}}
-@keyframes ws-ring{0%{transform:scale(.97);opacity:0}25%{opacity:.9}100%{transform:scale(1.04);opacity:0}}
+@keyframes ws-read{0%{opacity:0}16%,72%{opacity:1}100%{opacity:0}}
+/* accanto al pezzo → dentro Otto → sulla riga della scheda (posizione di riposo) */
+@keyframes ws-fly{
+  0%{transform:translate(calc(var(--ws-fx) - 18px),var(--fy)) scale(.85);animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  12%,26%{transform:translate(var(--ws-fx),var(--fy)) scale(1);animation-timing-function:cubic-bezier(.5,0,.6,1)}
+  56%,62%{transform:translate(var(--ws-hx),var(--hy)) scale(.5);animation-timing-function:cubic-bezier(.3,0,.2,1)}
+  100%{transform:none}
+}
+@keyframes ws-fly-o{0%{opacity:0}10%,46%{opacity:1}55%,63%{opacity:0}74%,100%{opacity:1}}
+@keyframes ws-wait{0%,97%{opacity:1}100%{opacity:0}}
+@keyframes ws-ink{0%,75%{opacity:1}100%{opacity:0}}
+@keyframes ws-ripple{0%{transform:scale(.94);opacity:0}20%{opacity:.85}100%{transform:scale(1.35);opacity:0}}
+@keyframes ws-ring{0%{transform:scale(.96);opacity:0}25%{opacity:.75}100%{transform:scale(1.06);opacity:0}}
 
 @media(max-width:1000px){
-  .ws-worlds button{padding:9px 12px;gap:6px;font-size:12px}
-  .ws-head-name small{display:none}
   .ws-beat{padding:0 16px 18px}
   .ws-bar{margin:0 -16px 8px}
   .ws-beat-t{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){
-  .ws *,.ws *:after{transition:none!important;animation:none!important}
+  .ws *,.ws *:before,.ws *:after{transition:none!important;animation:none!important}
 }

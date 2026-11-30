@@ -13,6 +13,12 @@ import HomeHero, { HomeStrip } from './HomeHero';
 import { Method, About } from './HomeSections';
 import WorkStory from './WorkStory';
 import TimeValue from './TimeValue';
+
+// Una scelta sola: l'attività si sceglie nella demo e il calcolatore sotto la segue.
+function SectorDemo() {
+  const [activityKey, setActivityKey] = useState('gioielleria');
+  return <><WorkStory activityKey={activityKey} onActivity={setActivityKey}/><TimeValue activityKey={activityKey}/></>;
+}
 import SitoSocial, { SitoSocialMobile, webContact } from './SitoSocial';
 import ForecastPage, { ForecastMobile, forecastContact } from './ForecastPage';
 import LeadPage, { LeadMobile, leadContact } from './LeadPage';
@@ -96,7 +102,7 @@ function Home() {
   <HomeHero contact={processContact}/>
   <HomeStrip/>
   <div id="services"><ConsultingSolutions/></div>
-  <section className="process-demo" id="demo"><div className="wrap"><div className="section-heading"><div><Eyebrow>ESEMPI DAL VIVO</Eyebrow><h2>Guarda il lavoro<br/><span>mettersi in ordine.</span></h2></div><p>Scegli il tuo settore: cosa c’è oggi, cosa fa Otto, cosa decidi tu.</p></div><WorkStory/><TimeValue/></div></section>
+  <section className="process-demo" id="demo"><div className="wrap"><div className="section-heading"><div><Eyebrow>ESEMPI DAL VIVO</Eyebrow><h2>Guarda il lavoro<br/><span>mettersi in ordine.</span></h2></div><p>Scegli il tuo settore: cosa c’è oggi, cosa fa Otto, cosa decidi tu.</p></div><SectorDemo/></div></section>
   <Method/>
   <About skills={skills}/>
   <FAQ/><Contact/>

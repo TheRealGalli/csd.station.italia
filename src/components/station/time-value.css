@@ -30,3 +30,7 @@
 .station-site .tv-sectors button{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 11px;min-height:32px}
 .station-site .tv-link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:13px;color:#c5f476;border-bottom:1px solid #c5f47655;padding-bottom:2px;transition:border-color var(--t-fast)}
 .station-site .tv-link:hover{border-color:#c5f476}
+.station-site .tv-for{display:flex;align-items:center;gap:9px;margin:22px 0 0;font-size:14px;color:#c5f476;animation:tv-in .4s var(--ease,ease) both}
+.tv-for b{font-weight:600;color:#e9eee4}
+.tv-for span{font-size:11px;color:#8a997b}
+@media(prefers-reduced-motion:reduce){.station-site .tv-for{animation:none}}

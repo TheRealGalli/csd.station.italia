@@ -52,9 +52,12 @@ const sectors = activities.map(a => {
   return { key: a.key, label: a.label, icon: a.icon, hourCost: e.hourCost, tasks: a.systems.map((s, i) => ({ name: daily[a.key]?.[i] ?? s.noMore, minutes: e.minutes[i] ?? 15 })) };
 });
 
-export default function TimeValue() {
-  const [sectorKey, setSectorKey] = useState(sectors[0].key);
+// Con activityKey l'attività arriva da fuori (la sceglie chi guarda nella demo qui sopra) e il selettore non si ripete.
+export default function TimeValue({ activityKey }: { activityKey?: string }) {
+  const [ownKey, setSectorKey] = useState(sectors[0].key);
+  const sectorKey = activityKey ?? ownKey;
   const sector = sectors.find(s => s.key === sectorKey) ?? sectors[0];
+  const SectorIcon = sector.icon;
   // spunte e minuti si ricordano per settore: tornando indietro si ritrova ciò che si era scelto
   const [checked, setChecked] = useState<Record<string, number[]>>({});
   const [people, setPeople] = useState(2);
@@ -66,7 +69,9 @@ export default function TimeValue() {
   const value = Math.round(hours * sector.hourCost / 10) * 10;
   return <div className="time-calculator tv">
     <div className="calc-top"><span><Activity size={16}/> IL TEMPO HA UN VALORE</span><small>STIMA</small></div>
-    <div className="tv-sectors" role="group" aria-label="Il tuo settore">{sectors.map(s => { const Icon = s.icon; return <button key={s.key} type="button" aria-pressed={s.key === sector.key} onClick={() => setSectorKey(s.key)}><Icon size={14} aria-hidden="true"/>{s.label}</button>; })}</div>
+    {activityKey
+      ? <p className="tv-for" key={sector.key}><SectorIcon size={15} aria-hidden="true"/><b>{sector.label}</b><span>l’attività che hai scelto qui sopra</span></p>
+      : <div className="tv-sectors" role="group" aria-label="Il tuo settore">{sectors.map(s => { const Icon = s.icon; return <button key={s.key} type="button" aria-pressed={s.key === sector.key} onClick={() => setSectorKey(s.key)}><Icon size={14} aria-hidden="true"/>{s.label}</button>; })}</div>}
     <div className="tv-body">
       <div>
         <p className="tv-ask">Quali di questi lavori vorresti togliere dalle mani del tuo team?</p>
