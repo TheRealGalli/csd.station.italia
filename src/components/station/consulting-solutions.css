@@ -55,7 +55,7 @@
 .cs-foot{display:flex;justify-content:space-between;align-items:center}
 .cs-foot>span{width:40%;height:5px;border-radius:2px;background:#d4ddc9}
 .cs-foot>em{padding:4px 8px;border:1px solid #7b9262;border-radius:10px;font-size:8px;font-style:normal;color:#121712}
-.cs-tag{position:absolute;top:12px;right:12px;padding:3px 7px;border:1px solid #c5f47655;border-radius:4px;font:600 8px ui-monospace,monospace;letter-spacing:1.4px;color:#c5f476}
+.cs-tag{position:absolute;top:5px;right:12px;padding:3px 7px;border:1px solid #c5f47655;border-radius:4px;font:600 8px ui-monospace,monospace;letter-spacing:1.4px;color:#c5f476}
 .cs-live .cs-b{animation:cs-build 7s var(--ease) var(--d) infinite both}
 .cs-live .cs-hand-m{animation:cs-turn 7s linear infinite}
 @keyframes cs-build{0%{opacity:0;transform:translateY(14px)}12%,82%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateY(-8px)}}
@@ -78,7 +78,7 @@
 @keyframes cs-screen{0%,28%{opacity:0;transform:translateY(8px)}36%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:none}}
 
 /* Video & Slide: tre mondi d'esempio che si danno il cambio */
-.cs-slides{display:grid;place-items:center;padding:12px 18px 26px}
+.cs-slides{display:grid;place-items:center;padding:12px 18px}
 .cs-deck{position:relative;width:100%;max-width:210px;aspect-ratio:16/9;border-radius:6px;background:#131b13;overflow:hidden}
 .cs-slide{position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:12px;opacity:0}
 .cs-slide:first-child{opacity:1}

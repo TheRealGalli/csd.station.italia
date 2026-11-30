@@ -53,18 +53,26 @@
 .mk-motion{display:block;width:100%;height:100%;object-fit:cover}
 .web-preview .mk-motion{width:27em;height:18em;border-radius:.8em;box-shadow:1.2em 1.4em 3.5em #0007;transform:rotate(-3deg)}
 
-/* Esempi dal vivo: una pagina interattiva dentro la cornice di un browser. */
+/* Siti d'esempio: una landing vera dentro la cornice di un browser o di un telefono. */
 .web-examples{padding-block:100px}
-.web-examples-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.station-site .web-examples-tabs button{border:1px solid #cfd8c3;border-radius:4px;background:transparent;color:#5d6b52;font-size:11px;padding:9px 14px;min-height:38px}
-.station-site .web-examples-tabs button[aria-selected=true]{background:#1d2b16;color:#e2f5ce;border-color:#1d2b16}
-.web-browser{border:1px solid #cdd6c1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 60px #2a3a1e1f}
+.web-examples-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.web-examples-tabs,.web-examples-device{display:flex;flex-wrap:wrap;gap:6px}
+.station-site .web-examples-tabs button,.station-site .web-examples-device button{display:flex;align-items:center;gap:7px;border:1px solid #cfd8c3;border-radius:4px;background:transparent;color:#5d6b52;font-size:11px;padding:9px 14px;min-height:38px;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
+.station-site .web-examples-tabs button[aria-pressed=true]{background:#1d2b16;color:#e2f5ce;border-color:#1d2b16}
+.station-site .web-examples-device button[aria-pressed=true]{background:#c5f476;color:#233411;border-color:#c5f476}
+.web-examples-stage{display:grid;justify-items:center}
+.web-browser{width:100%;border:1px solid #cdd6c1;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 24px 60px #2a3a1e1f}
 .web-browser-bar{display:flex;align-items:center;gap:16px;padding:11px 16px;background:#eef2e7;border-bottom:1px solid #d9e0cf}
 .web-browser-bar>span{display:flex;gap:6px}.web-browser-bar i{width:9px;height:9px;border-radius:50%;background:#c3ceb5}
 .web-browser-bar b{flex:1;max-width:420px;margin-inline:auto;text-align:center;font:11px ui-monospace,monospace;font-weight:400;color:#6c7a5f;background:#f8faf3;border:1px solid #dbe2d1;border-radius:6px;padding:6px 12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.web-browser-bar a{display:flex;align-items:center;gap:6px;font-size:11px;color:#4f6d35;white-space:nowrap}
-.web-browser-stage{aspect-ratio:16/9;max-height:78vh;width:100%}
-.web-browser-stage iframe{display:block;width:100%;height:100%;border:0}
+.web-browser-stage{height:min(680px,78vh);width:100%}
+.web-browser-stage iframe,.web-phone-screen iframe{display:block;width:100%;height:100%;border:0}
+/* il telefono: schermo da 390 px, la larghezza a cui il sito mostra la sua versione da cellulare */
+.web-phone{position:relative;width:414px;max-width:100%;padding:12px;border-radius:46px;background:#1d2b16;box-shadow:0 30px 70px #2a3a1e3d,inset 0 0 0 2px #344e29}
+.web-phone-notch{position:absolute;top:22px;left:50%;z-index:2;width:96px;height:24px;margin-left:-48px;border-radius:14px;background:#1d2b16;pointer-events:none}
+.web-phone-screen{height:min(720px,80vh);border-radius:35px;overflow:hidden}
+.web-examples-open{margin-top:16px;text-align:center}
+.web-examples-open a{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#4f6d35}
 
 /* Lista della spesa: fascia scura, attività in griglia, funzioni a sinistra, scontrino a destra. */
 .web-list{background:#131b13;color:#f1f5e9;padding-block:90px}

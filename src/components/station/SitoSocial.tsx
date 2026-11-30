@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Camera, Check, ChevronDown, Globe, MessageSquare, Nfc, Search, ShieldCheck, Users, Wallet, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Camera, Check, ChevronDown, Globe, MessageSquare, Monitor, Nfc, Search, ShieldCheck, Smartphone, Users, Wallet, X } from 'lucide-react';
 import { servicePaths } from '@/seo/routes';
 import { MotionVideo, SiteMock } from './SitoSocialMocks';
 import { CountUp, Reveal } from './motion';
@@ -25,38 +25,49 @@ const sites = [
   { name: 'Sito motion graphic', price: '89,80 €', unit: 'al mese, senza costi iniziali', mock: '3d', description: 'Il sito standard con animazioni in movimento: le sezioni prendono vita mentre scorri.', points: ['Animazioni e transizioni in movimento', 'Grafiche animate su misura per la tua attività', 'Più sezioni: storia, eventi, galleria'] },
 ];
 
-// Esempi vivi: le stesse pagine interattive di Video & Slide, dentro la cornice di un browser.
-// Si carica solo l'esempio scelto, e solo quando la sezione è vicina allo schermo.
+// Siti d'esempio: quattro landing vere che scorrono (public/siti-esempio/, fatte nel sistema Video & Slide),
+// da guardare in una cornice da computer o in un telefono. Si carica solo l'esempio scelto, quando la sezione è vicina.
 const examples = [
-  { key: 'gioiellerie', label: 'Gioielleria', address: 'la-tua-gioielleria.it', src: '/video-slide/gioiellerie/index.html', bg: '#070b13' },
-  { key: 'cibo', label: 'Ristorante', address: 'il-tuo-locale.it', src: '/video-slide/cibo/index.html', bg: '#201713' },
-  { key: 'immobili', label: 'Immobiliare', address: 'il-tuo-progetto.it', src: '/video-slide/casa/index.html', bg: '#dfd8cd' },
-  { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', src: '/video-slide/pop/index.html', bg: '#2db7f5' },
+  { key: 'gioielleria', label: 'Gioielleria', address: 'la-tua-gioielleria.it', bg: '#070b13' },
+  { key: 'ristorante', label: 'Ristorante', address: 'il-tuo-locale.it', bg: '#201713' },
+  { key: 'immobiliare', label: 'Immobiliare', address: 'il-tuo-progetto.it', bg: '#dfd8cd' },
+  { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', bg: '#2db7f5' },
 ] as const;
+const exampleSrc = (key: string) => `/siti-esempio/${key}/index.html`;
 
 function SiteExamples() {
-  const [i, setI] = useState(0), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
+  const [i, setI] = useState(0), [phone, setPhone] = useState(false), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
   const stage = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null);
-  const example = examples[i];
+  const example = examples[i], src = exampleSrc(example.key);
   useEffect(() => {
     const el = stage.current; if (!el) return;
     const warm = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setNear(true); warm.disconnect(); } }, { rootMargin: '600px' });
     const seen = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: '100px' });
     warm.observe(el); seen.observe(el); return () => { warm.disconnect(); seen.disconnect(); };
   }, []);
-  // la pagina d'esempio chiede se è a schermo: fuori dallo schermo ferma gli effetti pesanti
+  // il sito d'esempio chiede se è a schermo: fuori dallo schermo ferma gli effetti continui
   useEffect(() => {
-    const tell = () => { try { frame.current?.contentWindow?.postMessage({ csd: 'active', on: visible }, location.origin); } catch { /* non ancora pronta */ } };
+    const tell = () => { try { frame.current?.contentWindow?.postMessage({ csd: 'active', on: visible }, location.origin); } catch { /* non ancora pronto */ } };
     const hello = (e: MessageEvent) => { if (e.data?.csd === 'hello' && e.source === frame.current?.contentWindow) tell(); };
     tell(); window.addEventListener('message', hello); return () => window.removeEventListener('message', hello);
-  }, [visible, i, near]);
+  }, [visible, i, near, phone]);
+  // cambiando vista il sito viene ricaricato alla nuova larghezza: è il modo onesto di mostrare la versione telefono
+  const site = near && <iframe key={example.key + (phone ? '-t' : '-c')} ref={frame} src={src} title={`Sito d’esempio: ${example.label}, vista da ${phone ? 'telefono' : 'computer'}`}/>;
   return <section className="web-examples wrap" id="esempi">
-    <Reveal className="section-heading"><div><Eyebrow>02 / ESEMPI DAL VIVO</Eyebrow><h2>Così si muove<br/>un sito motion.</h2></div><p>Pagine vere, da provare qui: clicca dentro per andare avanti. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
-    <div className="web-examples-tabs" role="tablist" aria-label="Esempi per tipo di attività">{examples.map((e, k) => <button key={e.key} type="button" role="tab" aria-selected={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
-    <div className="web-browser">
-      <div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b><a href={example.src} target="_blank" rel="noreferrer">Apri a schermo intero <ArrowUpRight size={13}/></a></div>
-      <div className="web-browser-stage" ref={stage} style={{ background: example.bg }}>{near && <iframe key={example.key} ref={frame} src={example.src} title={`Esempio di sito: ${example.label}`} loading="lazy"/>}</div>
+    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Quattro siti veri, da provare qui dentro: scorri, da computer o da telefono. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
+    <div className="web-examples-bar">
+      <div className="web-examples-tabs" role="group" aria-label="Sito d’esempio">{examples.map((e, k) => <button key={e.key} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
+      <div className="web-examples-device" role="group" aria-label="Vista">
+        <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}><Monitor size={15} aria-hidden="true"/>Computer</button>
+        <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}><Smartphone size={15} aria-hidden="true"/>Telefono</button>
+      </div>
     </div>
+    <div className={`web-examples-stage ${phone ? 'is-phone' : ''}`} ref={stage}>
+      {phone
+        ? <div className="web-phone"><span className="web-phone-notch" aria-hidden="true"/><div className="web-phone-screen" style={{ background: example.bg }}>{site}</div></div>
+        : <div className="web-browser"><div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b></div><div className="web-browser-stage" style={{ background: example.bg }}>{site}</div></div>}
+    </div>
+    <p className="web-examples-open"><a href={src} target="_blank" rel="noreferrer">Apri {example.label.toLowerCase()} a schermo intero <ArrowUpRight size={13}/></a></p>
   </section>;
 }
 

@@ -17,8 +17,10 @@
 .ws-head-right{display:flex;align-items:center;gap:12px;flex:none}
 .ws-sim{font:9px var(--ws-mono);letter-spacing:1.5px;color:#121712;background:#c5f476;border-radius:4px;padding:5px 8px}
 .ws-paused{font:9px var(--ws-mono);letter-spacing:1.5px;color:#94a28a}
-.ws-pause{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 13px;border:1px solid #3a4a34;border-radius:999px;background:transparent;color:#d6dfcc;font-size:12px}
+.ws-pause{display:grid;place-items:center;flex:none;width:32px;height:32px;padding:0;border:1px solid #3a4a34;border-radius:50%;background:transparent;color:#d6dfcc;transition:background var(--t-fast),color var(--t-fast),border-color var(--t-fast)}
 .ws-pause:hover{background:#253222}
+.ws-pause.is-on,.ws-pause.is-on:hover{background:#c5f476;border-color:#c5f476;color:#14200a}
+.ws-paused{min-width:58px;text-align:right}
 
 /* Scena: altezza fissa, coordinate relative alla sua larghezza (cqw) */
 .ws-scene{position:relative;height:420px;padding:0 12px;overflow:hidden;background-image:radial-gradient(#ffffff0c 1px,transparent 1.2px);background-size:22px 22px;background-position:11px 11px}

@@ -107,3 +107,9 @@
 /* Video & Slide è solo desktop: niente voce nel menu da telefono */
 
 .station-nav>.station-links::-webkit-scrollbar{display:none}
+
+/* calcolatore: accanto alle ore, quanto vale quel tempo */
+.calc-money{display:block;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff18;font-size:34px;font-weight:400;letter-spacing:-1.5px;line-height:1;color:#e9eee4;font-variant-numeric:tabular-nums}
+.calc-money span{display:block;margin-top:10px;font-size:12px;letter-spacing:0;color:#8f9e80}
+.calc-content input:last-of-type{margin-bottom:4px}
+@media(max-width:640px){.calc-money{font-size:28px}}

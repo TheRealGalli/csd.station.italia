@@ -218,7 +218,8 @@ export default function WorkStory() {
         <span className="ws-head-right">
           {started && !running && !fading && pose >= 0 && <span className="ws-paused">IN PAUSA</span>}
           <span className="ws-sim">ESEMPIO SIMULATO</span>
-          {!reduced && <button type="button" className="ws-pause" aria-pressed={userPaused} onClick={() => setUserPaused(v => !v)}>{userPaused ? <><Play size={13}/>Riprendi</> : <><Pause size={13}/>Pausa</>}</button>}
+          {/* solo il simbolo, sempre della stessa misura: si accende quando la storia è ferma, anche per il passaggio del mouse */}
+          {!reduced && <button type="button" className={`ws-pause ${started && !running && !fading && pose >= 0 ? 'is-on' : ''}`} aria-pressed={userPaused} aria-label={userPaused ? 'Riprendi' : 'Pausa'} title={userPaused ? 'Riprendi' : 'Pausa'} onClick={() => setUserPaused(v => !v)}>{userPaused ? <Play size={14}/> : <Pause size={14}/>}</button>}
         </span>
       </div>
       <div className="ws-scene" role="img" aria-label={`${world.place}, esempio simulato. ${world.captions.join(' ')}`}
