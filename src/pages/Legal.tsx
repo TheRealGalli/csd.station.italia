@@ -131,7 +131,7 @@ const privacy: Section[] = [
     <ul>
       <li><strong>Materiali per siti e contenuti:</strong> testi, foto e video che il Cliente ci invia, anche via WhatsApp. Se ritraggono persone riconoscibili (dipendenti, clienti), il Cliente garantisce di avere il loro consenso alla pubblicazione.</li>
       <li><strong>Profili social:</strong> realizziamo e consegniamo i contenuti, ma non accediamo ai profili del Cliente e non leggiamo commenti o messaggi dei suoi follower.</li>
-      <li><strong>Siti realizzati:</strong> per i dati dei visitatori del sito del Cliente il titolare è il Cliente. Se gestiamo noi dominio e pubblicazione (ad esempio nel Pacchetto Presenza), agiamo come responsabile del trattamento (art. 28 GDPR) solo per quanto necessario a tenere il sito online.</li>
+      <li><strong>Siti realizzati:</strong> per i dati dei visitatori del sito del Cliente il titolare è il Cliente. Se gestiamo noi dominio e pubblicazione (con il canone mensile del sito), agiamo come responsabile del trattamento (art. 28 GDPR) solo per quanto necessario a tenere il sito online.</li>
       <li><strong>Strumenti nei siti:</strong> non inseriamo cookie, statistiche o pixel nei siti che realizziamo senza indicazione del Cliente; se li richiede, è il Cliente a dover predisporre informativa e consenso per i propri visitatori, anche con il nostro supporto tecnico.</li>
       <li><strong>Conservazione:</strong> materiali grezzi fino a 6 mesi dalla consegna o dalla fine del servizio; i contenuti consegnati restano al Cliente.</li>
     </ul>
@@ -265,9 +265,11 @@ const termini: Section[] = [
   { id: 'sito-social', label: 'Sito & Social', body: <>
     <h3>Siti</h3>
     <ul>
-      <li><strong>Sito standard</strong> (da 344 €) e <strong>Sito motion graphic</strong> (da 744 €), una tantum: contenuti, sezioni e prezzo finale sono nel preventivo. Sono inclusi due giri di revisione sulla grafica proposta.</li>
-      <li><strong>Dominio e pubblicazione:</strong> il dominio è intestato all’attività del Cliente. Rinnovi, hosting e manutenzione non sono inclusi nel prezzo una tantum, salvo il Pacchetto Presenza o diverso accordo.</li>
-      <li><strong>Consegna:</strong> al saldo il Cliente riceve il sito e i file, esclusi i componenti di terzi soggetti a licenza propria.</li>
+      <li><strong>Sito standard:</strong> 49,80 € al mese, senza costi iniziali. <strong>Sito motion graphic:</strong> da 744 € una tantum, più lo stesso canone mensile. Contenuti e sezioni sono nel preventivo; sono inclusi due giri di revisione sulla grafica proposta.</li>
+      <li><strong>Cosa comprende il canone:</strong> registrazione e rinnovo del dominio, intestato all’attività del Cliente, hosting del sito e controllo che sia raggiungibile, con intervento in caso di interruzione. Dominio e hosting sono servizi di terzi: non garantiamo una disponibilità continua. Le modifiche ai contenuti dopo la pubblicazione non sono comprese e si concordano a parte.</li>
+      <li><strong>Sistemi aggiuntivi:</strong> prenotazioni online, menu aggiornabile, catalogo, moduli e simili hanno prezzi «da» indicativi; il prezzo finale è nel preventivo. Gli eventuali abbonamenti a servizi di terzi sono attivati a nome del Cliente e pagati dal Cliente al fornitore.</li>
+      <li><strong>Durata e disdetta:</strong> nessun vincolo. Si può disdire in qualsiasi momento: il sito resta online fino alla fine del mese pagato, senza rimborso del mese in corso. Su richiesta trasferiamo il dominio al Cliente.</li>
+      <li><strong>Consegna dei file:</strong> i file del Sito standard si consegnano senza costi dopo 12 mensilità pagate; prima, versando la differenza fino a 12 mensilità. Per il Sito motion graphic si consegnano al saldo della una tantum. Restano esclusi i componenti di terzi soggetti a licenza propria.</li>
     </ul>
     <h3>Social</h3>
     <ul>
@@ -276,11 +278,6 @@ const termini: Section[] = [
       <li><strong>Approvazione:</strong> i contenuti arrivano su WhatsApp da approvare, con un giro di modifiche incluso.</li>
       <li><strong>Pubblicazione a cura del Cliente:</strong> consegniamo i contenuti pronti; la pubblicazione, la gestione dei profili, dei commenti, dei messaggi e delle eventuali inserzioni restano al Cliente. La musica dei reel va scelta dalle librerie delle piattaforme al momento della pubblicazione, secondo le loro regole.</li>
       <li><strong>Durata:</strong> nessun vincolo. Si può disdire in qualsiasi momento; la disdetta vale dalla fine del mese già pagato, senza rimborso del mese in corso.</li>
-    </ul>
-    <h3>Pacchetto Presenza</h3>
-    <ul>
-      <li>90 € di attivazione una tantum e 290 € al mese, con Sito standard incluso e 10 caroselli e 6 reel al mese; dominio intestato all’attività e gestito da noi.</li>
-      <li>Si può interrompere in qualsiasi momento: il sito resta online fino alla fine del mese pagato. Su richiesta trasferiamo il dominio al Cliente e consegniamo i file del sito, senza costi aggiuntivi.</li>
     </ul>
     <h3>Montaggio e clipping video</h3>
     <p>Su preventivo, in base a durata e lavorazione. I diritti su musica, riprese e marchi presenti nel materiale fornito restano a carico del Cliente.</p>

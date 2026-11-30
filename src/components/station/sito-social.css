@@ -297,3 +297,27 @@
 .mobile-web a.mw-mock{display:grid}
 .mobile-web .mw-mock .mk-phone a{pointer-events:none}
 .mobile-web .mw-ig{display:inline-flex;align-items:center;gap:6px;margin:-4px 0 18px;font-size:14px;color:#c5f476;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+/* Lista della spesa: prende il posto del Pacchetto Presenza, nella stessa fascia scura. */
+.web-list .web-bundle-inner{align-items:start}
+.web-list-activities{display:flex;flex-wrap:wrap;gap:6px;margin-top:28px}
+.station-site .web-list-activities button{border:1px solid #5b7049;border-radius:4px;background:transparent;color:#a4b594;font-size:11px;padding:9px 13px;min-height:38px}
+.station-site .web-list-activities button[aria-pressed=true]{background:#c5f476;color:#233411;border-color:#c5f476}
+.web-list-items{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid #ffffff14}
+.web-list-items li{border-bottom:1px solid #ffffff14}
+.web-list-items li.fixed,.station-site .web-list-items button{display:flex;align-items:center;gap:14px;width:100%;padding:14px 2px;background:transparent;border:0;color:inherit;text-align:left}
+.web-list-items div{flex:1;min-width:0}
+.web-list-items b{display:block;font-size:14px;font-weight:500;color:#e6efdc}
+.web-list-items small{display:block;font-size:11px;line-height:1.5;color:#8ea07f;margin-top:3px}
+.web-list-items em{font-style:normal;font-size:13px;color:#d0e1c0;text-align:right;white-space:nowrap}
+.web-list-items em i{display:block;font-style:normal;font-size:9px;color:#869b77;margin-top:3px}
+.web-list-check{flex:none;display:grid;place-items:center;width:22px;height:22px;border:1px solid #5b7049;border-radius:5px;color:transparent;transition:background .15s,border-color .15s}
+.web-list-items li.fixed .web-list-check,.web-list-items button[aria-pressed=true] .web-list-check{background:#c5f476;border-color:#c5f476;color:#233411}
+.web-list-items li.fixed .web-list-check{opacity:.75}
+.web-list-items button:hover b{color:#c5f476}
+.web-list-total{position:sticky;top:112px}
+.web-list-total .web-bundle-price strong{font-variant-numeric:tabular-nums}
+.web-list-total .web-points{margin:22px 0 18px}
+.web-bundle-card .web-list-note{font-size:10.5px;line-height:1.65;color:#869b77;margin:0 0 22px;max-width:none}
+#siti .catalog-note a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1023px){.web-list-total{position:static}}
