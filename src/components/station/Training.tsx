@@ -87,7 +87,7 @@ export default function Training() {
   </div>;
 }
 
-// Da computer: lo stesso scheletro di Card NFC e Sito & Social (hero scuro, sezioni chiare, risposte e banner finale).
+// Da computer: lo stesso scheletro di Card NFC e Siti web (hero scuro, sezioni chiare, risposte e banner finale).
 const eyebrow = (text: string) => <div className="station-eyebrow"><span/>{text}</div>;
 export function TrainingDesktop({ end }: { end: (contact: string) => React.ReactNode }) {
   const [format, setFormat] = useState<'remote' | 'onsite' | null>(null);

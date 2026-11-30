@@ -26,7 +26,7 @@ const whatsapp = (message: string) => `https://wa.me/393518628203?text=${encodeU
 const consultingContact = whatsapp('Ciao Carlo! Vorrei informazioni sull’intelligenza artificiale e sulle vostre consulenze informatiche.');
 const processContact = whatsapp('Ciao Carlo! Vorrei capire come automatizzare le attività ripetitive nella mia attività. Possiamo parlarne?');
 const skills = 'https://www.skills.google/public_profiles/4a3ed6b8-9f55-463f-83a6-8c218717a8fd';
-export function Brand() { return <span className="station-brand"><span className="brand-symbol"><i/><i/><i/></span><span>CSD<span className="brand-light"> Station</span><small><span>CONSULENZA AI · TRAINING · ARCHIVIO AI · FORECASTING</span><span>CARD NFC · SITO & SOCIAL · VIDEO & SLIDE · LEAD</span></small></span></span>; }
+export function Brand() { return <span className="station-brand"><span className="brand-symbol"><i/><i/><i/></span><span>CSD<span className="brand-light"> Station</span><small><span>CONSULENZA AI · TRAINING · ARCHIVIO AI · FORECASTING</span><span>CARD NFC · SITI WEB · VIDEO & SLIDE · LEAD</span></small></span></span>; }
 // Le demo OS in un'unica voce: l'etichetta DEMO apre una nuvoletta per scegliere Restaurant OS o Notaro OS.
 // I link restano nell'HTML anche a nuvoletta chiusa, così i motori di ricerca li trovano.
 function DemoMenu({ active }: { active: ReturnType<typeof getOsProduct> }) {
@@ -70,7 +70,7 @@ export function StationHeader() {
       <Link className={mode === 'automazioni' ? 'active' : ''} aria-current={mode === 'automazioni' ? 'page' : undefined} to={servicePaths.automazioni}>Consulenza AI</Link>
       <Link className={mode === 'training' ? 'active' : ''} aria-current={mode === 'training' ? 'page' : undefined} to={servicePaths.training}>Training</Link>
       <Link className={mode === 'nfc' ? 'active' : ''} aria-current={mode === 'nfc' ? 'page' : undefined} to={servicePaths.nfc}>Card NFC</Link>
-      <Link className={`nav-web ${mode === 'web' ? 'active' : ''}`} aria-current={mode === 'web' ? 'page' : undefined} to={servicePaths.web}>Sito & Social</Link>
+      <Link className={`nav-web ${mode === 'web' ? 'active' : ''}`} aria-current={mode === 'web' ? 'page' : undefined} to={servicePaths.web}>Siti web</Link>
       <Link className={`nav-media ${mode === 'media' ? 'active' : ''}`} aria-current={mode === 'media' ? 'page' : undefined} to={servicePaths.media}>Video & Slide</Link>
       <Link className={`nav-lead ${mode === 'lead' ? 'active' : ''}`} aria-current={mode === 'lead' ? 'page' : undefined} to={servicePaths.lead}>Lead</Link>
       <Link className={`nav-archivio ${mode === 'archivio' ? 'active' : ''}`} aria-current={mode === 'archivio' ? 'page' : undefined} to={servicePaths.archivio}>Archivio AI</Link>
@@ -86,7 +86,7 @@ function Eyebrow({children}: {children: React.ReactNode}) { return <div classNam
 const contactCopy = {
   automazioni: { id: 'booking', title: <>Partiamo da ciò che<br/>ti fa perdere tempo.</>, text: 'Raccontami su WhatsApp come lavori e dove perdi tempo. Capiamo insieme da dove cominciare.', href: processContact, cta: 'Parliamone su WhatsApp', note: 'Un contatto diretto con Carlo, senza appuntamento' },
   nfc: { id: 'nfc-booking', title: <>La tua prossima recensione<br/>inizia con un tap.</>, text: 'Scegli il formato. Alla configurazione pensiamo noi.', href: whatsapp('Ciao Carlo! Vorrei informazioni sui prodotti NFC di CSD Station.'), cta: 'Scrivimi su WhatsApp', note: 'Preventivo e dettagli di spedizione su richiesta' },
-  web: { id: 'web-contatto', title: <>Raccontami la tua attività.<br/>Partiamo da lì.</>, text: 'Mandami il link del tuo sito o del tuo profilo. Ti dico cosa farei e da quale formato partire.', href: webContact, cta: 'Scrivimi su WhatsApp', note: 'Posti limitati: seguo poche attività per volta' },
+  web: { id: 'web-contatto', title: <>Raccontami la tua attività.<br/>Partiamo da lì.</>, text: 'Mandami il link del tuo sito o della tua scheda Google. Ti dico cosa farei e da quale formato partire.', href: webContact, cta: 'Scrivimi su WhatsApp', note: 'Nessun costo iniziale: paghi solo il canone' },
   training: { id: 'training-contatto', title: <>Il primo passo?<br/>Conoscere la tua realtà.</>, text: 'Raccontami che cosa fate e chi vorresti coinvolgere. Da qui capiamo quale training proporre.', href: trainingContact, cta: 'Scrivimi su WhatsApp', note: 'Partiamo da strumenti, persone e obiettivi' },
   lead: { id: 'lead-contatto', title: <>Da quanto tempo<br/>non vi sentite?</>, text: 'Raccontami che attività hai, da dove arrivano i contatti e quale risultato vorresti. Valutiamo se e come riaprire il dialogo.', href: leadContact, cta: 'Scrivimi su WhatsApp', note: 'Descrivi la lista, senza allegare dati dei contatti' },
   media: { id: 'media-contatto', title: <>Hai una presentazione<br/>da far muovere?</>, text: 'Mandami testi, dati o la bozza delle slide: ti dico cosa si può fare e in quanto tempo.', href: mediaContact, cta: 'Scrivimi su WhatsApp', note: '15 slide a 99 € · Video da 99 € al minuto' },

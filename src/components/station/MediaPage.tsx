@@ -16,22 +16,22 @@ function Eyebrow({ children }: { children: React.ReactNode }) { return <div clas
 type Demo = { n: string; key: string; title: string; note: string; src?: string; poster?: string; start?: number; verticale?: boolean; durata?: string };
 // Video demo da 30 secondi, 1920×1080, con colonna sonora originale composta per ciascuno.
 const videos: Demo[] = [
-  { n: '01', key: 'universita', title: 'Università e tesine', note: 'Da una tesi di 80 pagine a 10 minuti chiari, in 30 secondi.', src: '/video-slide/film-universita.mp4?v=5', poster: '/video-slide/film-universita.webp?v=4', start: 4.9 },
-  { n: '02', key: 'gioiellerie', title: 'Gioielli', note: 'Un Datejust in 30 secondi: mezzo giro di lancetta.', src: '/video-slide/film-gioiellerie.mp4?v=3', poster: '/video-slide/film-gioiellerie.webp?v=2', start: 4.9 },
-  { n: '03', key: 'immobili', title: 'Immobili e progetti', note: 'Un giorno solo: dall’alba sul terreno alla casa accesa di sera.', src: '/video-slide/film-casa.mp4?v=3', poster: '/video-slide/film-casa.webp?v=3', start: 23.4 },
-  { n: '04', key: 'veicoli', title: 'Veicoli e colori', note: 'Un’icona, sei colori: uno studio colore in 30 secondi.', src: '/video-slide/film-veicoli.mp4?v=3', poster: '/video-slide/film-veicoli.webp?v=3', start: 4.6 },
-  { n: '05', key: 'prodotto', title: 'Lancio di un prodotto', note: 'Sette gusti, una lattina sola: ogni cambio è un POP.', src: '/video-slide/film-prodotto.mp4?v=3', poster: '/video-slide/film-prodotto.webp?v=4', start: 7.4 },
-  { n: '06', key: 'report', title: 'Report aziendale', note: 'Ricavi, margine, cassa e consegne: una linea sola, senza tagli.', src: '/video-slide/film-report.mp4?v=5', poster: '/video-slide/film-report.webp?v=2', start: 9.6 },
-  { n: '07', key: 'cibo', title: 'Menu e locale', note: 'Fritto & Burger: un menù raccontato morso dopo morso, in 30 secondi.', src: '/video-slide/film-cibo.mp4?v=6', poster: '/video-slide/film-cibo.webp?v=6', start: 2.8 },
+  { n: '01', key: 'gioiellerie', title: 'Gioielli', note: 'Un Datejust in 30 secondi: mezzo giro di lancetta.', src: '/video-slide/film-gioiellerie.mp4?v=3', poster: '/video-slide/film-gioiellerie.webp?v=2', start: 4.9 },
+  { n: '02', key: 'immobili', title: 'Immobili e progetti', note: 'Un giorno solo: dall’alba sul terreno alla casa accesa di sera.', src: '/video-slide/film-casa.mp4?v=3', poster: '/video-slide/film-casa.webp?v=3', start: 23.4 },
+  { n: '03', key: 'veicoli', title: 'Veicoli e colori', note: 'Un’icona, sei colori: uno studio colore in 30 secondi.', src: '/video-slide/film-veicoli.mp4?v=3', poster: '/video-slide/film-veicoli.webp?v=3', start: 4.6 },
+  { n: '04', key: 'prodotto', title: 'Lancio di un prodotto', note: 'Sette gusti, una lattina sola: ogni cambio è un POP.', src: '/video-slide/film-prodotto.mp4?v=3', poster: '/video-slide/film-prodotto.webp?v=4', start: 7.4 },
+  { n: '05', key: 'report', title: 'Report aziendale', note: 'Ricavi, margine, cassa e consegne: una linea sola, senza tagli.', src: '/video-slide/film-report.mp4?v=5', poster: '/video-slide/film-report.webp?v=2', start: 9.6 },
+  { n: '06', key: 'cibo', title: 'Menu e locale', note: 'Fritto & Burger: un menù raccontato morso dopo morso, in 30 secondi.', src: '/video-slide/film-cibo.mp4?v=6', poster: '/video-slide/film-cibo.webp?v=6', start: 2.8 },
+  { n: '07', key: 'universita', title: 'Università e tesine', note: 'Da una tesi di 80 pagine a 10 minuti chiari, in 30 secondi.', src: '/video-slide/film-universita.mp4?v=5', poster: '/video-slide/film-universita.webp?v=4', start: 4.9 },
 ];
 const titoloFilm = (v: Demo) => `${v.title} · Video motion CSD Station`;
 
 // Slide interattive vere, una presentazione da 15 slide per settore (file HTML autonomi in /video-slide/).
 type Deck = { sector: string; key?: string; src?: string; slides?: number; bg?: string; vertical?: boolean };
 const decks: Deck[] = [
-  { sector: 'Università', vertical: true, key: 'universita', src: '/video-slide/universita/index.html', slides: 8, bg: '#101510' },
   { sector: 'Gioielli', vertical: true, key: 'gioiellerie', src: '/video-slide/gioiellerie/index.html', slides: 8, bg: '#070b13' },
   { sector: 'Prodotto', vertical: true, key: 'prodotto', src: '/video-slide/pop/index.html', slides: 8, bg: '#2db7f5' }, { sector: 'Immobili', vertical: true, key: 'immobili', src: '/video-slide/casa/index.html', slides: 6, bg: '#dfd8cd' }, { sector: 'Cibo', vertical: true, key: 'cibo', src: '/video-slide/cibo/index.html', slides: 8, bg: '#201713' }, { sector: 'Report', vertical: true, key: 'report', src: '/video-slide/report/index.html', slides: 8, bg: '#0B0D10' }, { sector: 'Veicoli', vertical: true, key: 'veicoli', src: '/video-slide/veicoli/index.html', slides: 8, bg: '#070908' },
+  { sector: 'Università', vertical: true, key: 'universita', src: '/video-slide/universita/index.html', slides: 8, bg: '#101510' },
 ];
 
 // Link condivisi: ?slide=report porta alla presentazione, ?video=cibo apre il video già pronto
@@ -202,12 +202,12 @@ const ottoLines: { text: string; emoji: string; mood: 'awake' | 'happy' | 'wink'
 ];
 type Peek = 'bars' | 'line' | 'product' | 'kpi' | 'funnel' | 'garage';
 const heroScenes: { sector: string; title: string; kind: Peek }[] = [
-  { sector: 'Università', title: 'Come arrivano gli studenti', kind: 'bars' },
   { sector: 'Ristorante', title: 'Coperti della settimana', kind: 'line' },
   { sector: 'Negozio', title: 'Borraccia in alluminio', kind: 'product' },
   { sector: 'Azienda', title: 'Risultati del trimestre', kind: 'kpi' },
   { sector: 'Startup', title: 'Il mercato che puntiamo', kind: 'funnel' },
   { sector: 'Officina', title: 'Tagliandi e revisioni', kind: 'garage' },
+  { sector: 'Università', title: 'Come arrivano gli studenti', kind: 'bars' },
 ];
 function PeekVisual({ kind }: { kind: Peek }) {
   if (kind === 'bars') return <div className="mh-bars">{[46, 38, 52, 74, 30].map((h, k) => <i key={k} style={{ height: `${h}%`, animationDelay: `${k * .08}s` }}/>)}</div>;

@@ -127,10 +127,9 @@ const privacy: Section[] = [
       <li><strong>Conservazione:</strong> a fine incarico restituiamo o cancelliamo lista e contenuti operativi entro 30 giorni, salvo diverso termine motivato e concordato. Restano soltanto i dati necessari a obblighi di legge, tutela dei diritti e rispetto delle opposizioni, per il tempo pertinente alla relativa finalità e secondo i ruoli definiti nell’accordo.</li>
     </ul>
   </> },
-  { id: 'sito-social', label: 'Sito & Social', body: <>
+  { id: 'sito-social', label: 'Siti web', body: <>
     <ul>
-      <li><strong>Materiali per siti e contenuti:</strong> testi, foto e video che il Cliente ci invia, anche via WhatsApp. Se ritraggono persone riconoscibili (dipendenti, clienti), il Cliente garantisce di avere il loro consenso alla pubblicazione.</li>
-      <li><strong>Profili social:</strong> realizziamo e consegniamo i contenuti, ma non accediamo ai profili del Cliente e non leggiamo commenti o messaggi dei suoi follower.</li>
+      <li><strong>Materiali per i siti:</strong> testi, foto e video che il Cliente ci invia, anche via WhatsApp. Se ritraggono persone riconoscibili (dipendenti, clienti), il Cliente garantisce di avere il loro consenso alla pubblicazione.</li>
       <li><strong>Siti realizzati:</strong> per i dati dei visitatori del sito del Cliente il titolare è il Cliente. Se gestiamo noi dominio e pubblicazione (con il canone mensile del sito), agiamo come responsabile del trattamento (art. 28 GDPR) solo per quanto necessario a tenere il sito online.</li>
       <li><strong>Strumenti nei siti:</strong> non inseriamo cookie, statistiche o pixel nei siti che realizziamo senza indicazione del Cliente; se li richiede, è il Cliente a dover predisporre informativa e consenso per i propri visitatori, anche con il nostro supporto tecnico.</li>
       <li><strong>Conservazione:</strong> materiali grezzi fino a 6 mesi dalla consegna o dalla fine del servizio; i contenuti consegnati restano al Cliente.</li>
@@ -262,7 +261,7 @@ const termini: Section[] = [
     <p>Il Cliente risponde della veridicità delle proprie dichiarazioni e della liceità dei dati forniti. Nei limiti consentiti dalla legge risponde anche dei danni e dei costi documentati direttamente causati da dichiarazioni false o istruzioni illecite a lui imputabili. Restano ferme le responsabilità di CSD Station per la propria condotta e i diritti degli interessati; non sono esclusi dolo, colpa grave o obblighi inderogabili. Il trattamento e la restituzione o cancellazione della lista sono disciplinati dall’accordo e dalla <Link to="/privacy-policy/#lead">sezione Lead dell’informativa privacy</Link>.</p>
     <p className="legal-note">Prima dell’avvio si formalizzano istruzioni e ruoli privacy. Le clausole su sospensione, interruzione e responsabilità sono richiamate nell’accordo e, quando richiesto dagli artt. 1341 e 1342 c.c., approvate specificamente per iscritto. L’invio della lista, da solo, non sostituisce queste formalità.</p>
   </> },
-  { id: 'sito-social', label: 'Sito & Social', body: <>
+  { id: 'sito-social', label: 'Siti web', body: <>
     <h3>Siti</h3>
     <ul>
       <li><strong>Sito standard:</strong> 19,80 € al mese. <strong>Sito motion graphic:</strong> 49,80 € al mese. Nessun costo iniziale: si paga solo il canone. Contenuti e sezioni sono nel preventivo; sono inclusi due giri di revisione sulla grafica proposta.</li>
@@ -271,16 +270,6 @@ const termini: Section[] = [
       <li><strong>Un servizio, non una vendita del codice:</strong> il sito è fornito in abbonamento. Codice, grafica e animazioni restano di CSD Station e non vengono consegnati, né durante il servizio né alla sua fine; finché il canone è pagato il Cliente ha il diritto di usare il sito online. Testi, fotografie, logo e marchi forniti dal Cliente restano del Cliente.</li>
       <li><strong>Durata e disdetta:</strong> nessun vincolo. Si può disdire in qualsiasi momento: il sito resta online fino alla fine del mese pagato, senza rimborso del mese in corso, poi viene messo offline. Il dominio resta del Cliente: su richiesta lo trasferiamo, così può collegarlo ad altri servizi o a un nuovo sito.</li>
     </ul>
-    <h3>Social</h3>
-    <ul>
-      <li><strong>Social Base</strong> (149 €/mese) e <strong>Social Plus</strong> (249 €/mese): ogni mese il numero di caroselli, reel e stories indicato nel piano, nei formati per Instagram e TikTok.</li>
-      <li><strong>Materiale:</strong> si lavora con foto e video reali dell’attività inviati dal Cliente, oppure con una mezza giornata di riprese su accordo. Se il materiale arriva in ritardo, la consegna slitta di conseguenza; i contenuti di un mese non usati non si accumulano oltre il mese successivo.</li>
-      <li><strong>Approvazione:</strong> i contenuti arrivano su WhatsApp da approvare, con un giro di modifiche incluso.</li>
-      <li><strong>Pubblicazione a cura del Cliente:</strong> consegniamo i contenuti pronti; la pubblicazione, la gestione dei profili, dei commenti, dei messaggi e delle eventuali inserzioni restano al Cliente. La musica dei reel va scelta dalle librerie delle piattaforme al momento della pubblicazione, secondo le loro regole.</li>
-      <li><strong>Durata:</strong> nessun vincolo. Si può disdire in qualsiasi momento; la disdetta vale dalla fine del mese già pagato, senza rimborso del mese in corso.</li>
-    </ul>
-    <h3>Montaggio e clipping video</h3>
-    <p>Su preventivo, in base a durata e lavorazione. I diritti su musica, riprese e marchi presenti nel materiale fornito restano a carico del Cliente.</p>
   </> },
   { id: 'video-slide', label: 'Video & Slide', body: <>
     <h3>Per tutti</h3>

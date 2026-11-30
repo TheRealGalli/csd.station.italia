@@ -6,7 +6,7 @@ const titles: Record<ServiceMode, string> = {
   automazioni: 'Consulenza AI, informatica e automazioni per PMI | CSD Station',
   nfc: 'Card, plate e stand NFC per recensioni Google | CSD Station',
   training: 'Training AI aziendale e formazione per PMI | CSD Station',
-  web: 'Siti web, montaggio video e contenuti social per attività locali | CSD Station',
+  web: 'Siti web per attività locali, da 19,80 € al mese | CSD Station',
   forecasting: 'Forecasting AI per PMI e previsioni in locale | CSD Station',
   lead: 'Riattivazione lead e contatti commerciali | CSD Station',
   archivio: 'Archivio AI in locale per studi professionali e PMI | CSD Station',
@@ -16,7 +16,7 @@ const descriptions = { automazioni: consultingIntro, nfc: nfcIntro, training: tr
 // i vecchi indirizzi legali (NFC, cookie) restano raggiungibili ma puntano alle due pagine uniche
 const legalNames = ['Privacy', 'Termini', 'Privacy', 'Termini', 'Privacy'];
 const legalCanonical = ['/privacy-policy/', '/terms-of-service/', '/privacy-policy/', '/terms-of-service/', '/privacy-policy/'];
-const legalDescriptions = ['Privacy di CSD Station: come trattiamo i dati per consulenza AI, Card NFC, training, Sito & Social, Video & Slide, riattivazione Lead, Archivio AI e Forecasting AI. Il sito non usa cookie.', 'Termini di CSD Station: condizioni generali e regole di consulenza AI, Card NFC, training, Sito & Social, Video & Slide, riattivazione Lead, Archivio AI e Forecasting AI, con sconto studenti.'];
+const legalDescriptions = ['Privacy di CSD Station: come trattiamo i dati per consulenza AI, Card NFC, training, Siti web, Video & Slide, riattivazione Lead, Archivio AI e Forecasting AI. Il sito non usa cookie.', 'Termini di CSD Station: condizioni generali e regole di consulenza AI, Card NFC, training, Siti web, Video & Slide, riattivazione Lead, Archivio AI e Forecasting AI, con sconto studenti.'];
 export const buildPaths = [...Object.values(servicePaths), ...legalPaths, '/privacy-policy-nfc/', '/terms-of-service-nfc/', ...Object.values(osPaths)];
 const osPages = {
   restaurant: { name: 'CS Restaurant OS · demo | CSD Station', description: 'Demo dimostrativa di CS Restaurant OS: sala, cucina, cassa e magazzino collegati in tempo reale, con un assistente AI e WhatsApp. Sistema non ancora rilasciato.' },
@@ -37,7 +37,7 @@ export function getPageMeta(pathname: string, search = '') {
   const legal = legalPaths.indexOf(canonicalPath);
   const found = service || legal >= 0;
   const name = service ? titles[mode] : found ? `${legalNames[legal]} | CSD Station` : 'Pagina non trovata | CSD Station';
-  const description = service ? descriptions[mode] : found ? legalDescriptions[legalNames[legal] === 'Privacy' ? 0 : 1] : 'La pagina richiesta non è disponibile. Scopri consulenza AI, training aziendali, prodotti NFC, siti e social di CSD Station.';
+  const description = service ? descriptions[mode] : found ? legalDescriptions[legalNames[legal] === 'Privacy' ? 0 : 1] : 'La pagina richiesta non è disponibile. Scopri consulenza AI, training aziendali, prodotti NFC e siti web di CSD Station.';
   const url = origin + (legal >= 0 ? legalCanonical[legal] : canonicalPath);
   const organization = {
     '@type': 'Organization', '@id': `${origin}/#organization`, name: 'CSD Station', url: `${origin}/`,
@@ -52,12 +52,12 @@ export function getPageMeta(pathname: string, search = '') {
   if (service) graph.push({
     '@type': 'Service', '@id': `${url}#service`, name: name.replace(' | CSD Station', ''), description, url,
     provider: { '@id': organization['@id'] }, areaServed: { '@type': 'Country', name: 'Italia' },
-    serviceType: mode === 'forecasting' ? ['Forecasting AI per PMI', 'Previsioni della domanda', 'Previsioni in locale'] : mode === 'archivio' ? ['Archivio AI', 'Ricerca documentale con AI in locale', 'Memoria aziendale'] : mode === 'lead' ? ['Riattivazione contatti commerciali', 'Recupero lead già interessati'] : mode === 'training' ? ['Training AI aziendale', 'Formazione AI per PMI'] : mode === 'media' ? ['Video motion', 'Slide interattive', 'Presentazioni web in React'] : mode === 'web' ? ['Siti web', 'Siti con motion graphic', 'Montaggio e clipping video', 'Caroselli e reel per i social'] : mode === 'nfc' ? ['Card NFC per recensioni Google', 'Plate adesive NFC', 'Stand NFC'] : ['Consulenza AI', 'Consulenza informatica', 'Automazioni aziendali', 'Consulenza hardware e NFC'],
+    serviceType: mode === 'forecasting' ? ['Forecasting AI per PMI', 'Previsioni della domanda', 'Previsioni in locale'] : mode === 'archivio' ? ['Archivio AI', 'Ricerca documentale con AI in locale', 'Memoria aziendale'] : mode === 'lead' ? ['Riattivazione contatti commerciali', 'Recupero lead già interessati'] : mode === 'training' ? ['Training AI aziendale', 'Formazione AI per PMI'] : mode === 'media' ? ['Video motion', 'Slide interattive', 'Presentazioni web in React'] : mode === 'web' ? ['Siti web', 'Siti con motion graphic', 'Dominio e hosting gestiti'] : mode === 'nfc' ? ['Card NFC per recensioni Google', 'Plate adesive NFC', 'Stand NFC'] : ['Consulenza AI', 'Consulenza informatica', 'Automazioni aziendali', 'Consulenza hardware e NFC'],
   });
   if (service && canonicalPath !== '/') graph.push({
     '@type': 'BreadcrumbList', itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'CSD Station', item: `${origin}/` },
-      { '@type': 'ListItem', position: 2, name: mode === 'forecasting' ? 'Forecasting AI' : mode === 'archivio' ? 'Archivio AI' : mode === 'lead' ? 'Lead' : mode === 'training' ? 'Training AI' : mode === 'web' ? 'Sito & Social' : mode === 'media' ? 'Video & Slide' : 'Card NFC', item: url },
+      { '@type': 'ListItem', position: 2, name: mode === 'forecasting' ? 'Forecasting AI' : mode === 'archivio' ? 'Archivio AI' : mode === 'lead' ? 'Lead' : mode === 'training' ? 'Training AI' : mode === 'web' ? 'Siti web' : mode === 'media' ? 'Video & Slide' : 'Card NFC', item: url },
     ],
   });
   return { name, description, url, found, demo: false, service, mode, markdown: service ? `${url}index.md` : null, graph: { '@context': 'https://schema.org', '@graph': graph } };
