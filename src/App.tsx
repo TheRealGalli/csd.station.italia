@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import OsDemo from "./components/station/OsDemo";
@@ -14,10 +14,11 @@ export const AppContent = () => (
       <Routes>
         <Route path="/" element={<Index />} />
         <Route path="/card-nfc/" element={<Index />} />
-        <Route path="/training-ai/" element={<Index />} />
         <Route path="/sito-social/" element={<Index />} />
         <Route path="/video-slide/" element={<Index />} />
-        <Route path="/lead/" element={<Index />} />
+        {/* Training e Lead sono in pausa (vedi pausedModes): i vecchi link portano alla home */}
+        <Route path="/training-ai/" element={<Navigate to="/" replace />} />
+        <Route path="/lead/" element={<Navigate to="/" replace />} />
         <Route path="/archivio-ai/" element={<Index />} />
         <Route path="/forecasting/" element={<Index />} />
         <Route path="/restaurant-os/" element={<OsDemo product="restaurant" />} />

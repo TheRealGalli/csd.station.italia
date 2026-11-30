@@ -17,7 +17,7 @@ const descriptions = { automazioni: consultingIntro, nfc: nfcIntro, training: tr
 const legalNames = ['Privacy', 'Termini', 'Privacy', 'Termini', 'Privacy'];
 const legalCanonical = ['/privacy-policy/', '/terms-of-service/', '/privacy-policy/', '/terms-of-service/', '/privacy-policy/'];
 const legalDescriptions = ['Privacy di CSD Station: come trattiamo i dati per consulenza AI, Card NFC, Siti web, Video & Slide, Archivio AI e Forecasting AI. Il sito non usa cookie.', 'Termini di CSD Station: condizioni generali e regole di consulenza AI, Card NFC, Siti web, Video & Slide, Archivio AI e Forecasting AI, con sconto studenti.'];
-export const buildPaths = [...Object.values(servicePaths), ...legalPaths, '/privacy-policy-nfc/', '/terms-of-service-nfc/', ...Object.values(osPaths)];
+export const buildPaths = [...Object.values(servicePaths).filter(path => !pausedPaths.includes(path)), ...legalPaths, '/privacy-policy-nfc/', '/terms-of-service-nfc/', ...Object.values(osPaths)];
 const osPages = {
   restaurant: { name: 'CS Restaurant OS · demo | CSD Station', description: 'Demo dimostrativa di CS Restaurant OS: sala, cucina, cassa e magazzino collegati in tempo reale, con un assistente AI e WhatsApp. Sistema non ancora rilasciato.' },
   notaro: { name: 'CS Notaro OS · demo | CSD Station', description: 'Demo dimostrativa di CS Notaro OS: posta, pratiche, documenti compilati dall’AI e scadenze dello studio notarile, collegati con WhatsApp. Sistema non ancora rilasciato.' },
