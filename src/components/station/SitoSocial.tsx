@@ -4,7 +4,7 @@ import { ArrowDown, ArrowUpRight, Camera, Check, Globe, MessageSquare, Monitor, 
 import { servicePaths } from '@/seo/routes';
 import { MotionVideo, SiteMock } from './SitoSocialMocks';
 import { CountUp, Reveal } from './motion';
-import { activities, includedAlways, MOTION_FEE, SITE_FEE, type System } from './siteCatalog';
+import { activities, includedAlways, MOTION_FEE, SITE_FEE } from './siteCatalog';
 import { webIntro } from '@/seo/content';
 import './sito-social.css';
 
@@ -27,16 +27,17 @@ const sites = [
 
 // Siti d'esempio: quattro landing vere che scorrono (public/siti-esempio/, fatte nel sistema Video & Slide),
 // da guardare in una cornice da computer o in un telefono. Si carica solo l'esempio scelto, quando la sezione è vicina.
+// bar: il colore della testata del sito, ripreso dalla barra di stato del telefono perché sembri una cosa sola; light: testata chiara, scritte scure
 const examples = [
-  { key: 'gioielleria', label: 'Gioielleria', address: 'la-tua-gioielleria.it', bg: '#070b13' },
-  { key: 'ristorante', label: 'Ristorante', address: 'il-tuo-locale.it', bg: '#201713' },
-  { key: 'immobiliare', label: 'Immobiliare', address: 'il-tuo-progetto.it', bg: '#dfd8cd' },
-  { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', bg: '#2db7f5' },
+  { key: 'gioielleria', label: 'Gioielleria', address: 'la-tua-gioielleria.it', bg: '#070b13', bar: '#05080e', light: false },
+  { key: 'ristorante', label: 'Ristorante', address: 'il-tuo-locale.it', bg: '#201713', bar: '#fff5ea', light: true },
+  { key: 'immobiliare', label: 'Immobiliare', address: 'il-tuo-progetto.it', bg: '#dfd8cd', bar: '#f3efe6', light: true },
+  { key: 'prodotto', label: 'Prodotto', address: 'il-tuo-prodotto.it', bg: '#2db7f5', bar: '#fff9e9', light: true },
 ] as const;
 const exampleSrc = (key: string) => `/siti-esempio/${key}/index.html`;
 
 function SiteExamples() {
-  const [i, setI] = useState(0), [phone, setPhone] = useState(false), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
+  const [i, setI] = useState(0), [phone, setPhone] = useState(true), [near, setNear] = useState(false), [visible, setVisible] = useState(false);
   const stage = useRef<HTMLDivElement>(null), frame = useRef<HTMLIFrameElement>(null);
   const example = examples[i], src = exampleSrc(example.key);
   useEffect(() => {
@@ -54,17 +55,17 @@ function SiteExamples() {
   // cambiando vista il sito viene ricaricato alla nuova larghezza: è il modo onesto di mostrare la versione telefono
   const site = near && <iframe key={example.key + (phone ? '-t' : '-c')} ref={frame} src={src} title={`Sito d’esempio: ${example.label}, vista da ${phone ? 'telefono' : 'computer'}`}/>;
   return <section className="web-examples wrap" id="esempi">
-    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Siti veri, da provare qui dentro: scorri, da computer o da telefono. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
+    <Reveal className="section-heading"><div><Eyebrow>02 / SITI D’ESEMPIO</Eyebrow><h2>Scorrili come<br/>farebbe un cliente.</h2></div><p>Siti veri, da provare qui dentro: scorri, da telefono o da computer. Sono esempi dimostrativi, non lavori per clienti.</p></Reveal>
     <div className="web-examples-bar">
       <div className="web-examples-tabs" role="group" aria-label="Sito d’esempio">{examples.map((e, k) => <button key={e.key} type="button" aria-pressed={k === i} onClick={() => setI(k)}>{e.label}</button>)}</div>
       <div className="web-examples-device" role="group" aria-label="Vista">
-        <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}><Monitor size={15} aria-hidden="true"/>Computer</button>
         <button type="button" aria-pressed={phone} onClick={() => setPhone(true)}><Smartphone size={15} aria-hidden="true"/>Telefono</button>
+        <button type="button" aria-pressed={!phone} onClick={() => setPhone(false)}><Monitor size={15} aria-hidden="true"/>Computer</button>
       </div>
     </div>
     <div className={`web-examples-stage ${phone ? 'is-phone' : ''}`} ref={stage}>
       {phone
-        ? <div className="web-phone"><div className="web-phone-screen"><div className="web-phone-status" aria-hidden="true"><span>9:41</span><i/></div><div className="web-phone-view" style={{ background: example.bg }}>{site}</div><div className="web-phone-home" aria-hidden="true"/></div></div>
+        ? <div className={`web-phone ${example.light ? 'is-light' : ''}`}><div className="web-phone-screen" style={{ background: example.bar }}><div className="web-phone-status" aria-hidden="true"><span>9:41</span><em/><i/></div><div className="web-phone-view" style={{ background: example.bg }}>{site}</div><div className="web-phone-home" aria-hidden="true"/></div></div>
         : <div className="web-browser"><div className="web-browser-bar"><span><i/><i/><i/></span><b>{example.address}</b></div><div className="web-browser-stage" style={{ background: example.bg }}>{site}</div></div>}
     </div>
     <p className="web-examples-open"><a href={src} target="_blank" rel="noreferrer">Apri {example.label.toLowerCase()} a schermo intero <ArrowUpRight size={13}/></a></p>
@@ -77,29 +78,18 @@ function SiteExamples() {
 const euro = (n: number) => n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-function SystemRow({ system, index, on, toggle }: { system: System; index: number; on: boolean; toggle: (key: string) => void }) {
-  return <li className={on ? 'on' : ''} style={{ '--i': index } as React.CSSProperties}>
-    <button type="button" aria-pressed={on} onClick={() => toggle(system.key)}>
-      <span className="ws-n">0{index + 1}</span>
-      <div className="ws-text"><b>{system.title}.</b><p>{system.line}</p>
-        <dl><div><dt>Non fai più</dt><dd>{system.noMore}</dd></div><div><dt>Resta a te</dt><dd>{system.yours}</dd></div></dl>
-        {system.note && <small className="ws-note">{system.note}</small>}
-      </div>
-      <em>da +{euro(system.price)}<i>al mese</i></em>
-      <span className="web-list-check"><Check size={14}/></span>
-    </button>
-  </li>;
-}
-
 function Systems() {
   const [activityKey, setActivityKey] = useState(activities[0].key);
   const activity = activities.find(a => a.key === activityKey) ?? activities[0];
   const [picked, setPicked] = useState<string[]>([]);
   const [motion, setMotion] = useState(false);
   const [query, setQuery] = useState('');
-  const choose = (key: string) => { setActivityKey(key); setPicked([]); };
+  // i cinque sistemi stanno su una riga: quello in primo piano mostra sotto tutto il suo testo
+  const [focus, setFocus] = useState(0);
+  const choose = (key: string) => { setActivityKey(key); setPicked([]); setFocus(0); };
   const toggle = (key: string) => setPicked(list => list.includes(key) ? list.filter(k => k !== key) : [...list, key]);
   const chosen = activity.systems.filter(s => picked.includes(s.key));
+  const shown = activity.systems[focus] ?? activity.systems[0], shownOn = picked.includes(shown.key);
   const monthly = SITE_FEE + (motion ? MOTION_FEE : 0) + chosen.reduce((sum, s) => sum + s.price, 0);
   const estimate = chosen.length > 0;
   const q = plain(query.trim());
@@ -120,16 +110,35 @@ function Systems() {
       <p className="wl-nomatch" aria-live="polite">{q && matches.length === 0 ? 'Nessuna attività con questo nome: scegli «Altra attività».' : ''}</p>
     </Reveal>
 
-    <div className="wl-body">
-      <div className="wl-choices">
+    {/* sito e contenuti compresi stanno sopra, su una riga: sotto restano solo i sistemi con lo scontrino accanto */}
+    <div className="wl-top">
+      <div>
         <div className="wl-step"><span>2</span><b>Il sito</b></div>
         <div className="wl-format" role="group" aria-label="Formato del sito">
           <button type="button" aria-pressed={!motion} onClick={() => setMotion(false)}><b>Sito standard</b><small>{euro(SITE_FEE)} al mese</small></button>
           <button type="button" aria-pressed={motion} onClick={() => setMotion(true)}><b>Sito motion graphic</b><small>{euro(SITE_FEE + MOTION_FEE)} al mese</small></button>
         </div>
+      </div>
         <div className="wl-included" key={'inc-' + activity.key}><span>GIÀ NEL SITO, SENZA SOVRAPPREZZO</span><ul>{[...activity.included, ...includedAlways].map(item => <li key={item}><Check size={12} aria-hidden="true"/>{item}</li>)}</ul></div>
+    </div>
+
+    <div className="wl-body">
+      <div className="wl-choices">
         <div className="wl-step"><span>3</span><b>I sistemi per: {activity.label.toLowerCase()}</b></div>
-        <ol className="ws-list wl-enter" key={activity.key}>{activity.systems.map((s, i) => <SystemRow key={s.key} system={s} index={i} on={picked.includes(s.key)} toggle={toggle}/>)}</ol>
+        <ol className="ws-line" key={activity.key}>{activity.systems.map((s, i) => {
+          const on = picked.includes(s.key);
+          return <li key={s.key} className={`${on ? 'on' : ''} ${focus === i ? 'cur' : ''}`} style={{ '--i': i } as React.CSSProperties}>
+            <button type="button" className="ws-chip" aria-pressed={focus === i} onClick={() => setFocus(i)}><span className="ws-n">0{i + 1}</span><b>{s.title}</b><em>da +{euro(s.price)}</em></button>
+            <button type="button" className="ws-add" aria-pressed={on} aria-label={on ? `Togli dal totale: ${s.title}` : `Aggiungi al totale: ${s.title}`} onClick={() => { setFocus(i); toggle(s.key); }}><Check size={13}/></button>
+          </li>;
+        })}</ol>
+        <div className="ws-detail" key={activity.key + '-' + shown.key} aria-live="polite">
+          <div className="ws-detail-text"><span className="ws-n">0{focus + 1} / 05</span><b>{shown.title}.</b><p>{shown.line}</p>{shown.note && <small className="ws-note">{shown.note}</small>}</div>
+          <dl><div><dt>Non fai più</dt><dd>{shown.noMore}</dd></div><div><dt>Resta a te</dt><dd>{shown.yours}</dd></div></dl>
+          <div className="ws-detail-foot"><em>da +{euro(shown.price)}<i>al mese</i></em>
+            <button type="button" className={`ws-toggle ${shownOn ? 'on' : ''}`} aria-pressed={shownOn} onClick={() => toggle(shown.key)}><Check size={15}/>{shownOn ? 'Nel totale' : 'Aggiungi al totale'}</button>
+          </div>
+        </div>
       </div>
 
       <aside className="wl-receipt" aria-label="Il tuo totale">
