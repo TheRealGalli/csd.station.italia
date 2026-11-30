@@ -26,3 +26,7 @@
 @media(max-width:1000px){.tv-body{grid-template-columns:1fr;gap:34px}}
 @media(max-width:640px){.tv-result>strong{font-size:60px}.station-site .tv-check{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.tv-tasks li{animation:none}}
+/* 18 attività: pulsanti più piccoli con icona; rimando ai sistemi della pagina Siti web */
+.station-site .tv-sectors button{display:inline-flex;align-items:center;gap:6px;font-size:11px;padding:6px 11px;min-height:32px}
+.station-site .tv-link{display:inline-flex;align-items:center;gap:6px;margin-top:22px;font-size:13px;color:#c5f476;border-bottom:1px solid #c5f47655;padding-bottom:2px;transition:border-color var(--t-fast)}
+.station-site .tv-link:hover{border-color:#c5f476}

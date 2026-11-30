@@ -89,6 +89,8 @@ const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\
 function Systems() {
   const [activityKey, setActivityKey] = useState(activities[0].key);
   const activity = activities.find(a => a.key === activityKey) ?? activities[0];
+  // chi arriva dalla home con ?attivita=… trova già la sua attività scelta (letto dopo il primo disegno: il server non conosce l'indirizzo)
+  useEffect(() => { const k = new URLSearchParams(location.search).get('attivita'); if (k && activities.some(a => a.key === k)) setActivityKey(k); }, []);
   const [picked, setPicked] = useState<string[]>([]);
   const [motion, setMotion] = useState(false);
   const [query, setQuery] = useState('');
@@ -133,18 +135,18 @@ function Systems() {
     <div className="wl-body">
       <div className="wl-choices">
         <div className="wl-step"><span>3</span><b>I sistemi per: {activity.label.toLowerCase()}</b></div>
-        <ol className="ws-line" key={activity.key}>{activity.systems.map((s, i) => {
+        <ol className="sys-line" key={activity.key}>{activity.systems.map((s, i) => {
           const on = picked.includes(s.key);
           return <li key={s.key} className={`${on ? 'on' : ''} ${focus === i ? 'cur' : ''}`} style={{ '--i': i } as React.CSSProperties}>
-            <button type="button" className="ws-chip" aria-pressed={focus === i} onClick={() => setFocus(i)}><span className="ws-n">0{i + 1}</span><b>{s.title}</b><em>da +{euro(s.price)}</em></button>
-            <button type="button" className="ws-add" aria-pressed={on} aria-label={on ? `Togli dal totale: ${s.title}` : `Aggiungi al totale: ${s.title}`} onClick={() => { setFocus(i); toggle(s.key); }}><Check size={13}/></button>
+            <button type="button" className="sys-chip" aria-pressed={focus === i} onClick={() => setFocus(i)}><span className="sys-n">0{i + 1}</span><b>{s.title}</b><em>da +{euro(s.price)}</em></button>
+            <button type="button" className="sys-add" aria-pressed={on} aria-label={on ? `Togli dal totale: ${s.title}` : `Aggiungi al totale: ${s.title}`} onClick={() => { setFocus(i); toggle(s.key); }}><Check size={13}/></button>
           </li>;
         })}</ol>
-        <div className="ws-detail" key={activity.key + '-' + shown.key} aria-live="polite">
-          <div className="ws-detail-text"><span className="ws-n">0{focus + 1} / 05</span><b>{shown.title}.</b><p>{shown.line}</p>{shown.note && <small className="ws-note">{shown.note}</small>}</div>
+        <div className="sys-detail" key={activity.key + '-' + shown.key} aria-live="polite">
+          <div className="sys-detail-text"><span className="sys-n">0{focus + 1} / 05</span><b>{shown.title}.</b><p>{shown.line}</p>{shown.note && <small className="sys-note">{shown.note}</small>}</div>
           <dl><div><dt>Non fai più</dt><dd>{shown.noMore}</dd></div><div><dt>Resta a te</dt><dd>{shown.yours}</dd></div></dl>
-          <div className="ws-detail-foot"><em>da +{euro(shown.price)}<i>al mese</i></em>
-            <button type="button" className={`ws-toggle ${shownOn ? 'on' : ''}`} aria-pressed={shownOn} onClick={() => toggle(shown.key)}><Check size={15}/>{shownOn ? 'Nel totale' : 'Aggiungi al totale'}</button>
+          <div className="sys-detail-foot"><em>da +{euro(shown.price)}<i>al mese</i></em>
+            <button type="button" className={`sys-toggle ${shownOn ? 'on' : ''}`} aria-pressed={shownOn} onClick={() => toggle(shown.key)}><Check size={15}/>{shownOn ? 'Nel totale' : 'Aggiungi al totale'}</button>
           </div>
         </div>
       </div>
