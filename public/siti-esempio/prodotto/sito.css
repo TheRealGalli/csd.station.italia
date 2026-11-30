@@ -3,7 +3,8 @@
 @font-face{font-family:PopSans;src:url('assets/BricolageGrotesque.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{--ink:#14160e;--crema:#fff9e9;--lime:#c7f33d;--ciano:#2db7f5;--magenta:#ef3c91;--giallo:#ffe14a;--acc:#c7f33d;--sec:#78a921;--inchiostro:#24300c;--testata:64px;--mono:ui-monospace,'SF Mono',Menlo,monospace}
 *,*:before,*:after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:var(--crema)}
+picture{display:contents}
 body{margin:0;background:var(--crema);color:var(--ink);font:450 17px/1.5 PopSans,'Helvetica Neue',Arial,sans-serif;overflow-x:hidden}
 img{max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -226,6 +227,7 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
 .piede-marchio{margin:0 0 6px;width:max-content;padding:8px 14px 6px 10px;background:var(--lime);border:2.5px solid var(--crema);border-radius:14px;box-shadow:4px 4px 0 #3a3f2e}
 .piede-marchio svg{display:block;width:118px;height:auto}
 .piede p{margin:0;font-size:15px;color:#c3c9b4}
+.piede-finto{color:var(--lime);font-weight:650}
 .piede-link{display:flex;gap:20px}
 .piede-link a{color:#e9eddc;font-weight:600}
 .piede-concept{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -254,7 +256,10 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  :root{--testata:58px}
  body{font-size:16px}
  .testata{padding:0 16px;gap:10px}
- .pop-marchio{height:28px}
+ .pop-marchio{height:30px}
+ /* «CSD» più grande da telefono (a 0,5 era alto 11 px): le trasformazioni CSS sostituiscono quelle scritte nell'SVG */
+ .pop-marchio .m-csd{transform:translate(0,45px) scale(.68)}
+ .pop-marchio .m-pop{transform:translate(250px,7px) scale(.94)}
  .concept{padding:3px 7px}
  .menu-tasto{display:inline-flex;align-items:center;margin-left:auto;min-height:42px;padding:6px 16px;border:2.5px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--crema);font-weight:650;font-size:16px}
  .menu{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;margin:0;background:var(--crema);border-bottom:3px solid var(--ink);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s,transform .2s,visibility 0s .2s}
@@ -268,15 +273,18 @@ details p{margin:0;padding:0 18px 18px;font-size:17px;color:#3d4332}
  h3{font-size:22px}
 
  /* hero da telefono: tutto nella prima schermata. Nuvola (370 px, 10 px dai bordi) col titolo, sotto a sinistra
-    il foglietto e i due pulsanti, a destra la lattina intera; il cartellino sta accanto alla lattina, mai sul nome */
- .hero{display:grid;grid-template-columns:minmax(0,1fr) 168px;grid-template-rows:auto auto 1fr;grid-template-areas:'nuvola nuvola' 'azioni lattina' '. lattina';column-gap:10px;align-content:start;min-height:max(600px,calc(100svh - var(--testata)));padding:6px 16px 0}
- .hero-nuvola{width:370px;max-width:none;margin:0 0 0 -6px;padding:0;will-change:auto;display:block}
- .hero-nuvola .occhiello{position:absolute;left:96px;top:106px;margin:0;font-size:12px;letter-spacing:.12em}
- .hero h1{position:absolute;left:94px;top:126px;font-size:31px;line-height:.98}
- .hero-testo{position:absolute;left:6px;top:calc(100% + 2px);width:calc(100vw - 32px - 178px);margin:0;padding:8px 10px;max-width:none;background:var(--crema);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:16px;line-height:1.35;color:var(--ink);z-index:2}
+    il foglietto e i due pulsanti, a destra la lattina intera; il cartellino sta accanto alla lattina, mai sul nome.
+    Elastica: le misure sono quelle disegnate a 390 px (--u = 1px a 390), in proporzione tra 340 e 430 px di larghezza.
+    La colonna della lattina è più stretta della lattina (140 contro 169): la lattina sporge a destra, dove ha margine
+    trasparente, e il foglietto guadagna larghezza per stare in tre righe. */
+ .hero{--u:calc(clamp(340px,100vw,430px) / 390);display:grid;grid-template-columns:minmax(0,1fr) calc(140 * var(--u));grid-template-rows:auto auto 1fr;grid-template-areas:'nuvola nuvola' 'azioni lattina' '. lattina';column-gap:10px;align-content:start;min-height:max(600px,calc(100svh - var(--testata)));padding:6px 16px 0}
+ .hero-nuvola{width:calc(370 * var(--u));max-width:none;margin:0 0 0 calc(-6 * var(--u));padding:0;will-change:auto;display:block}
+ .hero-nuvola .occhiello{position:absolute;left:calc(96 * var(--u));top:calc(106 * var(--u));margin:0;font-size:max(12px,calc(12 * var(--u)));letter-spacing:.12em}
+ .hero h1{position:absolute;left:calc(94 * var(--u));top:calc(126 * var(--u));font-size:calc(31 * var(--u));line-height:.98}
+ .hero-testo{position:absolute;left:calc(6 * var(--u));top:calc(100% + 2px);width:calc(100vw - 32px - 150 * var(--u) + 10px);margin:0;padding:8px 9px;max-width:none;background:var(--crema);border:2.5px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font-size:16px;line-height:1.35;color:var(--ink);z-index:2}
  .hero-azioni{grid-area:azioni;flex-direction:column;gap:12px;padding:var(--testo-h,124px) 0 0;width:100%}
  .hero-azioni .tasto{width:100%;padding:10px 12px}
- .hero-lattina{grid-area:lattina;justify-self:center;align-self:start;height:296px;margin-top:-6px}
+ .hero-lattina{grid-area:lattina;justify-self:start;align-self:start;height:calc(296 * var(--u));margin-top:calc(-6 * var(--u))}
  .cartellino{left:auto;right:calc(100% + 14px);bottom:0;font-size:12px}
  .s1{left:auto;right:16px;top:10px;width:40px}.s2{display:none}.s3{left:24px;top:auto;bottom:10px;width:30px}
  .f1{right:-44px;top:auto;bottom:-30px;width:120px}.f2{display:none}

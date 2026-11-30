@@ -30,6 +30,12 @@ const POSTI = {
 };
 const decodifica = new Map();
 const pronta = src => { if (!decodifica.has(src)) { const i = new Image(); i.src = src; decodifica.set(src, i.decode().catch(() => {})); } return decodifica.get(src); };
+// lattine in due misure: 400 px di larghezza per il telefono e per gli schermi a densità 1, 658 px per i computer a densità 2.
+// Stessa regola del <picture> dell'hero, così la lattina Original si scarica una volta sola.
+const PICCOLA = matchMedia('(max-width:760px),(max-resolution:1.49dppx)');
+const L = (g, piccola = PICCOLA.matches) => A(piccola ? g.img.replace('.webp', '-400.webp') : g.img);
+// un gusto è pronto quando lattina e frutta sono scaricate e decodificate: prima non si mostra mai
+const prepara = g => Promise.all([pronta(L(g)), ...g.frutta.filter(Boolean).map(n => pronta(FR(n)))]);
 
 // ---------- il sito che ospita: saluto e pausa ----------
 let attivo = true;
@@ -81,7 +87,7 @@ function mostra(i, dir) {
  $('#gustoTitolo').innerHTML = g.titolo.map(t => `<span>${t}</span>`).join('');
  $('#gustoCorpo').textContent = g.corpo;
  $('#gustoIngr').innerHTML = g.ingr.map(t => `<li>${t}</li>`).join('');
- img.src = A(g.img); img.alt = `Lattina CSD POP ${g.nome}`; $('#gustoPop').setAttribute('aria-label', `Fai POP con ${g.nome}`);
+ img.src = L(g); img.alt = `Lattina CSD POP ${g.nome}`; $('#gustoPop').setAttribute('aria-label', `Fai POP con ${g.nome}`);
  fruttaImg.forEach((im, k) => { const n = g.frutta[k]; im.style.display = n ? '' : 'none'; if (n) im.src = FR(n); });
  selNome.textContent = `${g.nome}${g.nome === g.gusto ? '' : ' · ' + g.gusto}`;
  [...selTasti.children].forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -106,11 +112,13 @@ function disegnaScia(g, dir) {
 }
 async function corri() {
  if (inCorsa || voluto === mostrato) return;
- const da = mostrato, a = voluto, dir = a > da ? 1 : -1;
- if (RIDOTTO || !palcoVisibile || !attivo) { mostra(a, 0); return; }
  inCorsa = true;
- const g = G[a];
- await Promise.all([pronta(A(g.img)), ...g.frutta.filter(Boolean).map(n => pronta(FR(n)))]);
+ const da = mostrato, a = voluto, dir = a > da ? 1 : -1, g = G[a];
+ vicini(a);
+ // finché il gusto nuovo non è pronto resta quello di prima, intero; se nel frattempo ne è stato chiesto un altro, si passa a quello
+ await prepara(g);
+ if (voluto !== a) { inCorsa = false; corri(); return; }
+ if (RIDOTTO || !palcoVisibile || !attivo) { mostra(a, 0); inCorsa = false; if (voluto !== mostrato) corri(); return; }
  const { W, BW } = disegnaScia(g, dir), veloce = Math.abs(voluto - da) > 1, durata = veloce ? 700 : 950;
  scia.style.visibility = 'visible';
  const inizio = dir > 0 ? W : -BW, fine = dir > 0 ? -BW : W;
@@ -147,7 +155,7 @@ function dentro(i, gesto) {
  const kj = Math.round(g.kcal * 4.184), riga = (n, a, b, c = '') => `<tr${c ? ` class="${c}"` : ''}><th scope="row"${c === 'rientro' ? ' class="rientro"' : ''}>${n}</th><td>${a}</td><td>${b}</td></tr>`;
  $('#schedaValori').innerHTML = riga('Energia', `${kj} kJ`, `${Math.round(kj * 3.3)} kJ`) + riga('<span class="vh">Energia</span>', `${g.kcal} kcal`, `${Math.round(g.kcal * 3.3)} kcal`, 'segue') + riga('Grassi', '0 g', '0 g') + riga('Carboidrati', f1(g.carb) + ' g', f1(g.carb * 3.3) + ' g') + riga('di cui zuccheri', f1(g.zuc) + ' g', f1(g.zuc * 3.3) + ' g', 'rientro') + riga('Proteine', '0 g', '0 g') + riga('Sale', '0,01 g', '0,03 g');
  $('#puntoSucco').textContent = g.succo + '%';
- dImg.src = A(g.img); dImg.alt = `Lattina CSD POP ${g.nome}`;
+ dImg.src = L(g); dImg.alt = `Lattina CSD POP ${g.nome}`;
  if (gesto && !RIDOTTO) { dImg.classList.remove('cambia'); void dImg.offsetWidth; dImg.classList.add('cambia'); }
 }
 
@@ -161,7 +169,7 @@ conto();
 
 // ---------- la fila della storia: sette lattine che si aprono a ventaglio scorrendo ----------
 const fila = $('#fila');
-const filaImg = G.map((g, k) => { const i = document.createElement('img'); i.src = A(g.img); i.alt = ''; i.loading = 'lazy'; i.width = 658; i.height = 1150; i.style.zIndex = 10 - Math.abs(k - 3); fila.append(i); return i; });
+const filaImg = G.map((g, k) => { const i = document.createElement('img'); i.src = L(g, true); i.alt = ''; i.loading = 'lazy'; i.width = 658; i.height = 1150; i.style.zIndex = 10 - Math.abs(k - 3); fila.append(i); return i; });
 
 // ---------- movimento legato allo scorrimento: un solo giro di calcolo per fotogramma ----------
 const heroL = $('#heroLattina'), heroN = $('#heroNuvola'), dL = $('#dentroLattina');
@@ -247,7 +255,36 @@ col*=edgeFade(frag,uResolution,uOffset)*uIntensity;col=clamp(col,0.,1.);outColor
 })();
 
 // ---------- avvio ----------
+// ---------- caricamento graduale: all'inizio solo Original; gli altri gusti quando si comincia a scorrere ----------
+// (il palco è subito sotto l'hero: aspettare che «si avvicini» vorrebbe dire scaricarli subito). Prima i vicini del gusto
+// chiesto, poi gli altri uno alla volta nei momenti liberi. Chi resta fermo sulla prima schermata scarica solo Arancia, dopo il carico.
+const libero = f => (window.requestIdleCallback ? requestIdleCallback(f, { timeout: 1500 }) : setTimeout(f, 300));
+function vicini(i) { [i + 1, i - 1, i + 2].forEach(k => { if (G[k]) prepara(G[k]); }); }
+let restoAvviato = false;
+function resto() {
+ if (restoAvviato) return; restoAvviato = true; vicini(mostrato);
+ let k = 0; const uno = () => { if (k >= G.length) return; prepara(G[k++]).then(() => libero(uno)); }; libero(uno);
+}
+let caricato = false;
+const primoScorrere = () => { if (caricato && scrollY > 30) { resto(); removeEventListener('scroll', primoScorrere); } };
+addEventListener('scroll', primoScorrere, { passive: true });
+// il ventaglio della storia: le sette lattine piccole partono quando si esce dal palco
+const ioFila = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { G.forEach(g => pronta(L(g, true))); ioFila.disconnect(); } }, { rootMargin: '0px 0px 100% 0px' });
+ioFila.observe($('#dentro'));
+PICCOLA.addEventListener?.('change', () => { const g = G[mostrato]; prepara(g).then(() => { img.src = L(g); dImg.src = L(G[dentroGusto]); }); });
+// hero da telefono: i pulsanti partono sotto il foglietto, qualunque sia la sua altezza
+// e il cartellino «Tocca la lattina» scende quanto serve per non toccare il secondo pulsante (sotto i 390 px il foglietto va su quattro righe)
+const heroTesto = $('.hero-testo'), hero = $('.hero'), heroAzioni = $('.hero-azioni'), cartellino = $('.hero .cartellino');
+const sottoTesto = () => {
+ hero.style.setProperty('--testo-h', TELEFONO() ? heroTesto.offsetHeight + 18 + 'px' : '');
+ if (scrollY > 4) return; // si misura con la lattina ferma al suo posto
+ cartellino.style.translate = '';
+ const giu = heroAzioni.getBoundingClientRect().bottom + 12 - cartellino.getBoundingClientRect().top;
+ if (TELEFONO() && giu > 0) cartellino.style.translate = `0 ${Math.ceil(giu)}px`;
+};
+sottoTesto(); addEventListener('resize', sottoTesto); document.fonts?.ready.then(sottoTesto);
+
 posaFrutta(); mostra(0, 0); dentro(0); scorri();
-const dopo = () => { if (luce.avvia) luce.avvia(); G.forEach(g => { pronta(A(g.img)); g.frutta.filter(Boolean).forEach(n => pronta(FR(n))); }); };
+const dopo = () => { if (luce.avvia) luce.avvia(); caricato = true; primoScorrere(); setTimeout(() => libero(() => prepara(G[1])), 2000); };
 if (document.readyState === 'complete') setTimeout(dopo, 200); else addEventListener('load', () => setTimeout(dopo, 200));
 })();
