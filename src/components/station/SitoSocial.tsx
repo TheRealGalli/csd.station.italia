@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, Camera, Check, ChevronDown, Globe, MessageSquare, Monitor, Nfc, Search, ShieldCheck, Smartphone, Users, Wallet, X } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Camera, Check, Globe, MessageSquare, Monitor, Nfc, Search, ShieldCheck, Smartphone, Users, Wallet, X } from 'lucide-react';
 import { servicePaths } from '@/seo/routes';
 import { MotionVideo, SiteMock } from './SitoSocialMocks';
 import { CountUp, Reveal } from './motion';
-import { activities, featureByKey, features, groups, includedAlways, MOTION_FEE, SITE_FEE, type Feature } from './siteCatalog';
+import { activities, includedAlways, MOTION_FEE, SITE_FEE, type System } from './siteCatalog';
 import { webIntro } from '@/seo/content';
 import './sito-social.css';
 
@@ -71,44 +71,43 @@ function SiteExamples() {
   </section>;
 }
 
-// La lista degli upgrade: si sceglie l'attività, si vede cosa è già compreso, si spuntano gli upgrade e lo scontrino si allunga.
-// Voci, prezzi e attività stanno in siteCatalog.ts: si correggono lì.
+// I sistemi: il sito è la porta d'ingresso, i sistemi sono la consulenza. Si sceglie l'attività, si vede cosa è già
+// compreso nel sito e i cinque sistemi studiati per quel mestiere, in ordine; lo scontrino a destra fa il totale.
+// Testi, prezzi e attività stanno in siteCatalog.ts, generato dagli studi dei settori.
 const euro = (n: number) => n.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
 const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
-function FeatureRow({ feature, on, toggle, index }: { feature: Feature; on: boolean; toggle: (key: string) => void; index?: number }) {
-  return <li style={index === undefined ? undefined : { '--i': index } as React.CSSProperties}>
-    <button type="button" aria-pressed={on} onClick={() => toggle(feature.key)}>
-      <span className="web-list-check"><Check size={14}/></span>
-      <div><b>{feature.name}</b><small>{feature.note}</small>
-        {(feature.group === 'ai' || feature.external || feature.customerData) && <span className="wl-tags">
-          {feature.group === 'ai' && <i>AI</i>}{feature.external && <i>SERVIZIO ESTERNO</i>}{feature.customerData && <i>TRATTA DATI DEI TUOI CLIENTI</i>}
-        </span>}
+function SystemRow({ system, index, on, toggle }: { system: System; index: number; on: boolean; toggle: (key: string) => void }) {
+  return <li className={on ? 'on' : ''} style={{ '--i': index } as React.CSSProperties}>
+    <button type="button" aria-pressed={on} onClick={() => toggle(system.key)}>
+      <span className="ws-n">0{index + 1}</span>
+      <div className="ws-text"><b>{system.title}.</b><p>{system.line}</p>
+        <dl><div><dt>Non fai più</dt><dd>{system.noMore}</dd></div><div><dt>Resta a te</dt><dd>{system.yours}</dd></div></dl>
+        {system.note && <small className="ws-note">{system.note}</small>}
       </div>
-      <em>da +{euro(feature.price)}<i>al mese</i></em>
+      <em>da +{euro(system.price)}<i>al mese</i></em>
+      <span className="web-list-check"><Check size={14}/></span>
     </button>
   </li>;
 }
 
-function ShoppingList() {
+function Systems() {
   const [activityKey, setActivityKey] = useState(activities[0].key);
   const activity = activities.find(a => a.key === activityKey) ?? activities[0];
   const [picked, setPicked] = useState<string[]>([]);
   const [motion, setMotion] = useState(false);
   const [query, setQuery] = useState('');
-  const [all, setAll] = useState(false);
   const choose = (key: string) => { setActivityKey(key); setPicked([]); };
   const toggle = (key: string) => setPicked(list => list.includes(key) ? list.filter(k => k !== key) : [...list, key]);
-  const chosen = picked.map(k => featureByKey[k]).filter(Boolean);
-  const monthly = SITE_FEE + (motion ? MOTION_FEE : 0) + chosen.reduce((sum, f) => sum + f.price, 0);
+  const chosen = activity.systems.filter(s => picked.includes(s.key));
+  const monthly = SITE_FEE + (motion ? MOTION_FEE : 0) + chosen.reduce((sum, s) => sum + s.price, 0);
   const estimate = chosen.length > 0;
-  const others = groups.map(g => ({ ...g, items: features.filter(f => f.group === g.key && !activity.recommended.includes(f.key) && !activity.exclude?.includes(f.key)) })).filter(g => g.items.length);
   const q = plain(query.trim());
   const matches = activities.filter(a => !q || plain(a.label).includes(q));
   const format = motion ? 'Sito motion graphic' : 'Sito standard';
-  const message = `Ciao Carlo! Ho un’attività (${activity.label.toLowerCase()}) e dalla lista degli upgrade ho scelto: ${format}${chosen.map(f => ', ' + f.name).join('')}. Totale indicato: ${estimate ? 'da ' : ''}${euro(monthly)} al mese. Possiamo parlarne?`;
+  const message = `Ciao Carlo! Ho un’attività (${activity.label.toLowerCase()}) e ho scelto: ${format}${chosen.map(s => ', ' + s.title).join('')}. Totale indicato: ${estimate ? 'da ' : ''}${euro(monthly)} al mese. Possiamo parlarne?`;
   return <section className="web-list" id="lista"><div className="wrap">
-    <Reveal className="section-heading"><div><Eyebrow>03 / LA LISTA DEGLI UPGRADE</Eyebrow><h2>Il sito è già completo.<br/><span>Aggiungi solo gli upgrade.</span></h2></div><p>Pagine, testi, gallerie e listini sono compresi nel canone. Gli upgrade sono le funzioni che lavorano dietro il sito: richieste, prenotazioni, AI.</p></Reveal>
+    <Reveal className="section-heading"><div><Eyebrow>03 / I SISTEMI</Eyebrow><h2>Il sito è l’inizio.<br/><span>Il resto lavora per te.</span></h2></div><p>Cinque sistemi studiati per ogni mestiere, da aggiungere uno alla volta. Paghi al mese, solo finché ti servono.</p></Reveal>
 
     <Reveal className="wl-pick">
       <div className="wl-step"><span>1</span><b>Che attività hai?</b>
@@ -118,7 +117,7 @@ function ShoppingList() {
         const dim = !!q && !matches.includes(a) && !(matches.length === 0 && a.key === 'altro');
         return <button key={a.key} type="button" aria-pressed={activity.key === a.key} className={dim ? 'dim' : ''} onClick={() => choose(a.key)}><a.icon size={16} aria-hidden="true"/>{a.label}</button>;
       })}</div>
-      <p className="wl-nomatch" aria-live="polite">{q && matches.length === 0 ? 'Nessuna attività con questo nome: scegli «Altra attività», le funzioni sono le stesse.' : ''}</p>
+      <p className="wl-nomatch" aria-live="polite">{q && matches.length === 0 ? 'Nessuna attività con questo nome: scegli «Altra attività».' : ''}</p>
     </Reveal>
 
     <div className="wl-body">
@@ -126,34 +125,29 @@ function ShoppingList() {
         <div className="wl-step"><span>2</span><b>Il sito</b></div>
         <div className="wl-format" role="group" aria-label="Formato del sito">
           <button type="button" aria-pressed={!motion} onClick={() => setMotion(false)}><b>Sito standard</b><small>{euro(SITE_FEE)} al mese</small></button>
-          <button type="button" aria-pressed={motion} onClick={() => setMotion(true)}><b>Sito motion graphic</b><small>+{euro(MOTION_FEE)} · {euro(SITE_FEE + MOTION_FEE)} al mese</small></button>
+          <button type="button" aria-pressed={motion} onClick={() => setMotion(true)}><b>Sito motion graphic</b><small>{euro(SITE_FEE + MOTION_FEE)} al mese</small></button>
         </div>
         <div className="wl-included" key={'inc-' + activity.key}><span>GIÀ NEL SITO, SENZA SOVRAPPREZZO</span><ul>{[...activity.included, ...includedAlways].map(item => <li key={item}><Check size={12} aria-hidden="true"/>{item}</li>)}</ul></div>
-        <div className="wl-step"><span>3</span><b>Upgrade consigliati per: {activity.label.toLowerCase()}</b></div>
-        <ul className="web-list-items wl-enter" key={activity.key}>{activity.recommended.map((k, i) => <FeatureRow key={k} feature={featureByKey[k]} on={picked.includes(k)} toggle={toggle} index={i}/>)}</ul>
-        <p className="wl-activity-note">{activity.note ?? ''}</p>
-        <button type="button" className="wl-all" aria-expanded={all} aria-controls="wl-all" onClick={() => setAll(v => !v)}>Tutti gli upgrade <small>{others.reduce((n, g) => n + g.items.length, 0)} in più</small><ChevronDown size={16} aria-hidden="true"/></button>
-        <div id="wl-all" className="wl-groups" hidden={!all}>{others.map(g => <div key={g.key}><h3>{g.label}</h3><ul className="web-list-items">{g.items.map(f => <FeatureRow key={f.key} feature={f} on={picked.includes(f.key)} toggle={toggle}/>)}</ul></div>)}</div>
+        <div className="wl-step"><span>3</span><b>I sistemi per: {activity.label.toLowerCase()}</b></div>
+        <ol className="ws-list wl-enter" key={activity.key}>{activity.systems.map((s, i) => <SystemRow key={s.key} system={s} index={i} on={picked.includes(s.key)} toggle={toggle}/>)}</ol>
       </div>
 
       <aside className="wl-receipt" aria-label="Il tuo totale">
         <div className="wl-paper">
-          <div className="wl-paper-head"><span>LA TUA LISTA</span><b>{activity.label}</b></div>
+          <div className="wl-paper-head"><span>IL TUO TOTALE</span><b>{activity.label}</b></div>
           <ul className="wl-lines" aria-live="polite">
-            <li><span>Sito standard<small>pagine e contenuti compresi · dominio, hosting · senza cookie</small></span><em>{euro(SITE_FEE)}</em></li>
-            {motion && <li key="motion" className="wl-line-in"><span>Animazioni motion</span><em>+{euro(MOTION_FEE)}</em><button type="button" aria-label="Togli Animazioni motion" onClick={() => setMotion(false)}><X size={12}/></button></li>}
-            {chosen.map(f => <li key={f.key} className="wl-line-in"><span>{f.name}</span><em>da +{euro(f.price)}</em><button type="button" aria-label={`Togli ${f.name}`} onClick={() => toggle(f.key)}><X size={12}/></button></li>)}
-            {!motion && chosen.length === 0 && <li className="wl-empty">Solo il sito, già completo. Gli upgrade li aggiungi quando servono.</li>}
+            <li><span>{format}<small>pagine e contenuti compresi · dominio compreso</small></span><em>{euro(SITE_FEE + (motion ? MOTION_FEE : 0))}</em></li>
+            {chosen.map(s => <li key={s.key} className="wl-line-in"><span>{s.title}</span><em>da +{euro(s.price)}</em><button type="button" aria-label={`Togli ${s.title}`} onClick={() => toggle(s.key)}><X size={12}/></button></li>)}
+            {chosen.length === 0 && <li className="wl-empty">Solo il sito, già completo. I sistemi li aggiungi quando servono.</li>}
           </ul>
           <div className="wl-total"><span>TOTALE AL MESE</span><strong>{estimate ? <small>da </small> : null}<CountUp value={monthly} decimals={2} duration={600} suffix=" €"/></strong></div>
-          <p className="wl-free">Nessun costo iniziale · Il dominio resta tuo</p>
+          <p className="wl-free">Nessun costo iniziale · Smetti quando vuoi</p>
         </div>
         <p className="web-list-note">
-          {chosen.some(f => f.external) ? 'Le voci con servizio esterno: l’abbonamento del servizio lo paghi direttamente al fornitore e i dati restano nel tuo account. ' : ''}
-          {chosen.some(f => f.customerData) ? 'Le voci che trattano dati dei tuoi clienti raccolgono nomi e recapiti: ne parliamo prima di attivarle. ' : ''}
-          I prezzi «da» si confermano nel preventivo.
+          {chosen.some(s => s.customerData) ? 'Alcuni sistemi lavorano con i dati dei tuoi clienti: prima di attivarli vediamo insieme quali e come. ' : ''}
+          I prezzi «da» si confermano dopo aver visto come lavori.
         </p>
-        <a className="station-button" href={whatsapp(message)} target="_blank" rel="noreferrer">Mandami questa lista <ArrowUpRight size={17}/></a>
+        <a className="station-button" href={whatsapp(message)} target="_blank" rel="noreferrer">Mandami questa scelta <ArrowUpRight size={17}/></a>
       </aside>
     </div>
   </div></section>;
@@ -189,12 +183,12 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
           <a className="station-button" href={whatsapp(`Ciao Carlo! Mi interessa il formato ${s.name} (${s.price} al mese) per il sito della mia attività.`)} target="_blank" rel="noreferrer">Parliamone <ArrowUpRight size={17}/></a>
         </div>
       </article>)}</Reveal>
-      <p className="catalog-note">Il canone comprende dominio intestato alla tua attività, hosting e controllo che il sito sia online. Pagine e contenuti sono compresi; prenotazioni, richieste e AI si aggiungono dalla <a href="#lista">lista degli upgrade</a>.</p>
+      <p className="catalog-note">Il canone comprende dominio intestato alla tua attività, hosting e controllo che il sito sia online. Pagine e contenuti sono compresi. Poi ci sono <a href="#lista">i sistemi</a>: quello che lavora dietro il sito, mestiere per mestiere.</p>
     </div></section>
 
     <SiteExamples/>
 
-    <ShoppingList/>
+    <Systems/>
 
     <section className="nfc-included wrap" id="regole">
       <Reveal className="section-heading"><div><Eyebrow>COME LAVORO</Eyebrow><h2>Poche regole chiare.<br/>Da entrambe le parti.</h2></div><p>Preferisco dirti prima cosa è compreso e cosa no, che prometterti risultati che non dipendono solo da me.</p></Reveal>
@@ -211,7 +205,7 @@ export default function SitoSocial({ children }: { children?: React.ReactNode })
   </>;
 }
 
-// Da telefono: due blocchi leggeri, uno per formato. Niente lista degli upgrade.
+// Da telefono: due blocchi leggeri, uno per formato. I sistemi si vedono da computer.
 export function SitoSocialMobile() {
   const blocks = [
     { n: '01', eyebrow: 'SITO STANDARD', title: <>La tua vetrina.<br/><em>Veloce e chiara.</em></>, price: '49,80 €', unit: 'al mese, senza costi iniziali', mock: <SiteMock/>,

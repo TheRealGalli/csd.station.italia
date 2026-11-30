@@ -1,117 +1,171 @@
 import type { LucideIcon } from 'lucide-react';
-import { Briefcase, BedDouble, Car, Dumbbell, Gem, GraduationCap, Hammer, House, PartyPopper, PawPrint, PencilRuler, PenTool, Scissors, ShoppingBag, Stethoscope, Store, UtensilsCrossed, Wine } from 'lucide-react';
+import { BedDouble, Briefcase, Car, Dumbbell, Gem, GraduationCap, Hammer, House, PartyPopper, PawPrint, PenTool, PencilRuler, Scissors, ShoppingBag, Stethoscope, Store, UtensilsCrossed, Wine } from 'lucide-react';
 
-// Catalogo della lista degli upgrade dei siti: funzioni, prezzi e attività in un punto solo.
-// Regola di Carlo (30/11/2026): tutto ciò che è statico è COMPRESO nel sito e non ha prezzo (pagine, testi, gallerie,
-// listini, menu, lingue tradotte alla pubblicazione, link verso servizi che il cliente usa già).
-// Gli UPGRADE sono solo le funzioni che lavorano dietro il sito: hanno bisogno di un server o dell'AI.
-// PREZZI PROPOSTI: CARLO LI RILEGGE UNO PER UNO. Sono «da», al mese, in aggiunta al canone. Criterio:
-//   9,80  una funzione che riceve e inoltra (modulo → email), senza dati da tenere;  4,80 un'aggiunta a un'altra funzione;
-//   14,80 una funzione con più passaggi o file (conferme, allegati, iscrizioni);
-//   19,80 una funzione che tiene dati e stato nel tempo (prenotazioni, catalogo, liste, stato riparazioni);
-//   29,80 archivi grandi gestiti dal cliente (annunci);
-//   AI: costo vivo dei modelli più il controllo: 9,80 le funzioni usate ogni tanto, 14,80–19,80 quelle a ogni richiesta,
-//   39,80 l'assistente che parla con i visitatori.
-// Fissi, decisi da Carlo: Sito standard 49,80; Sito motion graphic 89,80 (+40).
-// Fuori dal catalogo per scelta: e-commerce con magazzino, dati sanitari, pagamenti custoditi, chatbot che prende impegni,
-// ritiro oro, social. Nei testi solo cosa fa la funzione: nessuna affermazione legale.
+// FILE GENERATO da scripts/sistemi-dal-studio.py a partire dagli studi dei settori (docs/sistemi/, privati).
+// Non correggerlo a mano: si corregge lo studio e si rilancia lo script.
+// Modello deciso con Carlo il 30/11/2026: il sito è la porta d'ingresso, i sistemi sono la consulenza.
+// Cinque sistemi per attività, in ordine; ognuno dice cosa succede, cosa non fai più, cosa resta a te, quanto costa.
+// Nei testi mai tecnologia e mai promesse di risultati. PREZZI PROPOSTI: Carlo li rilegge.
 
 export const SITE_FEE = 49.8;
 export const MOTION_FEE = 40;
 
-export const groups = [
-  { key: 'richieste', label: 'Richieste e prenotazioni' },
-  { key: 'contenuti', label: 'Contenuti che aggiorni tu' },
-  { key: 'clienti', label: 'Per i tuoi clienti' },
-  { key: 'ai', label: 'Con l’AI' },
-] as const;
-export type GroupKey = typeof groups[number]['key'];
-
-export type Feature = {
-  key: string;
-  name: string;
-  /** una riga: a cosa serve */
-  note: string;
-  group: GroupKey;
-  /** prezzo «da», al mese */
-  price: number;
-  /** passa da un servizio esterno: il suo abbonamento lo paga il cliente al fornitore, i dati restano nel suo account */
-  external?: boolean;
-  /** tratta dati dei clienti dell'attività (nomi, recapiti, richieste): nella lista ha la sua etichetta */
-  customerData?: boolean;
-};
-
-export const features: Feature[] = [
-  // Richieste e prenotazioni: dal sito alla tua email
-  { key: 'form', name: 'Richieste nella tua email', note: 'Il modulo del sito ti arriva per email, ordinato e senza spam.', group: 'richieste', price: 9.8, customerData: true },
-  { key: 'appointment', name: 'Richiesta di prenotazione', note: 'Giorno e fascia preferiti: confermi tu con un clic e al cliente arriva la conferma.', group: 'richieste', price: 14.8, customerData: true },
-  { key: 'booking', name: 'Prenotazioni con orari liberi', note: 'Il cliente vede gli orari liberi del tuo Google Calendar e prenota da solo.', group: 'richieste', price: 19.8, external: true, customerData: true },
-  { key: 'reminders', name: 'Promemoria prima dell’appuntamento', note: 'Un’email al cliente il giorno prima. Si aggiunge a prenotazioni e richieste.', group: 'richieste', price: 4.8, customerData: true },
-  { key: 'quote-photo', name: 'Preventivo guidato con foto', note: 'Tipo di lavoro, misure e foto passo per passo: rispondi già sapendo di cosa si parla.', group: 'richieste', price: 14.8, customerData: true },
-  { key: 'doc-upload', name: 'Richiesta con documenti allegati', note: 'Chi scrive allega i documenti alla richiesta, invece di mandarli in giro per email.', group: 'richieste', price: 14.8, customerData: true },
-
-  // Contenuti che aggiorni tu, senza chiamare nessuno
-  { key: 'self-update', name: 'Aggiorni tu menu, listino e orari', note: 'Cambi un foglio Google e il sito si aggiorna da solo: prezzi, piatti, ferie.', group: 'contenuti', price: 9.8 },
-  { key: 'catalog', name: 'Catalogo con filtri e ricerca', note: 'Tanti prodotti o pezzi, ordinati per tipo, materiale e prezzo, aggiornati da te.', group: 'contenuti', price: 19.8 },
-  { key: 'listings', name: 'Annunci gestiti da te', note: 'Immobili o auto con scheda, foto e stato: disponibile, in trattativa, venduto.', group: 'contenuti', price: 29.8 },
-  { key: 'events', name: 'Eventi e corsi con iscrizione', note: 'Date, posti rimasti e iscrizione dal sito: l’elenco degli iscritti arriva a te.', group: 'contenuti', price: 14.8, customerData: true },
-  { key: 'stats', name: 'Numeri del sito, ogni mese', note: 'Visite e richieste del mese in un’email, contate senza cookie.', group: 'contenuti', price: 4.8 },
-
-  // Per i tuoi clienti
-  { key: 'repair-status', name: 'Stato della riparazione', note: 'Con il codice della busta il cliente vede «ricevuto, in lavorazione, pronto».', group: 'clienti', price: 19.8, customerData: true },
-  { key: 'reserve', name: 'Riservalo e vienilo a vedere', note: 'Il cliente blocca un pezzo per un giorno o due, senza pagare online.', group: 'clienti', price: 9.8, customerData: true },
-  { key: 'wedding-list', name: 'Lista nozze e lista regali', note: 'Gli sposi scelgono, gli invitati vedono cosa resta: niente doppioni.', group: 'clienti', price: 19.8, customerData: true },
-  { key: 'gift-card', name: 'Buoni regalo', note: 'Si comprano dal sito con il tuo conto Stripe: i soldi arrivano direttamente a te.', group: 'clienti', price: 14.8, external: true, customerData: true },
-  { key: 'takeaway', name: 'Ordina e ritira', note: 'L’ordine arriva a te per email, il cliente paga al ritiro.', group: 'clienti', price: 19.8, customerData: true },
-  { key: 'alerts', name: 'Avviso sui nuovi arrivi', note: 'Chi si iscrive riceve un’email quando entra un immobile, un’auto o un pezzo adatto.', group: 'clienti', price: 9.8, customerData: true },
-
-  // Con l'AI (Google Cloud e Claude): prepara e informa, non decide e non prende impegni
-  { key: 'ai-assistant', name: 'Assistente AI sul sito', note: 'Risponde usando solo i contenuti del tuo sito, dice di essere un’AI, non prende impegni e passa a te. Ha le sue condizioni d’uso e la sua informativa.', group: 'ai', price: 39.8, customerData: true },
-  { key: 'ai-replies', name: 'Richieste lette dall’AI', note: 'Nella tua email trovi il riassunto della richiesta e una bozza di risposta: la leggi e la mandi tu.', group: 'ai', price: 14.8, customerData: true },
-  { key: 'ai-search', name: 'Ricerca a parole nel catalogo', note: '«Anello in oro rosa per un regalo»: i risultati vengono dal tuo catalogo.', group: 'ai', price: 19.8 },
-  { key: 'menu-photo', name: 'Aggiorni il menu con una foto', note: 'Fotografi la lavagna o il listino: l’AI prepara la bozza, tu la approvi.', group: 'ai', price: 9.8 },
-  { key: 'ai-texts', name: 'Schede scritte dalle tue foto', note: 'L’AI prepara le descrizioni dei prodotti, tu le rileggi prima che vadano online.', group: 'ai', price: 9.8 },
-  { key: 'ai-translate', name: 'Traduzioni sempre aggiornate', note: 'Quando cambi un testo o un piatto, le altre lingue si aggiornano da sole.', group: 'ai', price: 9.8 },
-];
-
-export const featureByKey = Object.fromEntries(features.map(f => [f.key, f])) as Record<string, Feature>;
-
 /** Compreso in ogni sito, senza sovrapprezzo. */
-export const includedAlways = ['Dominio e hosting', 'Orari, mappa, telefono e WhatsApp', 'Senza cookie, senza banner'];
+export const includedAlways = ['Dominio compreso', 'Orari, mappa e contatti'];
+
+export type System = {
+  key: string;
+  /** cosa succede, in poche parole */
+  title: string;
+  /** una riga che lo spiega */
+  line: string;
+  /** il lavoro che sparisce */
+  noMore: string;
+  /** la decisione che resta al titolare */
+  yours: string;
+  /** prezzo «da», al mese, oltre al sito */
+  price: number;
+  /** tratta dati dei clienti dell'attività */
+  customerData: boolean;
+  /** avviso breve per chi legge, se serve */
+  note: string;
+};
 
 export type Activity = {
   key: string;
   label: string;
   icon: LucideIcon;
-  /** pagine e sezioni comprese nel sito per questa attività: sono contenuti statici, non hanno prezzo */
+  /** pagine e contenuti compresi nel sito per questa attività */
   included: string[];
-  /** gli upgrade consigliati, in ordine: sempre cinque, così la lista ha la stessa altezza per ogni attività */
-  recommended: string[];
-  /** avviso che vale per tutta l'attività */
-  note?: string;
-  /** upgrade che per questa attività non si propongono nemmeno in "Tutti gli upgrade" */
-  exclude?: string[];
+  /** i cinque sistemi, in ordine: il primo si aggancia al sito da solo */
+  systems: System[];
 };
 
 export const activities: Activity[] = [
-  { key: 'gioielleria', label: 'Gioielleria', icon: Gem, included: ['Collezioni e vetrina', 'Orologeria e assistenza', 'Certificati e garanzie', 'Anteprima dell’incisione', 'Chi siamo'], recommended: ['appointment', 'catalog', 'repair-status', 'reserve', 'wedding-list'] },
-  { key: 'ristorante', label: 'Ristorante o bar', icon: UtensilsCrossed, included: ['Menu con allergeni', 'Sito in altre lingue', 'Pulsante verso la piattaforma che usi già', 'Eventi e serate', 'Come arrivare'], recommended: ['self-update', 'appointment', 'menu-photo', 'takeaway', 'ai-translate'] },
-  { key: 'negozio', label: 'Negozio o boutique', icon: ShoppingBag, included: ['Vetrina dei prodotti', 'Marchi trattati', 'Promozioni del momento', 'Chi siamo', 'Come arrivare'], recommended: ['catalog', 'reserve', 'gift-card', 'ai-search', 'alerts'] },
-  { key: 'bellezza', label: 'Parrucchiere o estetica', icon: Scissors, included: ['Listino servizi', 'Galleria lavori', 'Lo staff', 'Domande frequenti', 'Come arrivare'], recommended: ['booking', 'reminders', 'gift-card', 'self-update', 'form'] },
-  { key: 'medico', label: 'Studio dentistico o medico', icon: Stethoscope, included: ['Una pagina per ogni prestazione', 'Lo staff', 'Come arrivare', 'Domande frequenti', 'Sito in altre lingue'], recommended: ['appointment', 'booking', 'form', 'self-update', 'stats'], note: 'Nei moduli non si chiedono sintomi né dati sanitari: solo nome, recapito e fascia oraria.',
-    // niente AI su domande cliniche, niente documenti o richiami
-    exclude: ['ai-assistant', 'ai-replies', 'reminders', 'doc-upload', 'quote-photo'] },
-  { key: 'professionale', label: 'Studio professionale', icon: Briefcase, included: ['Aree di attività', 'Lo studio e i professionisti', 'Modulistica da scaricare', 'News', 'Link di pagamento del tuo fornitore'], recommended: ['appointment', 'doc-upload', 'form', 'ai-replies', 'stats'] },
-  { key: 'ricettiva', label: 'B&B o hotel', icon: BedDouble, included: ['Camere e servizi', 'Pulsante verso il tuo motore di prenotazione', 'Sito in altre lingue', 'Video della struttura', 'Come arrivare'], recommended: ['form', 'ai-assistant', 'ai-translate', 'self-update', 'stats'] },
-  { key: 'immobiliare', label: 'Agenzia immobiliare', icon: House, included: ['Immobili in evidenza', 'Zone servite', 'L’agenzia e lo staff', 'Domande frequenti', 'Sito in altre lingue'], recommended: ['listings', 'alerts', 'ai-search', 'appointment', 'form'] },
-  { key: 'architetto', label: 'Architetto o interior', icon: PencilRuler, included: ['Progetti con scheda', 'Servizi', 'Lo studio', 'News', 'Sito in altre lingue'], recommended: ['quote-photo', 'appointment', 'form', 'ai-replies', 'stats'] },
-  { key: 'eventi', label: 'Eventi e wedding', icon: PartyPopper, included: ['Galleria degli eventi', 'Servizi', 'Chi siamo', 'Domande frequenti', 'Link di pagamento per gli acconti'], recommended: ['quote-photo', 'appointment', 'form', 'ai-replies', 'events'] },
-  { key: 'officina', label: 'Officina o concessionaria', icon: Car, included: ['Listino servizi', 'Marchi trattati', 'Chi siamo', 'Come arrivare', 'Domande frequenti'], recommended: ['appointment', 'repair-status', 'listings', 'reminders', 'quote-photo'] },
-  { key: 'palestra', label: 'Palestra o sport', icon: Dumbbell, included: ['Corsi e orari', 'Listino abbonamenti', 'Gli istruttori', 'Galleria', 'Link di pagamento del tuo fornitore'], recommended: ['events', 'booking', 'self-update', 'gift-card', 'form'] },
-  { key: 'pet', label: 'Veterinario o pet', icon: PawPrint, included: ['Servizi', 'Listino', 'Lo staff', 'Domande frequenti', 'Come arrivare'], recommended: ['appointment', 'reminders', 'takeaway', 'self-update', 'form'] },
-  { key: 'artigiano', label: 'Artigiano su misura', icon: Hammer, included: ['Galleria lavori', 'Lavorazioni', 'Stima indicativa del prezzo', 'Chi siamo', 'Come arrivare'], recommended: ['quote-photo', 'repair-status', 'appointment', 'catalog', 'ai-texts'] },
-  { key: 'tatuatore', label: 'Tatuatore', icon: PenTool, included: ['Galleria lavori', 'Gli artisti', 'Istruzioni per i clienti', 'Link di pagamento per gli acconti', 'Domande frequenti'], recommended: ['quote-photo', 'appointment', 'reminders', 'gift-card', 'form'] },
-  { key: 'cantina', label: 'Cantina o frantoio', icon: Wine, included: ['I prodotti', 'La storia', 'Sito in altre lingue', 'Calendario degli eventi', 'Come arrivare'], recommended: ['events', 'takeaway', 'gift-card', 'catalog', 'ai-translate'] },
-  { key: 'scuola', label: 'Autoscuola o lingue', icon: GraduationCap, included: ['Corsi e prezzi', 'Sedi e orari', 'Modulistica da scaricare', 'Domande frequenti', 'Sito in altre lingue'], recommended: ['events', 'booking', 'ai-assistant', 'form', 'self-update'] },
-  { key: 'altro', label: 'Altra attività', icon: Store, included: ['Le pagine e le sezioni che servono', 'Galleria', 'Domande frequenti', 'Come arrivare', 'Sito in altre lingue'], recommended: ['form', 'appointment', 'self-update', 'ai-assistant', 'stats'] },
+  { key: "gioielleria", label: "Gioielleria", icon: Gem, included: ["Collezioni e vetrina", "Orologeria e assistenza", "Certificati e garanzie", "Anteprima dell’incisione", "Chi siamo"], systems: [
+    { key: "riparazioni", title: "Ogni riparazione ha il suo posto", line: "La busta ha il suo codice: il cliente vede a che punto è e riceve l’avviso quando è pronta.", noMore: "Cercare la busta, rispondere «è pronto?»", yours: "Aggiorni lo stato con un tocco", price: 49.8, customerData: true, note: "" },
+    { key: "catalogo-foto", title: "Il catalogo nasce dalle foto", line: "Fotografi il pezzo: esce la scheda sul sito. Venduto, sparisce da solo.", noMore: "Scrivere schede, togliere i venduti", yours: "Approvi la scheda, decidi il prezzo", price: 49.8, customerData: false, note: "" },
+    { key: "richieste", title: "Richieste e preventivi già pronti", line: "Chi scrive con una foto riceve risposta; tu trovi il preventivo in bozza e l’appuntamento proposto.", noMore: "Rispondere a ogni messaggio a mano", yours: "Confermi preventivo e orario", price: 59.8, customerData: true, note: "" },
+    { key: "ricorrenze", title: "Le date che contano", line: "Anniversari, compleanni, garanzie e revisioni in scadenza: trovi il messaggio pronto per il cliente giusto.", noMore: "Ricordare tutto a memoria", yours: "Decidi se mandarlo", price: 39.8, customerData: true, note: "" },
+    { key: "inventario", title: "Inventario e valore sempre aggiornati", line: "Ogni pezzo ha il suo codice: sai cosa c’è in vetrina e in cassaforte, e quanto vale.", noMore: "L’inventario di fine anno a mano", yours: "Il controllo fisico", price: 59.8, customerData: false, note: "" },
+  ] },
+  { key: "ristorante", label: "Ristorante o bar", icon: UtensilsCrossed, included: ["Menu con allergeni", "Sito in altre lingue", "Eventi e serate", "Come arrivare", "Chi siamo"], systems: [
+    { key: "menu", title: "Il menu si aggiorna parlandone", line: "Dici il piatto del giorno: cambia sul sito, sul menu al tavolo e nelle altre lingue, allergeni compresi.", noMore: "Ristampare, riscrivere, tradurre", yours: "Approvi prima che esca", price: 29.8, customerData: false, note: "" },
+    { key: "risposta", title: "Chi chiama trova sempre risposta", line: "Si prenota, si sposta, si chiedono gli orari anche a locale chiuso; tu trovi la sala della sera già composta.", noMore: "Rispondere al telefono durante il servizio", yours: "Confermi i casi particolari", price: 79.8, customerData: true, note: "" },
+    { key: "comande", title: "Dal tavolo alla cucina", line: "L’ordine parte dal menu al tavolo, arriva in cucina e il conto è pronto.", noMore: "Comande a mano, errori, giri a vuoto", yours: "Il servizio e la cassa", price: 99.8, customerData: false, note: "Non sostituisce il registratore di cassa." },
+    { key: "magazzino", title: "Il magazzino si scala da solo", line: "Ogni piatto venduto scala gli ingredienti: sotto scorta trovi l’ordine al fornitore già scritto, e sai quanto ti costa ogni piatto.", noMore: "Inventari a mano, ordini d’urgenza", yours: "Mandi l’ordine", price: 59.8, customerData: false, note: "Si aggiunge a «Dal tavolo alla cucina»." },
+    { key: "recensioni", title: "Recensioni e clienti che tornano", line: "A ogni recensione trovi la risposta pronta; chi non viene da un po’ riceve un invito.", noMore: "Rispondere la sera tardi", yours: "Approvi ogni risposta", price: 39.8, customerData: true, note: "" },
+  ] },
+  { key: "negozio", label: "Negozio o boutique", icon: ShoppingBag, included: ["Pagine del negozio e della sua storia", "Marchi e reparti trattati", "Galleria della vetrina e dei nuovi arrivi", "Pagina cambi, resi e buoni regalo", "Orari, mappa e contatti in un tocco"], systems: [
+    { key: "arrivi-dalle-foto", title: "I nuovi arrivi escono dalle foto", line: "Fotografi i capi appena arrivati: escono sul sito con taglie e colori. Quando dici «finito», spariscono.", noMore: "Scrivere schede e togliere ciò che è finito", yours: "Approvi la scheda e decidi il prezzo", price: 39.8, customerData: false, note: "" },
+    { key: "ce-lavete", title: "«Ce l’avete?» ha sempre risposta", line: "Chi chiede un capo, una taglia o un colore sa subito se c’è; può farselo tenere da parte o essere avvisato all’arrivo.", noMore: "Rispondere ai messaggi mentre servi in negozio", yours: "Confermi cosa mettere da parte", price: 69.8, customerData: true, note: "Chi scrive sa che risponde un assistente, non una persona del negozio." },
+    { key: "giacenze-riordini", title: "Giacenze e riordini senza conti", line: "Fotografi la bolla: la merce entra taglia per taglia. Venduti, cambi e resi la aggiornano; trovi l’ordine al fornitore già scritto.", noMore: "Inventari a mano e riordini fatti a memoria", yours: "Mandi l’ordine e fai il controllo fisico", price: 99.8, customerData: false, note: "Non sostituisce il registratore di cassa: lo scontrino resta lì." },
+    { key: "clienti-abituali", title: "I clienti abituali si sentono ricordati", line: "Taglie e gusti di chi lo desidera restano annotati: quando arriva il capo giusto o partono i saldi, trovi il messaggio pronto.", noMore: "Ricordare a memoria chi porta cosa", yours: "Decidi a chi mandarlo e quando", price: 59.8, customerData: true, note: "Si scrive solo a chi ha detto sì." },
+    { key: "fine-stagione-saldi", title: "Fine stagione e saldi già pronti", line: "Sai cosa resta invenduto, taglia per taglia; per i saldi trovi cartellini pronti con il prezzo più basso degli ultimi trenta giorni.", noMore: "Contare i rimasti e rifare i conti dei prezzi", yours: "Decidi gli sconti e quando partire", price: 49.8, customerData: false, note: "Le date dei saldi le fissa la tua Regione." },
+  ] },
+  { key: "bellezza", label: "Parrucchiere o estetica", icon: Scissors, included: ["Pagine del salone e dello staff", "Listino dei servizi con prezzi chiari", "Galleria dei lavori", "Pagina buoni regalo e pacchetti", "Orari, mappa e contatti in un tocco"], systems: [
+    { key: "prenotazioni", title: "Prenotano dal sito, a ogni ora", line: "Il cliente sceglie servizio e orario davvero liberi, riceve conferma e promemoria; chi disdice lascia il posto a chi aspetta.", noMore: "Fissare appuntamenti al telefono e riempire i buchi", yours: "Confermi i casi fuori dal solito", price: 69.8, customerData: true, note: "Nessuna percentuale sulle prenotazioni: paghi solo il mese." },
+    { key: "telefono", title: "Il telefono non ferma il lavoro", line: "Chi scrive mentre lavori riceve risposta su orari e prezzi, prenota o sposta; chi chiama senza trovarti riceve un messaggio per farlo.", noMore: "Lasciare la cliente con il colore in posa", yours: "Rispondi tu quando la domanda è particolare", price: 79.8, customerData: true, note: "Chi scrive sa che risponde un assistente, non una persona del salone." },
+    { key: "schede-cliente", title: "Ogni cliente ha la sua scheda", line: "A fine servizio dici colore, tempi di posa e trattamento: entra nella scheda e la ritrovi aperta al prossimo appuntamento.", noMore: "Cercare la ricetta del colore sul quaderno", yours: "Controlli la scheda prima di cominciare", price: 59.8, customerData: true, note: "Allergie e condizioni della pelle non entrano qui: restano nel modulo firmato in salone." },
+    { key: "pacchetti-prodotti", title: "Pacchetti e prodotti sempre in conto", line: "Sedute rimaste, buoni aperti e prodotti in uso o in vendita si aggiornano da soli; sotto scorta trovi l’ordine pronto.", noMore: "Tessere a timbri, conti a mano, ordini d’urgenza", yours: "Mandi l’ordine e controlli lo scaffale", price: 79.8, customerData: true, note: "Non sostituisce il registratore di cassa." },
+    { key: "clienti-che-tornano", title: "Chi non torna riceve un invito", line: "Ogni servizio ha il suo ritmo: quando una cliente salta il solito appuntamento, trovi pronto un invito con le date libere.", noMore: "Sfogliare l’agenda per capire chi manca", yours: "Decidi a chi mandarlo", price: 59.8, customerData: true, note: "Si scrive solo a chi ha detto sì." },
+  ] },
+  { key: "medico", label: "Studio dentistico o medico", icon: Stethoscope, included: ["Studio, équipe e titoli", "Prestazioni spiegate con domande frequenti", "Direttore sanitario e autorizzazioni", "Orari, mappa e accessibilità", "Richiesta di contatto senza dati clinici"], systems: [
+    { key: "richieste-visita", title: "Le richieste di visita in ordine", line: "Chi chiede una visita dal sito o per messaggio riceve subito risposta; tu trovi le richieste in coda, con la fascia preferita.", noMore: "Rincorrere richieste sparse e richiamare chi aspetta", yours: "Scegli l’orario e confermi", price: 39.8, customerData: true, note: "Non chiede sintomi né motivi clinici." },
+    { key: "telefono", title: "Nessuna chiamata resta senza seguito", line: "Chi chiama mentre siete in poltrona ha risposta su orari e prima visita; tu trovi le richiamate in ordine.", noMore: "Lasciare la poltrona per rispondere al telefono", yours: "Richiami tu, decidi sulle urgenze", price: 79.8, customerData: true, note: "Non dà consigli medici: le urgenze passano subito a voi." },
+    { key: "agenda-piena", title: "L’agenda resta piena", line: "Ogni paziente conferma il suo appuntamento; chi disdice libera il posto per chi aspetta; chi deve tornare al controllo viene avvisato.", noMore: "Telefonare per ricordare, poltrone vuote per disdette", yours: "Approvi chi spostare e chi richiamare", price: 89.8, customerData: true, note: "Gli avvisi dicono solo giorno e ora, mai la cura." },
+    { key: "preventivi", title: "Nessun preventivo resta nel cassetto", line: "Il tuo preventivo arriva al paziente chiaro, a fasi e con le rate; chi non ha deciso viene ricontattato.", noMore: "Rispiegare i costi, perdere i preventivi in sospeso", yours: "Approvi il testo e quando ricontattare", price: 79.8, customerData: true, note: "Al paziente arriva solo ciò che hai approvato." },
+    { key: "laboratorio-materiali", title: "Laboratorio e materiali sempre in tempo", line: "Ogni lavoro del laboratorio è legato all’appuntamento: se rischia di non arrivare lo sai prima; i materiali sotto scorta hanno l’ordine pronto.", noMore: "Telefonare al laboratorio, scoprire il ritardo in poltrona", yours: "Mandi l’ordine e sposti l’appuntamento", price: 99.8, customerData: true, note: "" },
+  ] },
+  { key: "professionale", label: "Studio professionale", icon: Briefcase, included: ["Aree di attività e professionisti", "Albo, ordine e partita IVA in chiaro", "Notizie e scadenze utili", "Contatti, sedi e orari", "Richiesta di primo contatto"], systems: [
+    { key: "documenti-clienti", title: "Documenti dei clienti già completi", line: "Per ogni pratica il cliente riceve l’elenco dei documenti e li manda da sé; a chi manca qualcosa arriva un sollecito.", noMore: "Rincorrere documenti per telefono e ricontarli", yours: "Decidi l’elenco e controlli i documenti", price: 59.8, customerData: true, note: "I documenti arrivano solo allo studio e restano suoi." },
+    { key: "posta-scadenze", title: "Posta e scadenze in ordine", line: "Ogni comunicazione è letta, legata alla pratica giusta e diventa un’attività; ogni termine finisce in agenda con il calcolo accanto.", noMore: "Smistare la posta e ricopiare scadenze a mano", yours: "Verifichi ogni termine e decidi le priorità", price: 119.8, customerData: true, note: "Ogni termine resta da verificare finché non lo confermi." },
+    { key: "bozze", title: "Bozze compilate dai documenti della pratica", line: "Dai modelli dello studio esce la bozza compilata, ogni dato con il documento da cui viene.", noMore: "Ricopiare dati da visure, contratti e dichiarazioni", yours: "Rileggi, correggi e firmi tu", price: 149.8, customerData: true, note: "" },
+    { key: "archivio", title: "L’archivio dello studio risponde", line: "Fai una domanda e trovi il documento, il precedente o la clausola giusta, con la pagina esatta.", noMore: "Cercare tra cartelle, faldoni e vecchie pratiche", yours: "Il giudizio su cosa usare", price: 99.8, customerData: true, note: "" },
+    { key: "clienti-aggiornati", title: "Clienti aggiornati senza telefonate", line: "Il cliente sa a che punto è la pratica e cosa gli serve per la prossima scadenza, con avvisi approvati da te.", noMore: "Rispondere a «a che punto siamo?»", yours: "Approvi cosa dire e a chi", price: 69.8, customerData: true, note: "Gli avvisi danno notizie, mai pareri." },
+  ] },
+  { key: "ricettiva", label: "B&B o hotel", icon: BedDouble, included: ["Camere, foto e servizi", "Come arrivare e parcheggio", "Regole della casa e orari", "Pulsante per prenotare o chiedere", "Dintorni e consigli"], systems: [
+    { key: "offerta", title: "Chi scrive dal sito riceve l’offerta", line: "Date e ospiti: risposta subito con camere libere e prezzo della stagione; tu confermi e l’ospite paga direttamente a te.", noMore: "Controllare il calendario e scrivere ogni offerta", yours: "Confermi offerta e prezzo", price: 49.8, customerData: true, note: "La camera resta libera finché non confermi tu." },
+    { key: "arrivo", title: "L’ospite arriva sapendo già tutto", line: "Da qualunque parte prenoti, riceve nella sua lingua istruzioni, orario d’arrivo e risposte su parcheggio, chiavi e dintorni.", noMore: "Ripetere le stesse risposte a ogni ora", yours: "Accogli l’ospite e riconosci chi entra", price: 79.8, customerData: true, note: "Riconoscere l’ospite, di persona o in video, resta a te: lo chiede la legge." },
+    { key: "pulizie", title: "Pulizie e cambi senza telefonate", line: "Ogni sera chi pulisce sa quali camere preparare e per quanti; dice quando ha finito e cosa manca.", noMore: "Organizzare i turni al telefono ogni giorno", yours: "Controlli e paghi chi lavora", price: 59.8, customerData: false, note: "" },
+    { key: "recensioni", title: "Recensioni e ospiti che tornano", line: "A ogni recensione trovi la risposta pronta; chi è già stato da te riceve, la stagione dopo, l’invito a prenotare direttamente.", noMore: "Rispondere alle recensioni a fine giornata", yours: "Approvi ogni risposta e ogni invito", price: 59.8, customerData: true, note: "Gli inviti vanno solo a chi ti ha lasciato i contatti." },
+    { key: "adempimenti", title: "Comunicazioni e imposta senza rincorse", line: "Dai dati degli ospiti trovi pronte le comunicazioni dovute, l’imposta di soggiorno calcolata e i riepiloghi per il Comune.", noMore: "Ricopiare documenti e fare i conti a mano", yours: "Controlli e approvi ogni invio", price: 59.8, customerData: true, note: "Le copie dei documenti non restano in archivio." },
+  ] },
+  { key: "immobiliare", label: "Agenzia immobiliare", icon: House, included: ["Immobili in vetrina con filtri", "Richiesta di visita per ogni casa", "Richiesta di valutazione", "Chi siamo e zone servite", "Sede, contatti e iscrizioni"], systems: [
+    { key: "richieste", title: "Ogni richiesta riceve risposta subito", line: "Chi chiede di una casa, dal sito o dagli annunci, riceve scheda e orari per la visita, anche a ufficio chiuso.", noMore: "Richiamare a fine giornata chi ha già cercato altrove", yours: "Confermi la visita e la fai tu", price: 79.8, customerData: true, note: "La visita è fissata solo quando la confermi tu." },
+    { key: "documenti", title: "I documenti della casa, già controllati", line: "Il proprietario fotografa ciò che ha; trovi cosa manca, cosa non torna e la scheda dell’immobile pronta da pubblicare.", noMore: "Rincorrere carte e scoprire problemi al rogito", yours: "Verifichi e decidi con il tecnico", price: 119.8, customerData: true, note: "La regolarità della casa la attesta sempre un tecnico abilitato." },
+    { key: "abbinamenti", title: "Ogni casa nuova trova chi cerca", line: "Quando entra un immobile, trovi l’elenco di chi cerca proprio quello, con il messaggio già pronto per ciascuno.", noMore: "Scorrere rubrica e appunti a memoria", yours: "Scegli a chi mandarlo", price: 59.8, customerData: true, note: "Scrive solo a chi ha chiesto di essere avvisato." },
+    { key: "proprietari", title: "Il proprietario sa sempre come va", line: "Ogni settimana riceve richieste, visite e cosa hanno detto i visitatori; tu trovi il resoconto pronto da approvare.", noMore: "Le telefonate «allora, novità?»", yours: "Approvi il resoconto e parli di prezzo", price: 59.8, customerData: true, note: "" },
+    { key: "antiriciclaggio", title: "Antiriciclaggio e scadenze in ordine", line: "A ogni incarico trovi l’elenco di ciò che serve, i documenti raccolti al loro posto e le scadenze ricordate.", noMore: "Moduli a mano e fascicoli incompleti", yours: "Valuti il rischio e firmi", price: 89.8, customerData: true, note: "La valutazione del cliente e le segnalazioni restano tue, come vuole la legge." },
+  ] },
+  { key: "architetto", label: "Architetto o interior", icon: PencilRuler, included: ["Portfolio dei progetti", "Servizi e metodo di lavoro", "Modulo di primo contatto", "Pubblicazioni e premi", "Studio, contatti e iscrizione all’albo"], systems: [
+    { key: "richieste", title: "Ogni richiesta arriva già completa", line: "Chi scrive racconta l’intervento con foto e misure, riceve risposta e un sopralluogo proposto; tu trovi la scheda pronta.", noMore: "Telefonate per capire di cosa si tratta", yours: "Confermi il sopralluogo o declini", price: 49.8, customerData: true, note: "" },
+    { key: "offerte", title: "L’offerta nasce dal sopralluogo", line: "Racconti cosa hai visto e fotografi: trovi l’offerta in bozza con prestazioni, fasi, tempi e compenso secondo le tue regole.", noMore: "Serate a scrivere offerte e a rincorrere risposte", yours: "Decidi il compenso e firmi l’offerta", price: 79.8, customerData: true, note: "Per legge informi i clienti di come prepari i documenti: il testo te lo diamo noi." },
+    { key: "cantiere", title: "Ogni lavoro con le sue scadenze", line: "Fasi, pratiche, consegne e campioni per ogni cantiere: ogni mattina sai cosa scade e i fornitori ricevono richieste e solleciti.", noMore: "Scadenzari a mano e telefonate ai fornitori", yours: "Approvi ordini e decisioni di cantiere", price: 129.8, customerData: true, note: "Le pratiche le firmi e le presenti sempre tu." },
+    { key: "aggiornamenti", title: "Il cliente vede come procede", line: "A ogni fase riceve foto, scelte da fare e prossimi passi; a lavoro finito, il progetto è pronto per il portfolio.", noMore: "Rispondere a «a che punto siamo?»", yours: "Approvi ogni aggiornamento e le foto pubblicate", price: 59.8, customerData: true, note: "Le foto della casa escono solo con il consenso del cliente." },
+    { key: "conti", title: "Ogni lavoro, i suoi conti", line: "Ore spese e acconti di fase per ogni progetto: sai quanto ti rende davvero e chi deve ancora pagare.", noMore: "Fare i conti a fine anno, quando è tardi", yours: "Mandi i solleciti e decidi i prezzi", price: 59.8, customerData: true, note: "" },
+  ] },
+  { key: "eventi", label: "Eventi e wedding", icon: PartyPopper, included: ["Portfolio per evento", "Servizi e pacchetti", "Location e come arrivare", "Testimonianze", "Chi siamo"], systems: [
+    { key: "richieste-data", title: "Ogni richiesta con data e budget", line: "Chi chiede una data sa subito se è libera o in opzione; tu trovi la richiesta completa di ospiti, luogo e budget.", noMore: "Rispondere dieci volte «siamo liberi?»", yours: "Decidi chi incontrare", price: 59.8, customerData: true, note: "" },
+    { key: "preventivo-opzione", title: "Preventivo in bozza, data in opzione", line: "Dici cosa avete deciso all’incontro: esce il preventivo con le tue voci, la data resta tua fino alla scadenza.", noMore: "Riscrivere preventivi, inseguire risposte", yours: "Prezzi e conferma finale", price: 79.8, customerData: true, note: "" },
+    { key: "scaletta", title: "La scaletta verso il giorno", line: "Dal contratto nascono le scadenze; i fornitori ricevono richieste e promemoria, tu vedi chi deve ancora confermare.", noMore: "Telefonate di controllo, liste a mano", yours: "Le scelte e i cambi", price: 129.8, customerData: true, note: "" },
+    { key: "acconti", title: "Acconti e saldi al loro tempo", line: "A ogni scadenza il cliente riceve il promemoria per pagarti; a fine evento sai quanto ti è rimasto.", noMore: "Ricordare chi deve pagare cosa", yours: "Decidi rate e sconti", price: 49.8, customerData: true, note: "I pagamenti arrivano direttamente sul tuo conto." },
+    { key: "dopo-evento", title: "Dopo il giorno, niente in sospeso", line: "Foto, album e video hanno una data promessa: gli sposi scelgono, sanno a che punto è, ricevono la consegna.", noMore: "Rispondere «quando arrivano le foto?»", yours: "Il lavoro e l’approvazione finale", price: 59.8, customerData: true, note: "Le foto restano dove le tieni già." },
+  ] },
+  { key: "officina", label: "Officina o concessionaria", icon: Car, included: ["Servizi e listino base", "Marchi trattati", "Cambio gomme e deposito", "Orari e come arrivare", "Chi siamo"], systems: [
+    { key: "prenotazioni", title: "Prenoti e l’auto è già accettata", line: "Chi chiede tagliando, revisione o gomme lascia targa e richiesta: riceve un orario proposto, tu trovi la scheda pronta.", noMore: "Prendere appuntamenti al telefono sotto il ponte", yours: "Confermi l’orario", price: 59.8, customerData: true, note: "" },
+    { key: "preventivi-ricambi", title: "Preventivi e ricambi già pronti", line: "Dici il lavoro o fotografi il danno: trovi il preventivo in bozza e l’ordine dei ricambi già scritto.", noMore: "Cercare prezzi, riscrivere preventivi", yours: "Prezzi e invio dell’ordine", price: 119.8, customerData: true, note: "Lavora accanto al programma che usi già." },
+    { key: "stato-auto", title: "A che punto è l’auto", line: "Aggiorni con un tocco: il cliente riceve l’avviso, e per i lavori in più dà l’ok scritto prima che tu parta.", noMore: "Telefonate «è pronta?», ok a voce contestati", yours: "Aggiorni lo stato, decidi cosa proporre", price: 59.8, customerData: true, note: "" },
+    { key: "scadenze-auto", title: "Ogni auto con le sue scadenze", line: "Gli avvisi di tagliando, revisione e cambio gomme arrivano per tempo al cliente giusto; sai dove sono le gomme in deposito.", noMore: "Agende di scadenze, cercare gli pneumatici", yours: "Decidi chi avvisare", price: 59.8, customerData: true, note: "Scrive solo a chi ha detto di sì." },
+    { key: "auto-vendita", title: "Auto in vendita, pubblicate e tolte", line: "Fotografi l’auto e detti i dati: esce la scheda; venduta, sparisce, e le richieste di prova arrivano complete.", noMore: "Scrivere annunci, togliere le vendute", yours: "Prezzo e conferma della prova", price: 49.8, customerData: true, note: "Solo per chi vende auto." },
+  ] },
+  { key: "palestra", label: "Palestra o sport", icon: Dumbbell, included: ["Corsi e orari", "Abbonamenti e prezzi", "Istruttori", "Gli spazi", "Come iscriversi"], systems: [
+    { key: "prove-iscrizioni", title: "Prove e iscrizioni senza telefonate", line: "Chi chiede una prova sceglie giorno e corso; chi si iscrive arriva con i dati completi, per i minori firmati dai genitori.", noMore: "Richiamare chi ha chiesto, ricopiare moduli", yours: "Confermi la prova, accetti l’iscrizione", price: 59.8, customerData: true, note: "Per i minori chiediamo solo il necessario, e il contatto resta quello del genitore." },
+    { key: "posti-corsi", title: "Posti nei corsi, liste d’attesa", line: "Il socio prenota il posto; se qualcuno disdice, il primo in lista viene avvisato e il posto passa a lui.", noMore: "Rispondere «c’è posto?», tenere la lista a mano", yours: "Decidi corsi, orari e posti", price: 79.8, customerData: true, note: "" },
+    { key: "scadenze", title: "Nessuna scadenza a sorpresa", line: "Ogni mattina sai quali abbonamenti e certificati scadono; il socio riceve l’avviso prima, con il modo di rinnovare.", noMore: "Controllare schede e tessere una per una", yours: "Decidi se far entrare chi è scaduto", price: 59.8, customerData: true, note: "Del certificato medico teniamo solo la data di scadenza: il documento resta a te." },
+    { key: "soci-assenti", title: "Chi smette di venire non sparisce", line: "Ogni settimana trovi chi viene meno di prima o non rinnova, con un invito già pronto per ciascuno.", noMore: "Accorgerti tardi che un socio se n’è andato", yours: "Scegli chi contattare, approvi il messaggio", price: 59.8, customerData: true, note: "" },
+    { key: "incassi-corsi", title: "Incassi e corsi sotto controllo", line: "Ogni pagamento si abbina al suo socio; vedi rate in ritardo, iscritti, disdette e quanto è pieno ogni corso.", noMore: "Incrociare conto, quaderno e registro presenze", yours: "Solleciti e decisioni su corsi e prezzi", price: 99.8, customerData: true, note: "I pagamenti arrivano sul tuo conto. Ricevute e contabilità restano al tuo commercialista." },
+  ] },
+  { key: "pet", label: "Veterinario o pet", icon: PawPrint, included: ["Servizi e listino", "Orari e urgenze in evidenza", "Équipe e struttura", "Consigli e domande frequenti", "Mappa e come arrivare"], systems: [
+    { key: "prenotazioni", title: "Prenotazioni e richieste sempre in ordine", line: "Dal sito si prenota la toelettatura nei posti liberi e si chiede una visita; tu trovi tutto in agenda, da confermare.", noMore: "Prendere appuntamenti al telefono con le mani occupate", yours: "Confermi ogni visita e ogni toelettatura", price: 39.8, customerData: true, note: "" },
+    { key: "telefono-urgenze", title: "Chi chiama trova sempre risposta", line: "Orari, prezzi e prenotazioni anche mentre visitate; se è un’urgenza, chi chiama riceve subito il numero giusto e voi l’avviso.", noMore: "Interrompere visite e tagli per il telefono", yours: "Decidi sulle urgenze e richiami tu", price: 79.8, customerData: true, note: "Non dà consigli sulla salute dell’animale: le urgenze passano a voi." },
+    { key: "proprietari-aggiornati", title: "Proprietari aggiornati senza telefonate", line: "Durante ricovero, intervento o toelettatura il proprietario riceve notizie e una foto; a fine visita, le istruzioni che hai dettato.", noMore: "Richiamare ogni proprietario per dire come sta", yours: "Approvi ogni notizia prima che parta", price: 69.8, customerData: true, note: "" },
+    { key: "richiami", title: "Vaccini e trattamenti mai dimenticati", line: "Dalla scheda dell’animale partono gli avvisi per vaccini, antiparassitari e toelettatura, con un posto libero già proposto.", noMore: "Sfogliare schede e telefonare a chi è in scadenza", yours: "Decidi i tempi di ogni richiamo", price: 59.8, customerData: true, note: "Scrive solo a chi ha detto di sì." },
+    { key: "scaffale", title: "Scaffale e riordini sotto controllo", line: "Sai cosa sta finendo in negozio e trovi l’ordine pronto; chi compra sempre lo stesso alimento viene avvisato prima che finisca.", noMore: "Contare scaffali e ordinare all’ultimo momento", yours: "Mandi l’ordine e tieni da parte", price: 69.8, customerData: true, note: "I farmaci restano fuori: li segui come oggi." },
+  ] },
+  { key: "artigiano", label: "Artigiano su misura", icon: Hammer, included: ["Portfolio per categoria", "Lavorazioni e materiali", "Zona servita e sopralluoghi", "Testimonianze", "Chi siamo"], systems: [
+    { key: "richieste-sopralluoghi", title: "Richieste complete, sopralluoghi utili", line: "Chi scrive manda foto, misure e tipo di lavoro; se manca qualcosa gli viene chiesto. Tu trovi scheda e sopralluogo proposto.", noMore: "Richiamare per farsi mandare le misure", yours: "Decidi se andare e quando", price: 59.8, customerData: true, note: "" },
+    { key: "preventivo-parlato", title: "Il preventivo lungo si scrive parlando", line: "Dopo il sopralluogo dici misure e lavorazioni: trovi il preventivo completo con voci, materiali, tempi e condizioni.", noMore: "Le serate a scrivere preventivi", yours: "Prezzi e firma", price: 99.8, customerData: true, note: "Le detrazioni fiscali restano da verificare con il tuo tecnico." },
+    { key: "tabella-marcia", title: "Tabella di marcia per ogni lavoro", line: "Preventivo accettato: materiali da ordinare, acconto, date di posa. Il cliente sa quando arrivi, anche se un fornitore ritarda.", noMore: "Telefonate «quando montate?», ordini dimenticati", yours: "Le date e gli ordini", price: 119.8, customerData: true, note: "Gli acconti arrivano direttamente sul tuo conto." },
+    { key: "lavori-finiti", title: "Il lavoro finito diventa catalogo", line: "Fotografi il lavoro consegnato: esce la scheda sul sito, e il cliente riceve il grazie con la richiesta di un parere.", noMore: "Scegliere foto, scrivere didascalie", yours: "Approvi cosa si pubblica", price: 39.8, customerData: true, note: "Si pubblica solo con il permesso del cliente." },
+    { key: "conto-lavoro", title: "Il conto vero di ogni lavoro", line: "Dici le ore a fine giornata e fotografi le bolle: sai quanto ti è costato, e il prossimo preventivo ne tiene conto.", noMore: "Scoprire a fine anno dove hai perso", yours: "Correggi i tuoi prezzi", price: 59.8, customerData: false, note: "" },
+  ] },
+  { key: "tatuatore", label: "Tatuatore", icon: PenTool, included: ["Pagine dello studio e degli artisti", "Portfolio per stile e per artista", "Pagina cura del tatuaggio", "Regole, età minima e caparre in chiaro", "Orari, mappa e contatti in un tocco"], systems: [
+    { key: "richieste-chiare", title: "Le richieste arrivano già chiare", line: "Chi vuole un tatuaggio indica idea, foto, zona, misura e budget; tu ricevi la richiesta ordinata con una stima di sedute.", noMore: "Dieci messaggi per capire cosa vuole", yours: "Accetti il progetto e lo assegni all’artista", price: 49.8, customerData: true, note: "Ai minorenni si risponde con le regole dello studio e della Regione." },
+    { key: "preventivo-caparra", title: "Preventivo, caparra e data insieme", line: "Approvi la fascia di prezzo: il cliente riceve preventivo, date libere dell’artista e come versare la caparra; versata, la seduta è fissata.", noMore: "Rincorrere caparre e incastrare sedute a mano", yours: "Approvi prezzo e date proposte", price: 79.8, customerData: true, note: "La caparra arriva direttamente sul conto dello studio." },
+    { key: "giorno-seduta", title: "Il giorno della seduta è pronto", line: "Il cliente riceve i consigli per prepararsi e cosa portare; tu trovi disegno, note e moduli già intestati, da firmare in studio.", noMore: "Ricopiare dati e ripetere le stesse raccomandazioni", yours: "Il colloquio e il consenso firmato", price: 59.8, customerData: true, note: "Le domande sulla salute si fanno e restano in studio." },
+    { key: "guarigione", title: "La guarigione seguita giorno per giorno", line: "Dopo la seduta il cliente riceve i consigli al momento giusto; se manda una foto, la vedi tu e decidi il ritocco.", noMore: "Rispondere a «è normale che…?» la sera", yours: "Giudichi tu e proponi il ritocco", price: 59.8, customerData: true, note: "Non dà pareri medici: per ogni dubbio di salute rimanda al medico." },
+    { key: "traccia-seduta", title: "Ogni seduta lascia la sua traccia", line: "Fotografi il lavoro e le etichette dei colori: il registro resta completo e, col sì del cliente, entra nel portfolio dell’artista.", noMore: "Cercare lotti, consensi e caparre nei cassetti", yours: "Controlli il registro quando serve", price: 59.8, customerData: true, note: "" },
+  ] },
+  { key: "cantina", label: "Cantina o frantoio", icon: Wine, included: ["I vini e gli oli", "L’azienda e il territorio", "Visite e degustazioni", "Come arrivare", "Eventi e notizie"], systems: [
+    { key: "visite", title: "Visite e degustazioni prenotate da sole", line: "Il visitatore sceglie data, orario e persone, anche nella sua lingua; riceve conferma e indicazioni. Chi disdice libera il posto.", noMore: "Rispondere a ogni richiesta di visita", yours: "Apri le date, confermi i gruppi", price: 59.8, customerData: true, note: "" },
+    { key: "ordini", title: "Ordini dei clienti fedeli, già composti", line: "Chi scrive per ordinare trova risposta; tu trovi l’ordine con disponibilità vera e prezzo giusto per quel cliente.", noMore: "Ricopiare ordini da messaggi e telefonate", yours: "Confermi quantità, prezzo e consegna", price: 99.8, customerData: true, note: "Le spedizioni all’estero hanno regole proprie: le verifichiamo con te ordine per ordine." },
+    { key: "annate", title: "Annate e disponibilità sempre note", line: "Dici cosa hai imbottigliato, venduto o messo da parte: sai cosa resta per annata, e il sito mostra cosa è finito.", noMore: "Contare in magazzino per rispondere", yours: "Decidi cosa tenere da parte", price: 49.8, customerData: false, note: "I registri obbligatori di cantina e frantoio restano come sono." },
+    { key: "eventi", title: "Eventi in azienda, posti in ordine", line: "Vendemmia, olio nuovo, cene in cantina: l’invito arriva a chi lo ha chiesto, i posti si riempiono, l’attesa si muove.", noMore: "Liste a mano e giri di telefonate", yours: "Decidi l’evento, approvi l’invito", price: 59.8, customerData: true, note: "" },
+    { key: "incassi", title: "Chi ti deve pagare, lo sai", line: "Ogni consegna ai ristoranti ha la sua scadenza di pagamento; trovi il promemoria pronto e il quadro del mese.", noMore: "Rincorrere fatture aperte", yours: "Decidi i solleciti, approvi ogni messaggio", price: 49.8, customerData: true, note: "" },
+  ] },
+  { key: "scuola", label: "Autoscuola o lingue", icon: GraduationCap, included: ["Corsi e patenti", "Prezzi e pacchetti", "Documenti da portare", "Insegnanti e istruttori", "Orari e sedi"], systems: [
+    { key: "iscrizioni", title: "Iscrizioni complete al primo colpo", line: "Chi si iscrive sa cosa portare, manda le foto dei documenti, e tu ricevi la pratica con ciò che manca già segnato.", noMore: "Richiamare per un documento dimenticato", yours: "Controlli e accetti l’iscrizione", price: 59.8, customerData: true, note: "Le copie dei documenti si cancellano a pratica chiusa. Il certificato medico resta in sede." },
+    { key: "guide-lezioni", title: "Guide e lezioni senza telefonate", line: "L’allievo sceglie tra le ore libere del suo istruttore o del suo corso; chi disdice libera il posto per chi aspetta.", noMore: "Rifare il calendario a ogni disdetta", yours: "Decidi turni, auto e aule", price: 99.8, customerData: true, note: "" },
+    { key: "esami-scadenze", title: "Esami e scadenze che non sfuggono", line: "Per ogni allievo sai quando scadono domanda o foglio rosa, quante prove restano, quando chiudono le iscrizioni agli esami.", noMore: "Contare a mano mesi e tentativi", yours: "Decidi se è pronto, prenoti l’esame", price: 79.8, customerData: true, note: "" },
+    { key: "rate", title: "Rate pagate senza imbarazzi", line: "Ogni rata ha la sua data: l’allievo, o il genitore, riceve un avviso cortese prima, e tu vedi chi è in ritardo.", noMore: "Ricordare a voce chi deve pagare", yours: "Decidi solleciti ed eccezioni", price: 49.8, customerData: true, note: "I pagamenti arrivano sul tuo conto." },
+    { key: "controllo", title: "Ore, esiti e allievi fermi", line: "Vedi ore fatte per allievo e istruttore, esiti degli esami e chi non si fa vivo da settimane, con un messaggio pronto.", noMore: "Tirare le somme sui quaderni", yours: "Turni, compensi e chi richiamare", price: 69.8, customerData: true, note: "" },
+  ] },
+  { key: "altro", label: "Altra attività", icon: Store, included: ["Chi siamo", "Servizi e prezzi", "Lavori fatti", "Orari e contatti", "Come arrivare"], systems: [
+    { key: "risposte", title: "Chi scrive trova sempre risposta", line: "Orari, servizi, prezzi indicativi e come arrivare, a qualsiasi ora; se serve te, trovi la richiesta già riassunta.", noMore: "Rispondere la sera alle stesse domande", yours: "Le risposte ai casi nuovi", price: 59.8, customerData: true, note: "Chi scrive sa sempre quando a rispondergli non è una persona." },
+    { key: "appuntamenti", title: "Gli appuntamenti si fissano da soli", line: "Il cliente sceglie tra le ore che hai lasciato libere, riceve conferma e promemoria; se disdice, l’ora torna libera.", noMore: "Telefonate avanti e indietro per un orario", yours: "Decidi quando sei disponibile", price: 59.8, customerData: true, note: "" },
+    { key: "preventivi", title: "Preventivi pronti da approvare", line: "Dalla richiesta con foto e misure trovi il preventivo in bozza con i tuoi prezzi, e il promemoria per richiamare.", noMore: "Scrivere ogni preventivo da zero", yours: "Correggi e approvi prezzo e condizioni", price: 79.8, customerData: true, note: "" },
+    { key: "clienti-tornano", title: "I clienti tornano quando serve", line: "Manutenzioni, rinnovi, stagioni: trovi l’elenco di chi ricontattare e il messaggio già pronto per ciascuno.", noMore: "Ricordare a memoria chi richiamare", yours: "Scegli chi, approvi il messaggio", price: 59.8, customerData: true, note: "" },
+    { key: "documenti", title: "Documenti e scadenze in ordine", line: "Fotografi una fattura, un contratto, una garanzia: si archivia da solo, lo ritrovi con una domanda, le scadenze arrivano in tempo.", noMore: "Cercare tra carte e allegati", yours: "Paghi, rinnovi, decidi", price: 59.8, customerData: false, note: "La contabilità resta al tuo commercialista." },
+  ] },
 ];
